@@ -10,7 +10,7 @@ from quantaris.adapters import AdapterError, BinanceUSAdapter, BitrueAdapter, Co
 from quantaris.adapters.base import RestrictedExchange, levels, normalized_symbol, validate_symbol
 from quantaris.adapters.binance_us import parse_depth, parse_exchange_info
 from quantaris.adapters.bitrue import parse_depth_fixture
-from quantaris.adapters.coinbase import parse_level2
+from quantaris.adapters.coinbase import connection_sequence, parse_level2
 from quantaris.adapters.http import PublicHTTP
 
 
@@ -55,13 +55,11 @@ def test_coinbase_exact_strings_snapshots_deltas_and_duplicates():
     assert parse_level2({"channel": "heartbeats"}, "BTC-USD") is None
 
 
-@pytest.mark.parametrize("mutation", ["gap", "missing-sequence", "wrong-product", "wrong-side", "wrong-kind", "error"])
+@pytest.mark.parametrize("mutation", ["missing-sequence", "wrong-product", "wrong-side", "wrong-kind", "error"])
 def test_coinbase_protocol_failures_require_recovery(mutation):
     payload = coinbase_message()
     previous = None
-    if mutation == "gap":
-        payload["sequence_num"], previous = 3, 1
-    elif mutation == "missing-sequence":
+    if mutation == "missing-sequence":
         del payload["sequence_num"]
     elif mutation == "wrong-product":
         payload["events"][0]["product_id"] = "ETH-USD"
@@ -161,7 +159,7 @@ async def test_coinbase_public_discovery_and_stream_subscriptions(monkeypatch):
     async with httpx.AsyncClient(transport=httpx.MockTransport(lambda request: httpx.Response(200, json=payload))) as client:
         adapter = CoinbaseAdapter(client)
         assert (await adapter.discover())[0].symbol == "BTC-USD"
-        socket = FakeSocket([{"channel": "heartbeats"}, coinbase_message()])
+        socket = FakeSocket([coinbase_message(), {"channel": "heartbeats", "sequence_num": 1}])
         monkeypatch.setattr("quantaris.adapters.coinbase.connect", lambda *args, **kwargs: socket)
         events = [event async for event in adapter.stream("BTC-USD")]
         assert len(events) == 1 and events[0].kind == "snapshot"
@@ -247,3 +245,48 @@ async def test_http_does_not_follow_redirects_even_with_redirecting_client():
         with pytest.raises(httpx.HTTPStatusError):
             await PublicHTTP(client).get("https://api.binance.us/api/v3/exchangeInfo")
     assert len(calls) == 1
+
+
+def test_coinbase_shared_connection_sequence_preserves_real_gap_detection():
+    assert connection_sequence({"channel": "subscriptions", "sequence_num": 3}, 2) == 3
+    assert connection_sequence({"channel": "heartbeats", "sequence_num": 4}, 3) == 4
+    assert connection_sequence({"channel": "l2_data", "sequence_num": 4}, 4) is None
+    for payload in ({"channel": "l2_data", "sequence_num": 6},
+                    {"channel": "heartbeats"}, {"sequence_num": True}):
+        with pytest.raises(AdapterError):
+            connection_sequence(payload, 4)
+
+
+@pytest.mark.asyncio
+async def test_coinbase_control_envelopes_do_not_create_false_market_gaps(monkeypatch):
+    snapshot = coinbase_message()
+    update = coinbase_message()
+    update["events"][0]["type"] = "update"
+    update["sequence_num"] = 5
+    socket = FakeSocket([snapshot,
+                         {"channel": "subscriptions", "sequence_num": 1},
+                         {"channel": "subscriptions", "sequence_num": 2},
+                         {"channel": "heartbeats", "sequence_num": 3},
+                         {"channel": "heartbeats", "sequence_num": 4}, update])
+    monkeypatch.setattr("quantaris.adapters.coinbase.connect", lambda *args, **kwargs: socket)
+    adapter = CoinbaseAdapter()
+    try:
+        events = [event async for event in adapter.stream("BTC-USD")]
+        assert [event.sequence for event in events] == [0, 5]
+        assert events[1].previous_sequence == 0
+    finally:
+        await adapter.close()
+
+
+@pytest.mark.asyncio
+async def test_coinbase_stream_actual_connection_gap_fails_closed(monkeypatch):
+    socket = FakeSocket([coinbase_message(), {"channel": "heartbeats", "sequence_num": 2}])
+    monkeypatch.setattr("quantaris.adapters.coinbase.connect", lambda *args, **kwargs: socket)
+    adapter = CoinbaseAdapter()
+    try:
+        stream = adapter.stream("BTC-USD")
+        assert (await anext(stream)).kind == "snapshot"
+        with pytest.raises(AdapterError, match="connection sequence gap"):
+            await anext(stream)
+    finally:
+        await adapter.close()

@@ -40,25 +40,42 @@ Official pin provenance was checked against [checkout commit](https://github.com
 
 No remote mutation, GitHub approval, full history secret scan, dependency vulnerability scan or real browser run was executed by this reviewer. Those outputs must be recorded by the roles actually running them. Private repository protection API and independent approving-identity limits are documented by Governance; native review does not manufacture GitHub approvals. Authenticated exchange/trading/tenant security is outside Phase 1. Local-only architecture requires continued loopback/no-private-transport tests by core QA.
 
-## Inspected file digests
+## Post-commit affected-scope review
 
-Final affected-scope re-review snapshot, 2026-12-01.
+Reviewed committed revision `19cb5e5086e3bdbef1808e7788901c8a5b10faef` on 2026-12-01, plus the explicitly identified working-tree soak correction below. Original findings/rechecks above remain historical evidence; the canonical source table now hashes committed Git blob payload bytes after repository line-ending normalization rather than raw Windows checkout bytes. This avoids CRLF-only differences. SHA256 here hashes blob content, not Git's type/size object header.
 
-| File | SHA256 |
-| --- | --- |
-| `.github/workflows/ci.yml` | `c2ffa37c06858efed4ac760de913f1a7fd2d33261aa0b9796a320f881f60a7b4` |
-| `.github/CODEOWNERS` | `bfa5a85d74ce5867c69309031aa158bc026b7cc2a3ba648f25b28e4aca795f9b` |
-| `.github/dependabot.yml` | `c5d9cdc38cae054819e3ebc37071aafab3635a214628f6fa971fb74a87a9e3af` |
-| `.github/ISSUE_TEMPLATE/work-package.yml` | `4b132855a919dc158cf7402dba9efb477827f99595bc87c32b0c3376adc25063` |
-| `.github/ISSUE_TEMPLATE/defect.yml` | `9ad201c64bdcf3c9704f6115405778649fd1787c7456676a551d8a0a640f030f` |
-| `.github/pull_request_template.md` | `1d05514b6176791945aa0a8ce8eab28c0b336b706ea6b1248ab55ce768d33e64` |
-| `scripts/github_governance.py` | `80df7763e5d956b9c967a07f02805ab8b3867b543a7ee80a47459db47307f888` |
-| `scripts/validate_docs.py` | `9f485e76c54a90d3f9aead51b7983804aecaaa0671d2fc554f1f18516618b155` |
-| `scripts/browser_smoke.py` | `28153f7d264cd3c89e0e767f3cce1de037045f05f299923d86adb579a81d3001` |
-| `requirements.lock` | `667c2c3064d5e55aee42c0bccc7933695ea1c2398a1f0fa3dcb4a32bd7929142` |
-| `pyproject.toml` | `6d3d0b8c5e3001757dd818329323dd33eea88aff3083409bf3e22fde845baa17` |
-| `src/quantaris/static/index.html` | `b8ea36bf6e1fef2d0176ecb2fc1d2a4c57c1873fe3456e1b49ae1e3e16ad28c2` |
-| `src/quantaris/static/app.js` | `0cfdb2bef8111e5a54ae7f9367d704e3ac62cac4a461b3e8e6d117fa1151a5eb` |
-| `src/quantaris/static/app.css` | `14787b598dc86f9b2158ce3661712389b1f0c570a0d12b02f97b6a0a2491b638` |
-| `tests/test_dashboard.py` | `21a48e3a863b57545a63a87626a94ef4e9a4ac323b38e52ed4046444c1f7c5e5` |
-| `tests/test_governance.py` | `6d847cc34f2ab058039af5f2f265cb646b771fd32a45165bcc91293b494023e7` |
+Additional scope: `scripts/scan_secrets.py` and `scripts/soak_public.py`. No new GitHub account approval or remote mutation was made by this reviewer. Hosted CI success was reported by the Orchestrator; this reviewer did not independently query its run and does not use that report as a fabricated local execution result.
+
+- Staged-secret wrapper uses argument-list subprocess calls, captures patch without printing, sends it to Gitleaks stdin with redaction, and forwards scanner exit status. An independent mocked execution confirmed exact stdin, redaction flag, exit code 23 propagation and empty stdout, with no external call. The binary path is explicitly supplied; verification of that binary remains the operator's responsibility.
+- SOAK-01 (Medium, remediated): original committed soak called `engine.start()` before `try/finally`; startup failure could skip close. Working-tree correction moves startup inside cleanup protection. An independent mocked startup-failure execution observed close executing.
+- SOAK-02 (Low, remediated): synchronized validity alone did not describe final freshness. Corrected output includes stale and age_ms. Independent mocked normal completion returned a valid-but-6000ms-old book as stale with age_ms 6000 and closed the engine. The test used no live public connection and wrote only into a temporary directory.
+- Scoped Ruff check on both scripts passed. Governance and updated dashboard checks re-ran: 3 passed in 0.38s. No full trading reliability or soak-duration performance claim is made.
+
+Decision: no remaining blocking finding in the reviewed governance/UI/new-script scope, including the identified soak correction. This recommendation remains conditional on final core review, actual final-revision CI/security results and real mandatory remote review/protection controls. Source changes after the digests below require affected review; documentation-only updates do not manufacture a GitHub approval.
+
+## Canonical committed source digests
+
+Git revision: `19cb5e5086e3bdbef1808e7788901c8a5b10faef`. Workspace comparison normalizes CRLF to LF for these repository text files; a match establishes equivalence to the inspected committed bytes, not a different code revision.
+
+| File | SHA256 of committed blob content | Normalized workspace |
+| --- | --- | --- |
+| `.github/workflows/ci.yml` | `c2ffa37c06858efed4ac760de913f1a7fd2d33261aa0b9796a320f881f60a7b4` | matches committed content |
+| `.github/CODEOWNERS` | `bfa5a85d74ce5867c69309031aa158bc026b7cc2a3ba648f25b28e4aca795f9b` | matches committed content |
+| `.github/dependabot.yml` | `c5d9cdc38cae054819e3ebc37071aafab3635a214628f6fa971fb74a87a9e3af` | matches committed content |
+| `.github/ISSUE_TEMPLATE/work-package.yml` | `4b132855a919dc158cf7402dba9efb477827f99595bc87c32b0c3376adc25063` | matches committed content |
+| `.github/ISSUE_TEMPLATE/defect.yml` | `9ad201c64bdcf3c9704f6115405778649fd1787c7456676a551d8a0a640f030f` | matches committed content |
+| `.github/pull_request_template.md` | `1d05514b6176791945aa0a8ce8eab28c0b336b706ea6b1248ab55ce768d33e64` | matches committed content |
+| `scripts/github_governance.py` | `80df7763e5d956b9c967a07f02805ab8b3867b543a7ee80a47459db47307f888` | matches committed content |
+| `scripts/validate_docs.py` | `9f485e76c54a90d3f9aead51b7983804aecaaa0671d2fc554f1f18516618b155` | matches committed content |
+| `scripts/browser_smoke.py` | `28153f7d264cd3c89e0e767f3cce1de037045f05f299923d86adb579a81d3001` | matches committed content |
+| `requirements.lock` | `4e69cbf8b59de68e80569d8fcbc844516b5669fccb5e5c43cd4517bfec921a62` | matches committed content |
+| `pyproject.toml` | `6d3d0b8c5e3001757dd818329323dd33eea88aff3083409bf3e22fde845baa17` | matches committed content |
+| `src/quantaris/static/index.html` | `b8ea36bf6e1fef2d0176ecb2fc1d2a4c57c1873fe3456e1b49ae1e3e16ad28c2` | matches committed content |
+| `src/quantaris/static/app.js` | `0cfdb2bef8111e5a54ae7f9367d704e3ac62cac4a461b3e8e6d117fa1151a5eb` | matches committed content |
+| `src/quantaris/static/app.css` | `7942c68b18d293d62cdebde73bca07ddac9293452b4aad308a656127d2776936` | matches committed content |
+| `tests/test_dashboard.py` | `21a48e3a863b57545a63a87626a94ef4e9a4ac323b38e52ed4046444c1f7c5e5` | matches committed content |
+| `tests/test_governance.py` | `6d847cc34f2ab058039af5f2f265cb646b771fd32a45165bcc91293b494023e7` | matches committed content |
+| `scripts/scan_secrets.py` | `90cc6e97eb3a7934f0c329d8b1f06b7f1bb7808f08c11f4a827f1572daf9ceef` | matches committed content |
+| `scripts/soak_public.py` | `9dbc4836a69929a769c59a79f09ab044904be4bb53d032d764c586cb08ab0da7` | differs; correction reviewed separately below |
+
+Reviewed working-tree correction: `scripts/soak_public.py` normalized-content SHA256 `2cbae23d7246e5f1afbf8c7617788d772fbc1a9e2fc79c4cb1b814d99aca3abb`. Changes are startup cleanup placement plus explicit stale/age output, as described and tested above. The final commit containing these bytes must be linked by the Orchestrator.

@@ -13,6 +13,25 @@ from .base import AdapterError, BookEvent, Market, levels, normalized_symbol, no
 from .http import PublicHTTP
 
 
+def connection_sequence(message: dict, previous: int | None) -> int | None:
+    """Validate the shared connection sequence, including control envelopes.
+
+    Subscription acknowledgements and heartbeat envelopes consume sequence
+    numbers too. Market-only continuity would falsely flag their slots as gaps.
+    """
+    if message.get("type") == "error":
+        raise AdapterError("Coinbase rejected public subscription")
+    sequence = message.get("sequence_num")
+    if type(sequence) is not int or sequence < 0:
+        raise AdapterError("Coinbase connection sequence missing")
+    if previous is not None:
+        if sequence <= previous:
+            return None
+        if sequence != previous + 1:
+            raise AdapterError("Coinbase connection sequence gap")
+    return sequence
+
+
 def parse_level2(message: dict, symbol: str, previous: int | None = None) -> BookEvent | None:
     if message.get("type") == "error":
         raise AdapterError("Coinbase rejected public subscription")
@@ -24,8 +43,8 @@ def parse_level2(message: dict, symbol: str, previous: int | None = None) -> Boo
     if previous is not None:
         if sequence <= previous:
             return None
-        if sequence != previous + 1:
-            raise AdapterError("Coinbase level2 sequence gap")
+        # Connection continuity is checked before channel filtering in stream().
+        # previous here refers only to the prior accepted market-data event.
     events = [event for event in message.get("events", []) if event.get("product_id") == symbol]
     if not events:
         raise AdapterError("Coinbase level2 product mismatch")
@@ -81,8 +100,14 @@ class CoinbaseAdapter(PublicHTTP):
             await socket.send(json.dumps({"type": "subscribe", "product_ids": [symbol], "channel": "level2"}))
             await socket.send(json.dumps({"type": "subscribe", "product_ids": [symbol], "channel": "heartbeats"}))
             previous = None
+            previous_envelope = None
             async for raw in socket:
-                event = parse_level2(json.loads(raw), symbol, previous)
+                message = json.loads(raw)
+                sequence = connection_sequence(message, previous_envelope)
+                if sequence is None:
+                    continue
+                previous_envelope = sequence
+                event = parse_level2(message, symbol, previous)
                 if event is not None:
                     if previous is None and event.kind != "snapshot":
                         raise AdapterError("Coinbase delta before snapshot")
