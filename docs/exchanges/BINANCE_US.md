@@ -1,0 +1,9 @@
+# Binance.US
+
+Classification: public market data only. Official source review 2026-12-01.
+
+[API specification](https://docs.binance.us/) documents public GET `https://api.binance.us/api/v3/exchangeInfo`, GET `/api/v3/depth` and raw spot socket `wss://stream.binance.us:9443/ws/<symbol>@depth@100ms`. This implementation uses Binance.US only, never an international Binance fallback. [Official supported-state list](https://support.binance.us/en/articles/9842798-list-of-supported-and-unsupported-states-and-regions) includes California at review time. Account identity, asset access, API permissions and current terms still require review before any future private integration.
+
+Implemented: metadata-derived BASE-QUOTE symbols, PRICE_FILTER tick size, LOT_SIZE increment, normalized status, REST depth up to 5000 levels and WS incremental absolute level replacement. Stream opens before REST snapshot so websocket frame buffering captures intervening events. Discard events with u <= local sequence. Accept overlapping ranges spanning local sequence+1; fail closed if U > local sequence+1 or range malformed. A stale REST snapshot is retried at most three times before reconnect is required. Socket buffers and message size are bounded. Duplicate frames never advance freshness in core book handling.
+
+Limitations: snapshot truncation means unseen depth outside the initial 5000 levels is not authoritative until updated. No checksum exists in this selected diff protocol. Exchange timestamps describe event emission, not execution latency. No authenticated operations exist. HTTP 418/429 yields a bounded rate-limit cooldown; blocked jurisdictions and HTTP access refusals are recorded, never circumvented. Deterministic protocol tests are separate from CONNECTIVITY_RESULTS.json public probe evidence.

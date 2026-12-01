@@ -1,0 +1,100 @@
+{
+  "verified_at_utc": "2026-12-01T22:09:17.975754+00:00",
+  "method": "Bounded public spot discovery, snapshot and depth updates; no credentials or orders",
+  "limitations": "Transport latency is not order execution latency. One bounded probe is not a soak test.",
+  "results": [
+    {
+      "exchange": "coinbase",
+      "trading_enabled": false,
+      "public_only": true,
+      "markets": 903,
+      "events": 3,
+      "snapshot_received": true,
+      "delta_received": true,
+      "market": {
+        "exchange": "coinbase",
+        "symbol": "BTC-USD",
+        "base": "BTC",
+        "quote": "USD",
+        "price_increment": "0.01",
+        "quantity_increment": "0.00000001",
+        "status": "online"
+      },
+      "received_event_bid_levels": 12,
+      "received_event_ask_levels": 14,
+      "snapshot_levels": {
+        "bids": 12697,
+        "asks": 25685
+      },
+      "domain_apply_ms": {
+        "samples": 3,
+        "min": 4.232600098475814,
+        "max": 130.36069995723665,
+        "latest": 18.08760000858456
+      },
+      "last_sequence": 2,
+      "last_receive_time_ms": 1796162960781,
+      "last_bid_levels": 12,
+      "last_ask_levels": 14,
+      "book_valid": true,
+      "book_bid_levels": 12701,
+      "book_ask_levels": 25680,
+      "status": "public_snapshot_and_deltas_verified",
+      "rest_round_trip_ms": 573.7501999828964,
+      "ws_connection_ms": 414.96069997083396
+    },
+    {
+      "exchange": "binance_us",
+      "trading_enabled": false,
+      "public_only": true,
+      "markets": 629,
+      "events": 3,
+      "snapshot_received": true,
+      "delta_received": true,
+      "market": {
+        "exchange": "binance_us",
+        "symbol": "BTC-USDT",
+        "base": "BTC",
+        "quote": "USDT",
+        "price_increment": "0.01000000",
+        "quantity_increment": "0.00001000",
+        "status": "online"
+      },
+      "received_event_bid_levels": 0,
+      "received_event_ask_levels": 2,
+      "snapshot_levels": {
+        "bids": 402,
+        "asks": 1239
+      },
+      "domain_apply_ms": {
+        "samples": 3,
+        "min": 0.15059998258948326,
+        "max": 5.804099957458675,
+        "latest": 0.15059998258948326
+      },
+      "last_sequence": 3503140591,
+      "last_receive_time_ms": 1796162962445,
+      "last_bid_levels": 0,
+      "last_ask_levels": 2,
+      "book_valid": true,
+      "book_bid_levels": 404,
+      "book_ask_levels": 1241,
+      "status": "public_snapshot_and_deltas_verified",
+      "rest_round_trip_ms": 142.63889996800572,
+      "ws_connection_ms": 643.8576999353245
+    },
+    {
+      "exchange": "bitrue",
+      "trading_enabled": false,
+      "public_only": true,
+      "markets": 0,
+      "events": 0,
+      "snapshot_received": false,
+      "delta_received": false,
+      "status": "restricted_not_attempted",
+      "error": "Bitrue Terms of Use section 6 excludes United States users; integration disabled",
+      "rest_round_trip_ms": null,
+      "ws_connection_ms": null
+    }
+  ]
+}

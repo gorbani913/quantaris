@@ -1,0 +1,9 @@
+{
+  "channel": "l2_data",
+  "timestamp": "2026-12-01T20:00:00Z",
+  "sequence_num": 0,
+  "events": [{"type": "snapshot", "product_id": "BTC-USD", "updates": [
+    {"side": "bid", "price_level": "100.00", "new_quantity": "1.25000000", "event_time": "2026-12-01T20:00:00Z"},
+    {"side": "offer", "price_level": "101.00", "new_quantity": "2.00000000", "event_time": "2026-12-01T20:00:00Z"}
+  ]}]
+}

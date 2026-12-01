@@ -1,0 +1,17 @@
+name: Defect
+description: Reproducible failure; never include credentials
+title: "[Defect] "
+labels: ["type:defect"]
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Requirement, reproduction, expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence, impact, tests and acceptance criteria
+    validations:
+      required: true
