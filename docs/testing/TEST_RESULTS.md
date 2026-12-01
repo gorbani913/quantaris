@@ -17,12 +17,12 @@ Actual outcome: **70 passed,1 warning in3.01s**, exit0. Domain80 statements,2 mi
 | Whole lint/security | Orchestrator reports Ruff/Bandit clean; independent governance reviewer ran affected checks | Final complete gate evidence owned by Orchestrator |
 | Dependency audit | Final locked audit including setuptools84.2.1 reports no known vulnerabilities | Advisory snapshot; final lock must be scanned |
 | Secret scan | Checksum-pinned Gitleaks workflow configured | Root executed staged404321 bytes and2-commit/history367624 bytes scans with no leaks;bounded evidence,not proof of zero secrets |
-| Wheel | Local successful build reported by Orchestrator | Clean hosted build pending |
+| Wheel | Local and clean Ubuntu hosted wheel builds passed, artifacts uploaded | No production release |
 | Browser | BROWSER_RESULTS.json: passed Edge158.0.4370.33, isolated service health200, fixture/exact values/search/selection,390px viewport,outage/recovery,no unexpected errors | Clearly synthetic fixture; final edited UI browser revision confirmed by owning reviewer |
 | Public connectivity | CONNECTIVITY_RESULTS.json: Coinbase903/Binance.US629 markets, snapshots+deltas through core validator | Short session; Bitrue restricted before network |
 | Microbenchmark | BENCHMARK_RESULTS.json:10000 one-level deltas,p50=4.5µs,p95=5.1µs,p99=6.6µs,max53.0µs | Excludes IO/network/full-depth cost; no execution-latency/SLO claim |
 | Full-depth application | Coinbase snapshot12697 bids/25705 asks,3 apply samples4.23–130.36ms; Binance402/1239,3 samples0.151–5.804ms | Includes initial snapshot, insufficient sample for percentile claims |
-| Hosted CI | Initial commit19cb5e5 run46758020858 quality/security/browser passed | Corrected Coinbase revision requires its own committed/hosted checks |
+| Hosted CI | Corrected source e21b5dd passed quality/security/browser in PR46759080600 and push46759073735 | Current exact documentation head also needs its PR checks; no merge bypass |
 
 Independent reports: INDEPENDENT_CODE_REVIEW (actual /root/dashboard core/adapters reviewer), GOVERNANCE_REVIEW (actual /root/architecture_docs UI/governance reviewer, excluding own docs). Source digests identify reviewed snapshot; changes require focused rereview.
 
@@ -32,7 +32,7 @@ Persistence tests establish durable retained raw events and bounded queries. Ret
 
 ## Final local reconciliation — 2026-12-01
 
-This entry supersedes earlier pending local-review/scan/browser/hardware entries above. Final remote revision checks remain pending.
+This entry supersedes earlier pending local-review/scan/browser/hardware entries above. Corrected source revision e21b5dd9d11674840b3d597f17d5e9545e4390e5 passed all quality/security/browser jobs in actual PR CI46759080600 and push CI46759073735. See GITHUB_WORKFLOW_STATUS for links and readback evidence.
 
 Corrected Coinbase issue #12 checks every shared connection envelope before filtering market events; acknowledgements consume sequence slots. Original failed soak is preserved in PUBLIC_SOAK_BEFORE_FIX.json. The corrected integrated Engine soak ran 45.06 seconds: Coinbase 702 messages and Binance.US 132 messages, each with zero transport/protocol errors and zero reconnects. Both books were valid/fresh (ages 10 ms and 64 ms). Bitrue's restriction event is expected; no Bitrue network request occurred. This bounded test does not establish long-run reliability.
 
@@ -42,4 +42,4 @@ Root repeated actual public browser verification after the fix: both venue rows 
 
 Authorized read-only discovery resolved initial sandbox hardware restrictions: ENVIRONMENT_INVENTORY.json and LOCAL_ENVIRONMENT.md record i5-8600K six cores, RAM 17035137024 bytes, Windows 10 Home, D: free 583227682816 bytes, GTX1060 6GB, Docker 28.1.1 and WSL2. Volume-to-physical-device mapping remains unverified; Rust is absent from PATH, CUDA toolkit is not established.
 
-Initial feature commit 19cb5e5 is on draft PR [#11](https://github.com/gorbani913/quantaris/pull/11), with initial hosted run 46758020858 quality/security/browser success. Corrected source has not yet been attributed a final commit/run here. Governance must append actual final commit, applicable scans, push/PR checks and Git status after execution. Private-plan protection and approving-identity limits remain; auto-merge disabled, no main push/merge, no Phase2/trading/production authorization.
+Reviewed corrected source e21b5dd is pushed to [PR #11](https://github.com/gorbani913/quantaris/pull/11). [PR CI46759080600](https://github.com/gorbani913/quantaris/actions/runs/46759080600) and [push CI46759073735](https://github.com/gorbani913/quantaris/actions/runs/46759073735) both passed all three jobs, including clean install/build,70 tests/coverage, full-history secrets/advisory/static scans and real Chromium smoke. Final local staged Gitleaks scanned135148 bytes; full history scanned3 commits/452890 bytes, no leaks. Exact locked dependency audit including setuptools84.2.1 found no known vulnerabilities. Private-plan protection and approving-identity limits remain; auto-merge disabled, no main push/merge, no Phase2/trading/production authorization. Documentation-only evidence commits can follow; read exact Git/PR head and checks.
