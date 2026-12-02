@@ -14,7 +14,20 @@ from collections.abc import Callable
 ROOT = Path(__file__).resolve().parents[1]
 ZERO = "0" * 40
 SHA = re.compile(r"^[0-9a-f]{40}$")
-PREFIXES = ("feature/", "fix/", "security/", "refactor/", "docs/", "test/", "perf/")
+# Match only the two ecosystems configured in .github/dependabot.yml. This lets
+# reviewed evidence be committed to an existing dependency PR without bypassing
+# ref safety or granting that branch any merge authorization.
+PREFIXES = (
+    "feature/",
+    "fix/",
+    "security/",
+    "refactor/",
+    "docs/",
+    "test/",
+    "perf/",
+    "dependabot/pip/",
+    "dependabot/github_actions/",
+)
 
 
 def ancestor(remote: str, local: str, root: Path = ROOT) -> bool:

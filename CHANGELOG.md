@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01 ? Controlled dependency maintenance
+
+WebSockets candidate17.4now has an exactlock/security minimum, real-library all-five transport tests and bounded public compatibility evidence;359full cases passed locally. Actions15?17are deferred on unresolved official production-lock/shipped-bundle security findings. Permanent Governance Agent maintenance ownership and named bot-branch evidence handling preserve all merge/ref safety rules. PR18must pass its own exact-head independent/CI/security/owner/gate procedure before merge. No Phase2, private keys or live trading.
+
+
 ## 2026-12-01 ? Owner-authorized Phase1 merge
 
 PR14at607d9c5 was squash-merged e706d58 only after all seven owner conditions, exact-head CI/security and independent review, current main and unchanged merge audit passed. Main/full-tree synchronization and fresh isolated startup/browser verified; public8001remains safe. Requested postmerge status/handoff/authorization/audit/acceptance/risks are recorded through ordinary docs issue19. No source/policy/control change, production release, unrestricted future merging, live trading or Phase2.

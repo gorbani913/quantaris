@@ -38,6 +38,58 @@ def test_push_guard_permits_new_and_fast_forward_branches():
     assert seen == [(OLD, HEAD)]
 
 
+DEPENDABOT_BRANCHES = (
+    "dependabot/pip/websockets-gte-15-and-lt-18",
+    "dependabot/github_actions/actions/checkout-7.0.1",
+    "dependabot/github_actions/actions/setup-python-7.1.0",
+    "dependabot/github_actions/actions/upload-artifact-7.0.2",
+)
+
+
+@pytest.mark.parametrize("branch", DEPENDABOT_BRANCHES)
+def test_configured_dependabot_candidates_admit_new_and_fast_forward_evidence_commits(branch):
+    target = "refs/heads/" + branch
+    assert validate_push(update(target=target, remote=ZERO), lambda _old, _new: False) == []
+    seen = []
+    assert validate_push(update(target=target), lambda old, new: seen.append((old, new)) or True) == []
+    assert seen == [(OLD, HEAD)]
+
+
+@pytest.mark.parametrize("branch", DEPENDABOT_BRANCHES)
+def test_dependabot_name_never_bypasses_deletion_or_ancestry_checks(branch):
+    target = "refs/heads/" + branch
+    assert "deletion" in ";".join(validate_push(update(target=target, local=ZERO), lambda _a, _b: True))
+    assert "non-fast-forward" in ";".join(validate_push(update(target=target), lambda _a, _b: False))
+
+
+@pytest.mark.parametrize(
+    "target",
+    [
+        "refs/heads/dependabot/npm/package-1.0.0",
+        "refs/heads/dependabot/docker/python-3.13",
+        "refs/heads/dependabot/unknown/update",
+        "refs/heads/dependabot/pip-pretender/update",
+        "refs/heads/dependabot/github_actions-pretender/update",
+        "refs/heads/dependabot/main",
+        "refs/tags/dependabot/pip/version",
+    ],
+)
+def test_dependabot_allowance_is_limited_to_configured_ecosystem_branch_prefixes(target):
+    assert validate_push(update(target=target, remote=ZERO), lambda _a, _b: True)
+
+
+def test_mixed_dependabot_push_refuses_main_unknown_deletion_and_non_fast_forward():
+    allowed = update(target="refs/heads/" + DEPENDABOT_BRANCHES[0])
+    refused = [
+        update(target="refs/heads/main"),
+        update(target="refs/heads/dependabot/npm/unknown"),
+        update(target="refs/heads/" + DEPENDABOT_BRANCHES[1], local=ZERO),
+    ]
+    for line in refused:
+        assert validate_push(allowed + line, lambda _a, _b: True)
+    assert validate_push(allowed + update(target="refs/heads/feature/ordinary"), lambda _a, _b: False)
+
+
 @pytest.mark.parametrize(
     "line",
     [
