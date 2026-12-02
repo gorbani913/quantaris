@@ -1,39 +1,38 @@
 # Agent handoff
 
-Load AGENTS.md, PROJECT_CONTEXT.md, PROJECT_STATUS.md, this file, BACKLOG/OPEN_ISSUES, ADR0004, final review and actual Git/PR/checks. Latest PHASE1_CONTINUATION_DIRECTIVE and EXCHANGE_EXPANSION_DIRECTIVE under docs/project/directives supersede conflicting earlier rules. Repository files are authoritative; no chat memory is needed.
+Read AGENTS.md, PROJECT_CONTEXT.md, PROJECT_STATUS.md, this file, the latest owner authorization, acceptance report, risks, current Git status and actual GitHub checks. Repository files and GitHub evidence are authoritative; no prior chat memory is required.
 
-## Current state
+## Completed merge and verification
 
-Source4c0f4ee07d2c4e9161ea5630bbd7a6fe3f18aeae is pushed on feature/13-phase1-continuation, [PR14](https://github.com/gorbani913/quantaris/pull/14), [issue13](https://github.com/gorbani913/quantaris/issues/13). Source CI46775424452 passed all quality/security/browser jobs on4c0f4ee; evidence-head checks remain required. Evidence/attestation follow-up may move head, requiring its own latest checks. Old PR11 is closed as superseded without branch/history deletion; main314e8ba is untouched. Preserve staged/working evidence; do not restart or duplicate verified work.
+Phase1 PR14 is **MERGED** by the owner's conditional authorization. Approved head607d9c5a4485c5139a7fe54abb2180cdbe4fa164 became squash commit e706d586a5a52002f85675c296d6b30d0c306363 on main. The complete file tree equals the reviewed head. Local main was fast-forwarded and fresh-process startup verified. Original feature/13-phase1-continuation and review commits are preserved. Do not repeat implementation or try to merge closed PR14 again.
 
-Five public venues, dynamic canonical catalog/overlap monitoring, exact books, isolated ordered processing and separate batch persistence are implemented. runtime.py/persistence.py own implementations; engine.py/storage.py are compatibility exports. History has bounded credits/bytes/disk, schema3, nonreused cursor IDs, checkpoint/retention anchors, historical reconstruction and backup/restore. Historical books are always historical/stale. Monitoring reference volume is labeled same canonical base AND quote; it is not executable liquidity/profitability.
+Before merging, root refreshed main and verified exact head, all current-head quality/security/browser checks, resolved blockers, secret/dependency results, current target and exclusive safe mode; unchanged merge_gate passed using actual owner-comment7330468069. The complete uninvolved review covers73canonical source/config/policy hashes. Evidence:
+- [Actual merge, seven checks and original eligibility audit](evidence/governance/PR14_MERGE_RESULT.json).
+- [Owner conditional authorization and future restrictions](docs/project/MERGE_AUTHORIZATION_RECORD.json).
+- [Verbatim owner directive](docs/project/directives/PHASE1_MERGE_AUTHORIZATION.md).
+- [Latest reviewed-head CI](https://github.com/gorbani913/quantaris/actions/runs/46776745959).
+- [Postmerge fresh fixture/browser and public service verification](docs/testing/POSTMERGE_STARTUP_RESULTS.json).
 
-Root reports335local tests/domain97.70%line/Ruff174/mypy10 and clean frozen-source scan/build evidence. The genuine nonauthor final_review independently executed331full plus affected checks and reviewed73source/config/policy paths; committed comparison and genuine PR-specific attestation follow actual source commit. Scoped reviewers must not be relabeled as one global identity. Hosted source CI is verified; evidence-follow-up head requires its own checks.
+Squash changes ancestry. evidence/governance/final-review.json remains immutable PR14historical provenance; its old reviewed ancestor is not a future PR's ancestor merely because bytes match. A future PR needs its own actual independent report/attestation, actual PR number and reachable reviewed checkpoint. Preserve the old feature branch, verify canonical bytes and obtain renewed real review; never weaken ancestry/report/source checks to reuse the old artifact.
 
 ## Operate locally
 
-Use README's locked Python3.13 install, then from D:\Quantaris:
+From D:\Quantaris use the locked Python3.13 environment and README:
 
     .\.venv\Scripts\python.exe -m quantaris
 
-Use the printed URL; current verified user service is http://127.0.0.1:8001/, root launch PID19516 checkpoint. DEPLOYED_SERVICE_VERIFICATION.json confirms application=quantaris, public mode and real Edge root200. Port8000 belongs to unrelated maestro-ai-ai-agents-1 Docker; leave it running. Check actual process/health identity and database ownership before restarting; PIDs can be reused. Do not run two instances against data/market.sqlite3. `--port 8001 --strict-port` requires that exact free port. --fixture needs an isolated QUANTARIS_DB and visible synthetic labels. Initial Gemini discovery can take about three minutes due public pacing. Ctrl+C stops an interactive owned service; never indiscriminately kill port owners.
+Use the printed URL; the verified running public service is http://127.0.0.1:8001/. Another Docker application owns8000. Never stop an unknown listener or use a historical PID without verifying executable, command line and application health. Do not start a second process on data/market.sqlite3. `--port 8001 --strict-port` requires that exact free port. Fixture tests must use isolated storage and explicit synthetic labels. Gemini's paced full discovery can take roughly three minutes.
 
-The final181.053s frozen-source deployed observation had174samples,3557markets/15subscriptions/88canonical overlaps, zeroAPI/ingress/history rejections and84172committed events. Any-fresh venue samples were1.0 for all five; all-three-books freshness varied: CB/Kraken1.0, Binance.988506, Gemini.971264, Bitstamp.965517. Bitstamp had two measured recoveries. Keep stale periods visible; do not infer perfect uptime.
+Public service /healthz reports application=quantaris, MARKET_DATA_ONLY and live_trading_enabled=false. Fresh postmerge browser verification used a separate disposable fixture service; it did not duplicate exchange connections or alter the public database. Ctrl+C stops an interactive owned process; verify drain/cleanup diagnostics. Follow operations backup/restore and capacity procedures.
 
-History grew63610880B in that interval: roughly30.35GB/day if sustained,5GiBabout4.2h, not guaranteed seven days. Follow backup/capacity docs before rotation/compaction. Older FINAL300s predates ranking and LIQUIDITYsource_changed=true cannot certify final source; preserve their limits. Signed source/receive clock offsets are not one-way latency. D: is SATA HDD; short synthetic throughput is not full-depth sustained capacity.
+runtime.py and persistence.py contain implementations; engine.py and storage.py are compatibility exports. History is bounded, exact, checkpointed and historical/stale on replay. Discovery is broader than subscriptions. Same-pair reference volume is a relevance proxy, not local executable liquidity. USD/USDT/USDC and unknown identities remain separate.
 
-## Next executable work
+## Remaining work boundaries
 
-1. Read current PR14 head/checks and finish required quality/security/browser monitoring/remediation. Root records actual new run URLs; do not reuse PR11 green runs.
-2. Compare committed source/report blobs with complete final-review manifest; the actual uninvolved reviewer creates honest PR14 attestation. Refresh only affected review if source changes.
-3. Reconcile final forty-condition report/status with real CI/scan/build/service evidence and known storage/reliability limits; keep issue13 open until closure criteria are genuinely met.
-4. Present the concrete DRAFT controlled merge policy for explicit owner approval. All merges remain unauthorized until that decision. Sensitive changes additionally bind exact PR/head. No agent originates or infers owner approval; only an actual decision may be recorded under the proposal's authorized procedure.
+The authorized postmerge closeout is ordinary documentation/evidence only, tracked by issue19. It requires its own independently reviewed PR, exact-head CI and successful merge audit. No code, CI, dependency, gate, security, architecture or hash-bound policy edit is needed for this closeout. Once synchronized, stop at the Phase1 boundary and await a new owner task; Phase2 is not authorized.
 
-Processes: root core/integration/remote; exchange_adapters protocols/research and independent UI review; dashboard UI and independent adapter review; architecture_docs governance and independent root-core review; fresh final_review complete nonauthor review. See AGENT_HANDOFFS for ownership/evidence.
+Future PRs retain branches, tests, security, independent review and controlled validation. Financial, security and architectural changes require explicit owner approval; the actual PR14approval does not authorize another sensitive head or unrestricted future auto-merging. The repository remains private/Free with auto-merge disabled. Do not fabricate owner decisions or formal GitHub reviewer identities.
 
-Stay private on GitHub Free; no upgrades, paid service, unrelated changes or direct main/force push. Local hooks are installed but not server protection. USD/USDT/USDC, networks, unknown fees and venue asset membership remain distinct. Bitrue stays unconnected. No exchange secrets, private/live trading, production release or Phase2 authorization exists.
+Residual risks: observed stale/recovery intervals; only minutes of live reliability evidence; five-GiBphysical storage ceiling versus much faster measured growth than seven-day capacity; physical SQLite compaction/rotation and backups; HDD/GIL/full-depth capacity; uncalibrated source clocks; unknown account fees/private eligibility/networks; bypassable Free-plan local controls; no power-loss/hardware-fault or production/SLO proof. See OPEN_ISSUES and the forty-condition report. No net profits or executable arbitrage have been demonstrated.
 
-
-Final reviewed source/report checkpoint:9406478c6d9a5abe8922002482c0a0504f27a04d. Only static REST discovery labeling changed after4c0f4ee; existing DOM regression and actual Edge pass, and the uninvolved reviewer refreshed its complete73-path manifest/report. evidence/governance/final-review.json binds this checkpoint and is verified with production verify_review; subsequent documentation/attestation-only commits preserve it. Fetch current PR14 checks and run `python -m scripts.validate_pr 14` before every merge decision. The owner controlled-policy and sensitive-head approval remains absent; never manufacture it.
-
-Process-crash WAL recovery was now actually exercised on a disposable isolated fixture database: committed snapshot survived abrupt os._exit73, uncommitted deletion rolled back, integrity_check=ok, reconstruction valid/historical/stale and subsequent cursor IDs1,2. CRASH_RECOVERY_RESULTS.json contains child source and evidence. This does not certify physical power-loss/hardware faults. Keep the running8001 public service and unrelated8000 Docker service untouched.
+Actual roles/review processes and source provenance remain in AGENT_HANDOFFS. All Phase1 source work and335-test verification are retained. No private keys, orders, live trading, production release, customer activation or Phase2.

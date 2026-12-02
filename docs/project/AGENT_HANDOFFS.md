@@ -1,3 +1,11 @@
+# Current merge-closeout handoff
+
+Owner-authorized PR14head607d9c5 was squash-merged e706d58 after all seven conditions and unchanged gate passed. Main/tree/startup verified. Root authored only postmerge project documentation and actual authorization/audit/startup evidence (issue19); final_review is the actual independent reviewer, with the new report/attestation required before closeout merge. Root cannot self-approve. Original source reviewers and their executed work remain below as historical evidence.
+
+Future financial/security/architecture changes still need explicit owner approval; no unrestricted auto-merging, Phase2, live trading or private keys. After squash the old PR14attestation is historical: future PR evidence must bind its own actual PR and reachable reviewed checkpoint; do not weaken ancestor/source/report validation. See current PROJECT_STATUS/HANDOFF and MERGE_AUTHORIZATION_RECORD.
+
+## Historical pre-merge execution ledger (superseded status fields)
+
 # Agent execution and handoffs
 
 Current continuation2026-12-01.18provider-neutral roles in agents/ are not18claimed concurrent processes.

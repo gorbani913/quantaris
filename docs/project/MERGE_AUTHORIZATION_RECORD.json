@@ -1,0 +1,19 @@
+{
+  "source": "Owner message in current Codex conversation",
+  "recorded_at_utc": "2026-12-02T00:22:14.162683+00:00",
+  "approved_policy_sha256": "99cc8710c4ab3b5ed174c0c61f060a39b4779ef3aec85bd1da923cdb8d42847b",
+  "authorized_pr": 14,
+  "authorized_head": "607d9c5a4485c5139a7fe54abb2180cdbe4fa164",
+  "conditional": true,
+  "phase2_authorized": false,
+  "live_trading_authorized": false,
+  "unrestricted_future_merges_authorized": false,
+  "owner_comment_id": 7330468069,
+  "owner_comment_url": "https://github.com/gorbani913/quantaris/pull/14#issuecomment-7330468069",
+  "conditional_checks_satisfied": true,
+  "verified_squash_merge": "e706d586a5a52002f85675c296d6b30d0c306363",
+  "future_sensitive_approval": "Explicit owner approval required per financially sensitive, security-sensitive or architectural PR/head.",
+  "future_workflow": "Feature branch, actual current-head CI/security, independent review and passing controlled merge validation; no unrestricted future automatic merging.",
+  "original_policy_bytes": "MERGE_POLICY_PROPOSAL.md remains unchanged as the approved hash-bound snapshot; its historical DRAFT text is superseded only by this actual conditional owner decision.",
+  "phase1_engineering_complete": true
+}
