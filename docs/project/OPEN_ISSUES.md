@@ -18,3 +18,13 @@ Phase1 engineering and owner-authorized PR14merge are complete. Source blockers 
 Issue19records the requested postmerge docs/evidence through an ordinary feature PR and independent/current-head gates. It does not change risk limits, financial behavior, security, architecture or policy bytes. Dependency bot PRs are separate work requiring assessment, not automatically authorized sensitive changes.
 
 Preserved FINAL300s predates ranking; LIQUIDITY182s reports warmup source changes; DEPLOYED181s is its own frozen-source window and later display-label verification is separate. Never combine them into an invented uninterrupted run. Neither tests nor scans prove permanent absence of loss/vulnerabilities or profitability.
+
+
+## Dependency-maintenance follow-up after PR18
+
+- PR15/16/17remain open/status:deferred on independently reviewed upstream production security findings. Latest verified official releases did not resolve them. Updated Python/main and green appCI do not clear bundled JavaScript. Retained baseline Actions are not certified clean; Governance Agent owns ongoing source/SBOM/advisory review and future authorized patched candidates.
+- Actual17.4code/lock and deployment are verified after PR18squash1243098. Five venues connected; individual stale intervals remain possible. Source clocks/fees/private eligibility/profitability remain unproven.
+- A second older project collector was discovered sharing the DBand stopped after identity/handle checks. No exclusive runtime DBprocess lock was implemented; prevent duplicate starts operationally and validate pre-consolidation history lineage/replay. Do not erase records or assume old history is research-clean.
+- Verified backup/cold-checkpoint work preserved1,269,185checkpointed records; max durableID1,447,800survived later consolidation. The earlier checkpoint is not described as exclusive because the other collector was found later. Finite5GiBquota/manual WAL recovery/backup lifecycle remain; no seven-day capacity or power-loss/indefiniteoperation guarantee.
+
+These are maintenance/risk constraints, not authorization to start Phase2or change architecture/security/financial limits automatically.
