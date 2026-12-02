@@ -33,7 +33,7 @@ jobs:
       - run: python scripts/benchmark.py --output benchmark.json
       - run: python scripts/benchmark_pipeline.py --seconds 0.5 --output pipeline-benchmark.json
       - run: python -m pip wheel --no-deps --no-build-isolation . --wheel-dir dist
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: verification-and-wheel
           path: |
