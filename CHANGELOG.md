@@ -27,3 +27,6 @@ Development history only; no production release.
 ## Preserved foundation
 
 Earlier18provider-neutral roles, docs/ADRs, Python/FastAPI/Decimal/SQLite/static UI, two public venues,70tests and actual hosted CI remain historical verified work. Coinbase full-depth/control-envelope defects were corrected. No project restart, main merge, production release or later-phase activation occurred.
+
+
+Dependency batch actual result: PR18squash1243098/17.4deployed with359tests/current-head CI/review/security/gate; PR15?17security-deferred and revalidated against updatedmain. Permanent Governance Agent ownership established. History preserved through verified backup/checkpoint and duplicate-collector consolidation; old overlap/finite-capacity risks retained. No Phase2/live trading.

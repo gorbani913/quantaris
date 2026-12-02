@@ -1,0 +1,246 @@
+{
+  "recorded_at_utc": "2026-12-02T01:38:49.480313+00:00",
+  "authorized_scope": "Owner requested only PR15/16/17/18conditional updates and permanent Governance Agent maintenance; no Phase2.",
+  "merge": {
+    "headRefOid": "e97be35e818bccb24cdd936a565edcbadfe901d3",
+    "mergeCommit": {
+      "oid": "12430989f14db9ca24ab666e3c305eb283206525"
+    },
+    "mergedAt": "2026-12-02T01:23:01Z",
+    "state": "MERGED",
+    "url": "https://github.com/gorbani913/quantaris/pull/18",
+    "local_main": "12430989f14db9ca24ab666e3c305eb283206525",
+    "base_before_merge": "a1c05442cd9245772413c9c3b77d5c5f64eb17a4",
+    "reviewed_tree_identical": true,
+    "review_history_branch": "feature/18-websockets-maintenance",
+    "phase2_started": false,
+    "live_trading_enabled": false
+  },
+  "eligibility_audit": [
+    {
+      "eligible": true,
+      "head_sha": "e97be35e818bccb24cdd936a565edcbadfe901d3",
+      "merged": false,
+      "owner_change_comment": 7331611894,
+      "owner_policy_approval_verified": true,
+      "owner_policy_comment": 7330468069,
+      "policy_sha256": "99cc8710c4ab3b5ed174c0c61f060a39b4779ef3aec85bd1da923cdb8d42847b",
+      "pull_request": 18,
+      "repository": "gorbani913/quantaris",
+      "reviewer_id": "/root/final_review",
+      "sensitive_change_approval_verified": true,
+      "sensitive_paths": [
+        "docs/engineering/DEPENDENCY_POLICY.md",
+        "pyproject.toml",
+        "scripts/quality_gate.py"
+      ],
+      "timestamp_utc": "2026-12-02T01:21:55.786397+00:00",
+      "tool": "scripts.merge_gate",
+      "warning": "local attestation/control; not server branch protection"
+    }
+  ],
+  "ci": {
+    "run": 46786310833,
+    "head": "e97be35e818bccb24cdd936a565edcbadfe901d3",
+    "quality": "success",
+    "security": "success",
+    "browser": "success",
+    "tests_passed": 359,
+    "domain_line_coverage_percent": 97.7,
+    "known_python_advisories": 0,
+    "unauthorized_secrets_reported": 0
+  },
+  "owner_sensitive_comment": 7331611894,
+  "owner_policy_comment": 7330468069,
+  "deferred_after_updated_main": [
+    {
+      "pr": 15,
+      "at_utc": "2026-12-02T01:27:41.524359+00:00",
+      "updated_main": "12430989f14db9ca24ab666e3c305eb283206525",
+      "head": "c5a94be9afbaf5fe1ab10f9386340b57c3d493f1",
+      "pr_reported_base": "e706d586a5a52002f85675c296d6b30d0c306363",
+      "virtual_merge_tree": "2d74ca6fcd41ea07273a408a59ee16b5365e6d4d",
+      "updated_main_mergeability": "clean structural merge only; no unsafe Action execution",
+      "would_inherit_tested_websockets": "17.4",
+      "proposed_action_sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "upstream_production_lock_sha256": "4f8c64aa3807a20365c0b9c1ef4c4639549146a1ebd9ebe379e8fde1dff7938e",
+      "security_prerequisite_passed": false,
+      "decision": "DEFERRED",
+      "open_high_advisory": {
+        "id": "GHSA-qrxm-fqhp-jwvm",
+        "withdrawn_at": null,
+        "severity": "high"
+      },
+      "remote_ci_reused_as_current_approval": false,
+      "new_unsafe_ci_triggered": false,
+      "head_rewritten_or_pushed": false,
+      "comment": "https://github.com/gorbani913/quantaris/pull/15#issuecomment-7331732026"
+    },
+    {
+      "pr": 16,
+      "at_utc": "2026-12-02T01:27:44.206845+00:00",
+      "updated_main": "12430989f14db9ca24ab666e3c305eb283206525",
+      "head": "4f2cefb6fbaad3654e384f70cd2c35fbf5916707",
+      "pr_reported_base": "e706d586a5a52002f85675c296d6b30d0c306363",
+      "virtual_merge_tree": "08decfd63f94c183df823972fccde89707b335b5",
+      "updated_main_mergeability": "clean structural merge only; no unsafe Action execution",
+      "would_inherit_tested_websockets": "17.4",
+      "proposed_action_sha": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "upstream_production_lock_sha256": "75ff9899550d072e1b6c82d2ab23786f9b3c91b0a045271809bd05955bbb7471",
+      "security_prerequisite_passed": false,
+      "decision": "DEFERRED",
+      "open_high_advisory": {
+        "id": "GHSA-qrxm-fqhp-jwvm",
+        "withdrawn_at": null,
+        "severity": "high"
+      },
+      "remote_ci_reused_as_current_approval": false,
+      "new_unsafe_ci_triggered": false,
+      "head_rewritten_or_pushed": false,
+      "comment": "https://github.com/gorbani913/quantaris/pull/16#issuecomment-7331733321"
+    },
+    {
+      "pr": 17,
+      "at_utc": "2026-12-02T01:27:48.590652+00:00",
+      "updated_main": "12430989f14db9ca24ab666e3c305eb283206525",
+      "head": "2585ea1af0b1afbdd7d02ce10761df5ecbc58bd2",
+      "pr_reported_base": "e706d586a5a52002f85675c296d6b30d0c306363",
+      "virtual_merge_tree": "a97c5690386d011c883980fdf6a7892288b95132",
+      "updated_main_mergeability": "clean structural merge only; no unsafe Action execution",
+      "would_inherit_tested_websockets": "17.4",
+      "proposed_action_sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "upstream_production_lock_sha256": "1d91c8ae4f454eb20c364e8c6498258c467daf11d48b703d007a7010b3c85415",
+      "security_prerequisite_passed": false,
+      "decision": "DEFERRED",
+      "open_high_advisory": {
+        "id": "GHSA-qrxm-fqhp-jwvm",
+        "withdrawn_at": null,
+        "severity": "high"
+      },
+      "remote_ci_reused_as_current_approval": false,
+      "new_unsafe_ci_triggered": false,
+      "head_rewritten_or_pushed": false,
+      "comment": "https://github.com/gorbani913/quantaris/pull/17#issuecomment-7331734299"
+    }
+  ],
+  "permanent_owner": "GitHub Engineering Governance Agent",
+  "weekly_dependabot_config_unchanged": true,
+  "unrestricted_future_merges_authorized": false,
+  "deployment": {
+    "installed_websockets": "17.4",
+    "module_path": "D:\\Quantaris\\.venv\\Lib\\site-packages\\websockets\\__init__.py",
+    "package_consistency": "pipcheckpassed",
+    "public_health": {
+      "application": "quantaris",
+      "status": "ok",
+      "mode": "MARKET_DATA_ONLY",
+      "live_trading_enabled": false
+    },
+    "public_url": "http://127.0.0.1:8001/",
+    "connected_venues": 5,
+    "fresh_books_at_snapshot": 14,
+    "writer_error": null,
+    "storage_bytes": 2406146144,
+    "catalog": {
+      "discovered": 3557,
+      "active": 15,
+      "overlapping_pairs": 88
+    },
+    "fresh_fixture_browser": {
+      "suite": "local_fixture_browser_smoke",
+      "status": "passed",
+      "checks": [
+        "isolated fixture service health returned HTTP 200",
+        "fixture label, read-only mode, exact bid and fresh book rendered",
+        "real fixture catalog API integrated; discovery, subscriptions, overlaps and depth metrics distinct",
+        "overlap view switches and public fee links use safe HTTPS sources",
+        "search empty state and market selection work",
+        "supplementary synthetic123-market browser fixture remains bounded50 rows per page; pagination works",
+        "390px mobile viewport has no page horizontal overflow",
+        "API outage invalidates freshness and hides throughput",
+        "API recovery restores verified fresh snapshot",
+        "malformed HTTP200 status cannot retain fresh books; valid response recovers",
+        "no unexpected browser console or page errors"
+      ],
+      "browser_version": "158.0.4370.33",
+      "browser_executable": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+      "catalog_counts": {
+        "discovered": 1,
+        "active": 1,
+        "overlapping_pairs": 0
+      },
+      "console_errors": []
+    }
+  },
+  "history_backup": {
+    "operation": "consistent_online_public_history_backup",
+    "source": "D:\\Quantaris\\data\\market.sqlite3",
+    "destination": "D:\\Quantaris\\data\\archive\\pre-websockets17-20261202T010900Z-109e8b15.sqlite3",
+    "integrity_check": "ok",
+    "events": 1269185,
+    "last_event_id": 1269185,
+    "database_schema": 3,
+    "bytes": 1752600576,
+    "elapsed_seconds": 54.31381560000591,
+    "created_at_utc": "2026-12-02T01:09:54.539376+00:00",
+    "original_database_untouched": true,
+    "trading_enabled": false,
+    "reason": "Existing collector reached independent5GiBphysical budget before dependency deployment; preserve history before owned-process restart."
+  },
+  "history_checkpoint": {
+    "operation": "owned_dependency_restart_and_cold_wal_checkpoint",
+    "at_utc": "2026-12-02T01:29:30.551975+00:00",
+    "backup": "D:\\Quantaris\\data\\archive\\pre-websockets17-20261202T010900Z-109e8b15.sqlite3",
+    "checkpoint_result": [
+      0,
+      0,
+      0
+    ],
+    "events_before": 1269185,
+    "events_after": 1269185,
+    "last_id_before": 1269185,
+    "last_id_after": 1269185,
+    "bytes_before": 5368922480,
+    "bytes_after": 2036954880,
+    "integrity_check": "ok",
+    "elapsed_seconds": 172.22241160005797,
+    "history_rows_deleted": 0,
+    "source_database_preserved": true,
+    "storage_limit_changed": false,
+    "old_stop": "Only command-line-verified owned hidden collector was terminated after consistent backup; followup confirmed PID/listener absent before checkpoint. Abrupt stop, not graceful drain; non-durable queued frames are not claimed saved.",
+    "reason": "Pre-existing5GiBphysical quota failure and WALallocation; checkpoint preserves all committed rows/budget.",
+    "official_procedure": "https://www.sqlite.org/pragma.html#pragma_wal_checkpoint"
+  },
+  "duplicate_collector_consolidation": {
+    "at_utc": "2026-12-02T01:35:10.369553+00:00",
+    "stopped_secondary_pid": 16668,
+    "secondary_created_at": 1796170048.076012,
+    "shared_database_handle_verified": [
+      "D:\\Quantaris\\data\\market.sqlite3"
+    ],
+    "same_workspace_verified": true,
+    "primary_url": "http://127.0.0.1:8001/",
+    "primary_source": "public",
+    "primary_writer_error": null,
+    "primary_connected": 5,
+    "max_durable_id_before": 1447800,
+    "max_durable_id_after": 1447800,
+    "history_deleted": false,
+    "backup_unchanged": true,
+    "stop": "Only verified stale duplicate project collector terminated; parent shell and unrelated Docker untouched. Non-durable queued frames are not claimed saved.",
+    "quality_risk": "Retained pre-consolidation history may contain overlapping independent collector streams. Validate historical stream lineage/replay before future strategy analysis; no research-clean or profitability guarantee.",
+    "checkpoint_context_correction": "Earlier successful checkpoint confirmed the known owned PID stopped and SQLitebusy0/count preservation; another project collector was discovered later, so no exclusive single-writer interval is claimed.",
+    "phase2_started": false,
+    "live_trading_enabled": false
+  },
+  "remaining_risks": [
+    "DeferredActionproductionsecurityfindings remain unresolved; retained baselineJSnotcertifiedclean.",
+    "Before consolidation, two independent collectors shared history. Preserve it, but validate lineage/replay before research; no research-clean/profitability guarantee.",
+    "5GiBphysical storage limit is unchanged; manual checkpoint recovery is not automatic retention/compaction or seven-day capacity.",
+    "Minute-long connectivity tests do not establish continuous availability or execution readiness; clocks/accountfees/eligibility/networks remain unverified.",
+    "Local Free-plan governance controls are bypassable and are not server-enforced branch protection."
+  ],
+  "private_exchange_credentials_required": false,
+  "live_trading_enabled": false,
+  "phase2_started": false
+}
