@@ -1,5 +1,7 @@
 # Session log
 
+Historical entries describe then-current source; later checkpoints supersede their deferrals. PROJECT_STATUS/HANDOFF are active instructions.
+
 ## 2026-12-01 — Phase 1 initiation
 
 Owner authorized merged mandates, routine Phase 1 implementation/GitHub work, native multi-agent organization and repository-based continuity. Live trading, credentials and Phase 2 remain unauthorized.
@@ -31,3 +33,17 @@ Final acceptance remains pending corrected public soak,focused independent dispo
 Source revision `e21b5dd9d11674840b3d597f17d5e9545e4390e5` is committed and pushed to [PR #11](https://github.com/gorbani913/quantaris/pull/11). Both [PR CI 46759080600](https://github.com/gorbani913/quantaris/actions/runs/46759080600) and [push CI 46759073735](https://github.com/gorbani913/quantaris/actions/runs/46759073735) passed quality/security/browser, including clean Ubuntu install/build, 70 tests/coverage, advisory/static/full-history secret scans and actual Chromium fixture smoke. Independent reviewers report no blocking code findings. Post-fix public browser shows both venues FRESH; the 45.06-second integrated public run recorded Coinbase 702 and Binance.US 132 messages, each with zero errors/reconnects. Before-fix artifacts remain available.
 
 This checkpoint supersedes earlier pending implementation/test fields. Exact results, source hashes and limitations are authoritative in `docs/testing/TEST_RESULTS.md`, the two independent review reports, `docs/project/PHASE1_ACCEPTANCE.md` and `GITHUB_WORKFLOW_STATUS.md`. Subsequent documentation-only commits record evidence; read current Git/PR head and checks. No uncommitted implementation remains after the evidence commit. Only external protection/reviewer decisions and documented scope limitations remain: keep PR unmerged, Bitrue networking blocked, no paid purchase, live trading, production release or Phase 2 authorization.
+
+## 2026-12-01 - Continuation delivery and portable reconciliation
+
+Latest continuation/expansion mandate retained GitHubFree/private and authorized routine Phase1 work with concrete owner policy approval before merge. Source4c0f4ee07d2c4e9161ea5630bbd7a6fe3f18aeae is pushed on feature/13-phase1-continuation, issue13, PR14. Actual CI46775424452passed quality/security/browser:335tests/coverage/build/benchmark, static/advisory/history scans and real Chromium. PR11closed as superseded without merge or branch/history deletion; main314e8ba unchanged. Evidence-only follow-up still needs latest-head checks.
+
+Root authored core/integration; exchange_adapters protocols/research and independent UI review; dashboard frontend/browser and independent adapter review; architecture_docs governance and independent root-core review; fresh final_review no implementation and complete-scope independent review. Scoped and four global findings resolved. Root335tests/domain97.70%line/Ruff174/mypy10 and62580Bwheel/scans passed; global reviewer independently331full plus affected checks and73canonical-source comparison. Root verify_review accepted actual reviewer/manifest; no fabricated formal GitHub approval.
+
+Five public venues observed3557markets/15subscriptions/88canonical overlaps. Schema3/cursors/checkpoints/replay, isolated workers/backpressure, dynamic catalog and safe launcher supersede earlier raw-only/synchronous/two-venue/fixed-port limitations, preserving historical work.
+
+Final DEPLOYED_SERVICE_VERIFICATION records181.053s/174samples source unchanged, real Edge root200/no page errors, public MARKET_DATA_ONLY, zeroAPI/ingress/history rejection,84172events written. Any-fresh fractions1.0; all-active freshness CB/Kraken1.0,Binance.988506,Gemini.971264,Bitstamp.965517 and2Bitstamprecoveries.63610880Bgrowth forecasts30.35GB/day/5GiBabout4.2h if sustained, not seven-day capacity. Earlier300s and source-changed warmup runs remain historical bounded evidence.
+
+Read-only D: mapping independently confirmed disk0 ST1000DM010-2EP102 SATA1TBHDD. Quantaris8001/PID19516checkpoint verified; unrelated MaestroDocker8000 untouched. Installed controls are bypassable, policy DRAFT/unapproved, merge_gate refused and audit recorded. Capability403/422/404 remain; account billing API unavailable but run usage API reports64s/three Ubuntu jobs/billabletotal_ms0. No upgrade or paid service.
+
+architecture_docs reconciled only assigned portable/project/environment docs; no source or reviewed governance policy/proposal changed. Root owns final evidence/attestation commit and CI/acceptance/owner-decision handoff. No credentials/private account/order/transfer/profit/production/Phase2 or inferred approval.

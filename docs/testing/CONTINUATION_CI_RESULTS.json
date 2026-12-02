@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "repository": "gorbani913/quantaris",
+  "pull_request": 14,
+  "reviewed_source_commit": "4c0f4ee07d2c4e9161ea5630bbd7a6fe3f18aeae",
+  "run_id": 46775424452,
+  "url": "https://github.com/gorbani913/quantaris/actions/runs/46775424452",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "browser",
+      "conclusion": "success",
+      "url": "https://github.com/gorbani913/quantaris/actions/runs/46775424452/job/143099495937",
+      "started_at": "2026-12-02T00:03:06Z",
+      "completed_at": "2026-12-02T00:04:06Z",
+      "all_steps_successful": true
+    },
+    {
+      "name": "security",
+      "conclusion": "success",
+      "url": "https://github.com/gorbani913/quantaris/actions/runs/46775424452/job/143099496162",
+      "started_at": "2026-12-02T00:03:06Z",
+      "completed_at": "2026-12-02T00:03:41Z",
+      "all_steps_successful": true
+    },
+    {
+      "name": "quality",
+      "conclusion": "success",
+      "url": "https://github.com/gorbani913/quantaris/actions/runs/46775424452/job/143099496320",
+      "started_at": "2026-12-02T00:03:06Z",
+      "completed_at": "2026-12-02T00:03:47Z",
+      "all_steps_successful": true
+    }
+  ],
+  "pytest": {
+    "passed": 335,
+    "warnings": 1,
+    "duration_seconds": 10.86,
+    "domain_statements": 87,
+    "missed_statements": 2,
+    "branches": 44,
+    "partial_branches": 0
+  },
+  "security": {
+    "bandit_medium": 0,
+    "bandit_high": 0,
+    "bandit_low_reported": 22,
+    "nosec_skips": 0,
+    "known_dependency_vulnerabilities": 0,
+    "gitleaks_commits_scanned": 5,
+    "gitleaks_leaks_reported": 0
+  },
+  "usage_api_response": {
+    "billable": {
+      "UBUNTU": {
+        "total_ms": 0,
+        "jobs": 3,
+        "job_runs": [
+          {
+            "job_id": 143099495937,
+            "duration_ms": 0
+          },
+          {
+            "job_id": 143099496162,
+            "duration_ms": 0
+          },
+          {
+            "job_id": 143099496320,
+            "duration_ms": 0
+          }
+        ]
+      }
+    },
+    "run_duration_ms": 64000
+  },
+  "limitations": [
+    "This immutable result binds the reviewed source commit, not future evidence commits.",
+    "Always run python -m scripts.validate_pr 14 for current-head verification before any merge.",
+    "Native review and green CI do not provide owner policy/sensitive-change approval or authorize trading."
+  ]
+}

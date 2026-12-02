@@ -1,0 +1,17 @@
+{
+  "suite": "final_discovery_label_browser",
+  "status": "passed",
+  "http_status": 200,
+  "browser": "158.0.4370.33",
+  "checks": [
+    "six venue cards label aggregate REST discovery",
+    "no misleading single-round-trip label",
+    "zero page errors",
+    "same running public service on8001"
+  ],
+  "page_errors": [],
+  "app_js": {
+    "sha256": "446e6d4142d20edbe3c91539355fbef564ba6dacb9c23a61fb1f7c74cc4cf401"
+  },
+  "scope": "One display-label correction after the frozen-source reliability observation; no runtime/adapter/book/storage changes."
+}

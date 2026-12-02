@@ -1,27 +1,21 @@
-# Phase 1 task ledger
+# Phase1 task ledger
 
-Updated2026-12-01. Branch feature/phase1-foundation on base314e8ba. Generated code alone does not close work. GitHub grouping differs from Master WBS; P1 IDs join them.
+Updated2026-12-01. Source4c0f4ee07d2c4e9161ea5630bbd7a6fe3f18aeae, feature/13-phase1-continuation, [issue13](https://github.com/gorbani913/quantaris/issues/13), [PR14](https://github.com/gorbani913/quantaris/pull/14). [Source CI46775424452](https://github.com/gorbani913/quantaris/actions/runs/46775424452) passed quality/security/browser. Evidence-only follow-up head must pass its own latest checks. Source generation alone never closes a task.
 
-| Task / requirement | Actual owner/reviewer | Dependencies/components | Status / acceptance / remote issue | Evidence and outstanding gate |
-| --- | --- | --- | --- | --- |
-| WP01/P1-ORG | root + architecture_docs | Initial Git;context,roles,docs | Locally verified;AC01;#1 |18 roles/loader/handoffs;committed continuity verified |
-| WP01,09/P1-GOV | root;review architecture_docs | Governance/.github/remote | Implemented,external enforcement block;AC11;#2 |10 issues/labels/Dependabot/read-only Actions;protection403,secrets422,reporting404;auto-merge disabled;PR #11 and corrected-source CI passed |
-| WP02/P1-ARCH | root + architecture_docs | WP01;ADRs/package/environment | Locally verified environment inventory;AC02;#3 |Local wheel/startup;baseline deferrals justified;initial hosted quality build passed,corrected revision CI passed |
-| WP03/P1-SAFE | root;independent reviewers | WP02;config/API/scanners | Local safety verified;AC03;#3 |Mode/host negatives,private/order paths absent;locked audit and initial staged/history scans reported clean |
-| WP04/P1-ADAPTER | exchange_adapters;review dashboard | WP02/03;contracts | Implemented/tested/reviewed;AC04;#4 |22 deterministic tests/Ruff/Bandit;focused independent reviewer approves corrected issue12 source |
-| WP05/P1-EXCHANGE | exchange_adapters;review dashboard | WP04;venue sources/adapters | Coinbase/Binance.US public verified,Bitrue restricted;AC05;#5 |Actual full-depth snapshot/deltas;dated sources;4 additional venue specs proposed |
-| WP06/P1-BOOK,DATA | root;QA exchange_adapters,review dashboard | WP04;domain/engine/SQLite | Locally verified;AC06/07;#6 |Property/boundary/recovery/retention/reopen pass;raw events only,full replay deferred |
-| WP07/P1-OBS | root + public probes exchange_adapters | WP05/06;metrics/benchmarks | Measurements verified with limits;AC08;#7 |10000-delta microbenchmark + actual transport/depth samples;no sustained-load/execution-latency claim |
-| WP08/P1-UI | dashboard;review architecture_docs | WP06/07;static dashboard | DOM/browser verified;AC09;#8 |Actual Edge artifact;final edited browser revision owning reviewer confirms |
-| WP09/P1-TEST | root + independent QA/review | All code/CI/scanners | Local and hosted gates pass;AC10/11;#9 |70 tests;line97.50%/combined98.33%;Ruff/Bandit clean;final scans/hosted CI passed |
-| WP10/P1-ACCEPT | exchange_adapters core QA then root | WP01–09;acceptance | Verified; external merge controls blocked;AC12;#10 |All30 assessed;no unconditional acceptance/merge |
+| Task/requirement | Actual author / independent review | Dependencies/components | Verified evidence / remaining |
+| --- | --- | --- | --- |
+| C01/P1-ORG,P1-CONT | root/docs; final_review reconstructs context | Preserved foundation/roles/context |18portable roles, actual process ledger and final handoff; final evidence commit pending |
+| C02/P1-COVERAGE,P1-ADAPTER | exchange_adapters; dashboard/final_review | C01; public adapters/contracts/evidence | Five public venues, protocol/eligibility tests and actual probes; Bitrue restricted; hosted deterministic checks passed |
+| C03/P1-CATALOG | root; architecture_docs/final_review | C02; assets/catalog/metadata | Canonical memberships/aliases, unknown quarantine and quote distinctions;3557/15/88observed; exact same-pair reference ranking is monitoring, not arbitrage |
+| C04/P1-STORAGE,P1-BOOK | root; architecture_docs/final_review | C02; runtime/persistence/domain | Bounded workers/credits, schema3monotonic cursor, checkpoint/retention/replay/backup and failure tests; physical compaction/abrupt-crash limits explicit |
+| C05/P1-OBS | root; final_review inspects methods/results | C04; load/reliability | Synthetic offered/durable distinction; final181.053s frozen deployed service measured; long-run/worst-depth capacity not claimed |
+| C06/P1-UI | dashboard/root; exchange_adapters/final_review | C03/C04; UI/API/launcher | Actual fixture/public browsers, real8001health/root200 and zero page errors; unrelated8000 preserved |
+| C07/P1-FREE-GOV | architecture_docs; root/final_review | C01; hooks/gates/CI/policy | Installed/tested local controls and fresh-head audits; DRAFT policy unapproved, no merge; Free/private limits recorded |
+| C08/P1-TEST,P1-SAFE | root plus distinct reviewers | C02-C07; tests/scans/reviews |335local+hosted tests/domain97.70%line; Ruff174/mypy10; advisory/static/history/staged scans and real Chromium; complete nonauthor73-path review |
+| C09/P1-ACCEPT | root/QA/docs/final_review | C01-C08; delivery/forty criteria | Source PR14and all3CIjobs pass; root73-blob manifest verified; final attestation/evidence-head checks and explicit owner policy decision remain |
 
-All process names are under /root/. Actual issue links/settings are in GITHUB_WORKFLOW_STATUS and REQUIREMENTS_TRACEABILITY. Bootstrap uses one cross-cutting PR for initial runtime/contracts/governance as justified there; later work uses smaller PRs. Final commit/PR/check links must be appended after execution; do not close issues from generated files alone.
+Root owns remote issue/branch/PR mutations and final acceptance. The global nonauthor reviewer must bind actual committed source/report and PR14; scoped reports cannot become a fabricated global or GitHub identity. Do not close issue13 or unconditionally accept all forty criteria until evidence and owner gates are satisfied.
 
-Next action requires an owner/external decision on enforced branch protection and an independent GitHub approving identity. No routine Phase 1 coding approval remains. Retention anchors, multi-market load and event-loop IO limits are documented future work, not implemented features.
+Historical master WP01-WP10/issues1-10 are retained through P1 requirement IDs, not renumbered or restarted. Sourcee21b5dd/documentation3a1136a/PR11 (now closed as superseded, not merged) passed70tests and two public venues; Coinbase issue12was remediated. Raw-history, synchronous-loop and fixed-port limitations are now superseded.
 
-## Final verified source checkpoint
-
-Source revision `e21b5dd9d11674840b3d597f17d5e9545e4390e5` is committed and pushed to [PR #11](https://github.com/gorbani913/quantaris/pull/11). Both [PR CI 46759080600](https://github.com/gorbani913/quantaris/actions/runs/46759080600) and [push CI 46759073735](https://github.com/gorbani913/quantaris/actions/runs/46759073735) passed quality/security/browser, including clean Ubuntu install/build, 70 tests/coverage, advisory/static/full-history secret scans and actual Chromium fixture smoke. Independent reviewers report no blocking code findings. Post-fix public browser shows both venues FRESH; the 45.06-second integrated public run recorded Coinbase 702 and Binance.US 132 messages, each with zero errors/reconnects. Before-fix artifacts remain available.
-
-This checkpoint supersedes earlier pending implementation/test fields. Exact results, source hashes and limitations are authoritative in `docs/testing/TEST_RESULTS.md`, the two independent review reports, `docs/project/PHASE1_ACCEPTANCE.md` and `GITHUB_WORKFLOW_STATUS.md`. Subsequent documentation-only commits record evidence; read current Git/PR head and checks. No uncommitted implementation remains after the evidence commit. Only external protection/reviewer decisions and documented scope limitations remain: keep PR unmerged, Bitrue networking blocked, no paid purchase, live trading, production release or Phase 2 authorization.
+Next: finish evidence/attestation follow-up, verify its exact-head CI, reconcile acceptance and present concrete policy for actual owner approval. No main push/merge, upgrade/paid service, private/live trading or Phase2.

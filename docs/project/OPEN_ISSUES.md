@@ -1,16 +1,20 @@
-# Open issues and blockers
+# Open issues and known limits
 
-| ID | Type | Issue and next step |
+Updated2026-12-01. Source4c0f4ee/PR14passed hosted quality/security/browser run46775424452. Main remains untouched; old PR11closed as superseded, not merged.
+
+| ID | Classification | Evidence / next action |
 | --- | --- | --- |
-| O-01 | Blocked remote governance | Private-repository protection API returned 403 requiring plan upgrade; document exact supported features and hold merge if mandatory protection cannot be verified |
-| O-02 | Blocked approval identity | Only owner collaborator reported; native independent review cannot manufacture a separate GitHub approving user; obtain actual required review before merge |
-| O-03 | Restricted venue | Bitrue official terms excludes US; network discovery/stream blocked. No geo-bypass; offline parser/testing only |
-| O-04 | Verified locally, final remote revision tracked |70 tests pass, core97.50%line; clean lint/scans/build/browser/public probes. Initial hosted CI quality/security/browser passed; final head results in GITHUB_WORKFLOW_STATUS |
-| O-05 | Independent reviews completed | Actual core/adapters and UI/governance reports identify reviewed source hashes, findings/remediation; GitHub approving identity remains O-02 |
-| O-06 | Accepted Phase1 limitation | Versioned stored event lineage/reopen/retention verified; raw retrieval can lose baseline snapshot on pruning, so complete reconstructable replay/checkpoints remains future design |
-| O-07 | Environment verified | ENVIRONMENT_INVENTORY.json and LOCAL_ENVIRONMENT.md contain CPU/RAM/disk/GPU/tool/Docker/WSL evidence from authorized discovery |
-| O-08 | Future professional review | Legal/tax/commercial and private execution architecture unresolved; no later phase activation |
+| C-O01 | Every-head operational gate | Renewed committed attestation and documentation follow-up require current-head quality/security/browser verification. Read PR14 checks/final verification comment; an old green SHA cannot approve another head. |
+| C-O02 | Owner decision | MERGE_POLICY_PROPOSAL remains DRAFT. Controls verified but bypassable; present concrete policy. No merge/approval may be inferred; sensitive approval binds actual PR/head |
+| C-O03 | External Free/private limit | Protection403, hosted secrets/push422, reporting404; stay Free/private, no upgrade/public conversion. Account billing endpoint404/scope-limited, but source-run usage API reports64s/three Ubuntu jobs/billabletotal_ms0; no paid service |
+| C-O04 | Restricted/pending venues | Bitrue networking disabled by US terms. Crypto.com Exchange and other candidates require current eligibility/capability verification; five public integrations verified |
+| C-O05 | Reliability limit | Final frozen181.053s user-service observation exists, not long-run SLO. Any-fresh venue fractions1.0; all-active-book fractions below1 for Binance/Gemini/Bitstamp and Bitstamp2recoveries. Preserve stale intervals |
+| C-O06 | Capacity/maintenance | HDD short loads do not prove sustained/worst-depth capacity. Final63610880B/181s growth forecasts30.35GB/day,5GiBabout4.2h; seven-day age retention is not seven-day capacity. Physical deletes do not compact automatically; monitor/backup/rotate safely |
+| C-O07 | Recovery scope | Graceful restart/commit failures/queue-disk rejection/reconstruction/backups tested. Actual isolated child-process crash/WAL recovery passed; physical power-loss/hardware faults remain unverified. Backup exists/create race is low-priority concurrent-maintenance limitation |
+| C-O08 | Clock/latency | Receive-source offsets near minus4.1s are uncalibrated; not one-way latency. Monotonic public/processing/commit durations are not order execution latency |
+| C-O09 | Local process identity | Verified Quantaris8001/root200/public mode, launch PID19516 checkpoint; unrelated MaestroDocker8000 untouched. Verify current process/health before reuse or restart |
+| C-O10 | Future unauthorized work | Actual account fees/eligibility/networks, private execution/risk/reconciliation, profits/legal/tax/commercial readiness and Phase2 remain unresolved/unauthorized |
 
-Coinbase defect#12 was remediated: control acknowledgements share sequence slots, now validated before channel filtering; regression and45s integrated public soak pass. Full-depth copy/sort and SQLite writes still share an event loop; measure sustained multi-market/disk-stall performance before increasing subscriptions. The microbenchmark excludes IO/network.
+Earlier FINAL300.497s run was source-unchanged but before liquidity ranking; LIQUIDITY182.055s reports source_changed=true during warmup. Both are preserved as historical bounded evidence; final DEPLOYED_SERVICE_VERIFICATION.json is separate frozen-source observation. None proves permanent no-loss/availability.
 
-Dispositions reflect executed evidence and explicit remaining blocks. Exact GitHub issue IDs/PRs are in GITHUB_WORKFLOW_STATUS.md. There is no authorization to start Phase2 or trading.
+Scoped reviews and actual uninvolved FINAL_CONTINUATION_REVIEW record resolved findings, including standalone exact contracts, asset memberships, expired cursor reuse and deleted-source provenance. Do not describe implemented replay/checkpoints/workers as unimplemented. Remaining owner/external/unverified matters are not passed criteria.

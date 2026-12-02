@@ -1,4 +1,24 @@
-# Agent handoffs
+# Agent execution and handoffs
+
+Current continuation2026-12-01.18provider-neutral roles in agents/ are not18claimed concurrent processes.
+
+| Actual process | Authored work | Independent execution |
+| --- | --- | --- |
+| /root | Core/runtime/history/assets/catalog/API/startup/performance/remote integration | Reviewed architecture_docs governance;335tests/scans/delivery coordination |
+| /root/exchange_adapters | Public protocols/contracts/research/fees/venue identities/tests/probes | Independent UI review, not self-approval of adapters |
+| /root/dashboard | Professional static UI/browser/DOM/catalog/freshness | Independent adapter/protocol review |
+| /root/architecture_docs | Initial docs/roles/ADRs; continuation hooks/gates/policy/tests | Independent root-core review11findings/fixes; no self-approval of governance. Final task only assigned portable/project/environment docs |
+| /root/final_review | Only complete review report/authorized attestation, no implementation | Actual uninvolved331full/affected checks and73-path complete canonical-source comparison; four global findings resolved |
+
+Source4c0f4ee/branch feature/13-phase1-continuation/issue13/PR14; actual source CI46775424452all3jobs pass. Root verify_review accepted committed73-path manifest/real reviewer; evidence/attestation follow-up and its latest-head checks remain. PR11closed as superseded, not merged; main untouched. Scoped reviews cannot be fabricated into one global identity or formal GitHub approval.
+
+Root335local tests/domain97.70%line/Ruff174/mypy10/wheel/scans are attributed actual root execution, distinct from final reviewer's331full/affected checks. Frozen181.053s user-service observation verifies3557/15/88 with explicit stale/recovery/capacity limits. Previous warmup source changes remain labeled. architecture_docs independently mapped D:disk0 ST1000DM010-2EP102 SATA1TBHDD.8001Quantaris health/browser verified by root, PID19516only a checkpoint; MaestroDocker8000 preserved.
+
+Remain Free/private; proposal DRAFT/unapproved and no merge/private trading/Phase2. Root owns final remote/acceptance/actual owner decision. Current instructions are PROJECT_STATUS/HANDOFF/BACKLOG/OPEN_ISSUES.
+
+## Historical handoff records
+
+Following records are preserved chronology. Their proposed/pending/raw-only/two-venue claims apply to older source and are superseded above.
 
 ## Initial ownership — 2026-12-01
 
