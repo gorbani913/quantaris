@@ -1,34 +1,31 @@
 # GitHub workflow status
 
-Updated2026-12-01. Authenticated local gh is primary, ADMIN on private gorbani913/quantaris. Stay GitHubFree/private; no upgrade/public conversion, paid runner or unrelated repository change. Never print tokens.
+Updated2026-12-01 (America/Los_Angeles). Private gorbani913/quantaris remains on GitHub Free; authenticated local gh is primary. No upgrade, public conversion, paid runner or extra auth scope.
 
-## Actual continuation delivery
+## Verified owner-authorized PR14 merge
 
-Source4c0f4ee07d2c4e9161ea5630bbd7a6fe3f18aeae is committed/pushed on feature/13-phase1-continuation, [issue13](https://github.com/gorbani913/quantaris/issues/13), [PR14](https://github.com/gorbani913/quantaris/pull/14), basemain. [Actual source CI46775424452](https://github.com/gorbani913/quantaris/actions/runs/46775424452) passed all quality/security/browser jobs:335tests/coverage/build/benchmark, Bandit/locked advisory/full-history Gitleaks and actual Chromium. Root must record final evidence-only head checks after documentation/attestation follow-up; source success does not bypass exact-head validation. Old PR11 is closed as superseded without branch/history deletion; main stays314e8ba, no main push or merge.
+PR14head607d9c5a4485c5139a7fe54abb2180cdbe4fa164 remained unchanged. Exact-head run46776745959passed quality/security/browser including335tests, core97.70%line, mypy10, format/lint, docs/JS, benchmarks/wheel, dependency/static/full-history secret checks and actual Chromium. All four independent blockers resolved; production verify_review accepted all73canonical source/policy/config paths and unchanged report. Native review is not formal GitHub account approval.
 
-Fresh uninvolved /root/final_review authored no implementation and compared73canonical staged source/config/policy paths; root committed-blob verify_review accepted the73-path manifest and actual reviewer; final review JSON/attestation is in evidence follow-up. Scoped reviews are not a fabricated global/GitHub account approval. Owner policy/sensitive-head approval remains absent.
+The owner conditionally authorized this exact squash only after seven checks, with future financial/security/architecture approval restrictions. Actual [recorded authorization](https://github.com/gorbani913/quantaris/pull/14#issuecomment-7330468069) carries policy SHA25699cc8710c4ab3b5ed174c0c61f060a39b4779ef3aec85bd1da923cdb8d42847b and exact sensitive PR14head. The unchanged merge_gate passed against current main; then gh squash-merged with --match-head-commit, without admin bypass or direct main push.
 
-## Verified compensating controls
+Actual squash: e706d586a5a52002f85675c296d6b30d0c306363, one parent314e8ba401e40fe7513757539339faaca3502942, complete tree identical to reviewed607d9c5. Local main fast-forwarded and fresh startup/browser passed. Issue13closed through PR14. Historical PR11remains closed/superseded/unmerged.
 
-core.hooksPath=.githooks installed/read-back verified; actual isolated local Git tests accept development pushes and reject main/deletion, with ancestry/malformed/mixed cases. Installer refuses conflicting policy and symlink escapes. Hook Git mode100755. Always-on ref safety and optional full local quality are separate; remote checks remain mandatory.
+The repository's pre-existing merged-branch cleanup removed the original remote feature ref. Root restored feature/13-phase1-continuation at the exact unchanged607d9c5 through an ordinary non-forced push, then verified the remote SHA, preserving original review ancestry. No shared commit was rewritten.
 
-PR/manual CI avoids duplicate feature-push runs, uses pinned actions/read-only permissions/no persisted checkout credentials/pip cache and meaningful format/lint/mypy10scope/test/coverage/security/history/benchmark/wheel/browser jobs. No private exchange credentials, financial operation, deployment or paid service.
+See MERGE_AUTHORIZATION_RECORD.json and evidence/governance/PR14_MERGE_RESULT.json for actual source/owner/CI/gate/merge provenance. Eligibility records intentionally say merged=false; a separate orchestrator event records the later confirmed merge. The gate cannot merge or originate approval.
 
-Validators are read-only and refuse missing/queued/stale/failed/incomplete CI/review/source/report/acceptance/security. Sensitive changes require exactPR/head owner approval beyond generic policy. DRAFT concrete policy remains unapproved; audit refusals are in evidence/governance/merge-decisions.jsonl. No approval comment or merge is originated/inferred.
+## Continuing controls
 
-## Free/private capabilities
+core.hooksPath=.githooks is installed/read-back verified, tracked executable100755 and exercised with real isolated local Git tests. It prevents ordinary main/deletion/non-fast-forward/unknown updates; full local quality is separately opt-in. Required current-head CI and independent review remain mandatory. PR/manual CI uses pinned actions, read-only permissions, no persisted checkout credentials and no exchange secrets or live financial action.
 
-GITHUB_CONFIGURATION_RESULTS.json preserves applied issues1-10/labels, merged-feature cleanup, Dependabot alerts/security fixes and read-only token/no workflow-approval settings. Templates/CODEOWNERS/update config are tracked; default-branch schedules await an authorized merge.
+Future PRs use branches, tests/security, actual independent review and controlled validation. Financially sensitive, security-sensitive and architectural changes require explicit owner approval of their actual scope/head. No unrestricted future merging; repository allow_auto_merge remains false. Squash ancestry requires renewed real attestation for a future PR, not reuse of PR14's historical ancestor as current proof.
 
-Unavailable: protectionHTTP403, hosted secret scanning/push protection422, private reporting404. Account billing endpoint returned404/scope limit; source-run usage API succeeded and reported64s, three Ubuntu jobs and billabletotal_ms=0. This does not establish total account allowance/usage or unlimited free service. No upgrade, paid service, extra credential/scope or public conversion is requested. Hooks/scripts can be bypassed by privileged users and are not server branch protection. Verified compensating controls followed by actual owner policy approval is the current mandate, not a requirement to purchase a plan or fabricate reviewer accounts.
+The original policy/proposal bytes are deliberately unchanged as the hash-bound approval snapshot, including historical approval-pending/DRAFT language. Actual conditional adoption is recorded by the latest owner directive/authorization record; it grants no sensitive approval to another head and authorizes no Phase2/live trading.
 
-## Historical foundation
+## Free/private limitations
 
-Remote issues1-10 group organization/governance/secure app/adapters/venues/book-data/metrics/UI/tests/acceptance; P1 IDs join master WBS. Coinbase defect12was remediated.
+Protection403, hosted secret/push protection422 and private reporting404 were unavailable in the inspected configuration. Local hooks/scripts are bypassable compensating controls, not server branch protection. Dependabot alerts/security updates, least-privilege defaults, templates/CODEOWNERS and pinned workflow remain as recorded in GITHUB_CONFIGURATION_RESULTS.json.
 
-[PR11](https://github.com/gorbani913/quantaris/pull/11), feature/phase1-foundation, is historical/closed-superseded/unmerged. Bootstrap19cb5e5passed runs46758020858/46758058395; corrected e21b5ddpassed [PR46759080600](https://github.com/gorbani913/quantaris/actions/runs/46759080600) and [push46759073735](https://github.com/gorbani913/quantaris/actions/runs/46759073735),70tests/scans/build/Chromium. A later read-only validator verified3a1136ahead. These do not replace current-source/evidence-head CI.
+Account billing endpoint was404/scope-limited; source-run timing API reported64s, three Ubuntu jobs, billabletotal_ms0. That observation is not an unlimited free allowance guarantee. Avoid duplicate push/PR runs or paid infrastructure. Newly generated dependency PRs receive their own review; this approval does not permit automatic sensitive dependency/security merges.
 
-No formal reviewer/owner approval, main merge, production release or Phase2 was fabricated.
-
-
-Final reviewed source/report checkpoint9406478c6d9a5abe8922002482c0a0504f27a04d adds only the independently reviewed REST discovery label correction after source CI4c0f4ee. Renewed73-path committed attestation exists; the final evidence-only push must receive its own latest-head checks. Native provenance verification succeeds; actual missing-owner merge invocation refuses and records eligible=false/merged=false. The proposal Gitblob SHA256 remains99cc8710c4ab3b5ed174c0c61f060a39b4779ef3aec85bd1da923cdb8d42847b, unapproved. Do not reuse old green SHA as authorization.
+Postmerge documentation issue19uses a separate ordinary reviewed PR/current-head gate without changing code, dependencies, CI, architecture, security or policy bytes.

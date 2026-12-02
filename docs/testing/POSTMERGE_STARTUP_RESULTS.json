@@ -1,0 +1,38 @@
+{
+  "suite": "local_fixture_browser_smoke",
+  "status": "passed",
+  "checks": [
+    "isolated fixture service health returned HTTP 200",
+    "fixture label, read-only mode, exact bid and fresh book rendered",
+    "real fixture catalog API integrated; discovery, subscriptions, overlaps and depth metrics distinct",
+    "overlap view switches and public fee links use safe HTTPS sources",
+    "search empty state and market selection work",
+    "supplementary synthetic123-market browser fixture remains bounded50 rows per page; pagination works",
+    "390px mobile viewport has no page horizontal overflow",
+    "API outage invalidates freshness and hides throughput",
+    "API recovery restores verified fresh snapshot",
+    "malformed HTTP200 status cannot retain fresh books; valid response recovers",
+    "no unexpected browser console or page errors"
+  ],
+  "browser_version": "158.0.4370.33",
+  "browser_executable": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "catalog_counts": {
+    "discovered": 1,
+    "active": 1,
+    "overlapping_pairs": 0
+  },
+  "console_errors": [],
+  "merged_commit": "e706d586a5a52002f85675c296d6b30d0c306363",
+  "fixture_service_fresh_process": true,
+  "source": "fixture",
+  "public_service_verification": {
+    "url": "http://127.0.0.1:8001/",
+    "http_status": 200,
+    "application": "quantaris",
+    "mode": "MARKET_DATA_ONLY",
+    "live_trading_enabled": false
+  },
+  "public_service_unchanged": true,
+  "new_public_collectors_started": false,
+  "phase2_started": false
+}
