@@ -1,5 +1,16 @@
 # Agent handoff
 
+## Dependency maintenance snapshot (owner-authorized PRs15?18)
+
+Current source lock is WebSockets17.4 with project security minimum>=17.4,<18. The actual17.4candidate passed359full tests,97.70%domain line coverage, all8real-library loopback cases and10bounded public snapshot/delta/resubscription sessions across Coinbase, Binance.US, Kraken, Gemini and Bitstamp. Package consistency and locked advisory audit passed. No adapter implementation changes were needed. Review-time status: exact committed-source/current-head remote CI, owner sensitive approval, unchanged merge-gate, merge/main synchronization and deployment readback are **PENDING**. They must be executed and verified in [PR18](https://github.com/gorbani913/quantaris/pull/18); earlier Phase1CI is not evidence for this candidate. A later post-deployment status/handoff update must replace this pending snapshot with actual results.
+
+Action PRs15,16,17 are **DEFERRED and unmerged**: independently reviewed official production-lock/shipped-bundle high-risk findings remain unresolved. No clean newer official release was verified. App Python scans do not clear upstream bundled JavaScript, and reported lock-only critical findings are not asserted as actual Ubuntu RCE. See [maintenance ledger](docs/project/DEPENDENCY_MAINTENANCE.md), [Action review](docs/testing/DEPENDABOT_ACTION_REVIEW.md) and [WebSocket compatibility](docs/testing/WEBSOCKETS_COMPATIBILITY.md).
+
+The GitHub Engineering Governance Agent permanently owns weekly dependency triage, source/license/compatibility/security review, individual controlled decisions and revalidation against updated main. Existing weekly Dependabot configuration is retained; no new paid scheduler or unattended authority is claimed. The push guard recognizes only its configured pip/github_actions bot ecosystems for normal non-forced evidence commits while retaining main/deletion/non-FF/unknown safeguards. Merge eligibility/owner/independence/security rules are unchanged. Current batch authority does not approve all future sensitive/major updates or Phase2.
+
+Old runtime collector/database is separate from stateless17.4testing; deployment must preserve existing history and verify actual installed version during owned-process restart. Its documented5GiBphysical budget is not seven-day capacity. No history purge, storage-limit relaxation, private API, order, live trading or Phase2 is authorized.
+
+
 Read AGENTS.md, PROJECT_CONTEXT.md, PROJECT_STATUS.md, this file, the latest owner authorization, acceptance report, risks, current Git status and actual GitHub checks. Repository files and GitHub evidence are authoritative; no prior chat memory is required.
 
 ## Completed merge and verification

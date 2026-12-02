@@ -1,3 +1,9 @@
+# Active dependency maintenance organization
+
+Owner authorized processing only Dependabot PR15/16/17/18 individually with independent review, compatibility/security/current-main CI and controlled merge validation. Phase2/live trading/private keys remain unauthorized. Root owns remote orchestration/merge/current status. architecture_docs owns only named-bot push-guard compatibility/tests, permanent governance-agent responsibility and dependency maintenance documentation. exchange_adapters owns upstreamWebSockets17research and ignored scratch test/probe preparation, integrating tracked tests only when root starts PR18. final_review independently inspects every current-main reconciled exact source/config/policy scope and committed report; it authors none of the updates. File ownership is disjoint; root coordinates branch switches after implementation freeze. Action candidates15?17failed upstream production scans and remain deferred; the reviewed governance work moved without loss to18via reversible stash/pop. Actual17.4eight-case real-transport and ten-session five-venue public tests passed; author evidence remains distinct from independent approval. No actor self-approves or fabricates formal GitHub review.
+
+The four dependency PRs are the bounded current work, not Phase2 or unrestricted future merging. Prior Phase1merge and closeout ledgers below are historical.
+
 # Current merge-closeout handoff
 
 Owner-authorized PR14head607d9c5 was squash-merged e706d58 after all seven conditions and unchanged gate passed. Main/tree/startup verified. Root authored only postmerge project documentation and actual authorization/audit/startup evidence (issue19); final_review is the actual independent reviewer, with the new report/attestation required before closeout merge. Root cannot self-approve. Original source reviewers and their executed work remain below as historical evidence.

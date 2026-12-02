@@ -1,0 +1,357 @@
+{
+  "verified_at_utc": "2026-12-02T01:01:20.026773+00:00",
+  "python": "3.13.3",
+  "websockets_version": "17.4",
+  "public_only": true,
+  "trading_enabled": false,
+  "method": "Known official BTC-USD spot book; two bounded fresh connections per venue; no discovery/DB/service",
+  "limitations": "Client-initiated close/resubscription is not an observed spontaneous reconnect, a soak or an SLO. No claim of one-way/execution latency or private eligibility.",
+  "source_fingerprints_before": {
+    "src/quantaris/domain.py": {
+      "sha256": "ea2bfa1a0ce80a11ac8a3149ec7b890e95e6d327b6b5591e17c9ab13c68c7d58"
+    },
+    "src/quantaris/adapters/base.py": {
+      "sha256": "b183a0c3fbb15f8a31bf0b5afcffab0632abae587e728cebeed71607ecfa5d33"
+    },
+    "src/quantaris/adapters/coinbase.py": {
+      "sha256": "d63ad05fa672994187fbfbbb45b090897604ca4d370da0cc7b8f55014c3b50bc"
+    },
+    "src/quantaris/adapters/binance_us.py": {
+      "sha256": "50a238847cebea876adf0d7e4b04f9b3e6fe5c606492e541ceefa41ae29eb606"
+    },
+    "src/quantaris/adapters/kraken.py": {
+      "sha256": "f20032f223392f6858c847c9aad22416ea6b2ee0e75c7fe057306c6fbabf47a2"
+    },
+    "src/quantaris/adapters/gemini.py": {
+      "sha256": "247d51ae9ec6f1ba2e22fb191b305b7c8c2d66e8b2af9a24a7b46352e8fd6532"
+    },
+    "src/quantaris/adapters/bitstamp.py": {
+      "sha256": "1aac0870ee0e06af9daa9ff58d6e9aeb9ccb40b0908509fdb9a56f839f31fdd7"
+    }
+  },
+  "results": [
+    {
+      "exchange": "coinbase",
+      "public_only": true,
+      "sessions": [
+        {
+          "symbol": "BTC-USD",
+          "events": 2,
+          "snapshot": true,
+          "delta": true,
+          "book_valid": true,
+          "snapshot_levels": {
+            "bids": 12484,
+            "asks": 25825
+          },
+          "last_sequence": 1,
+          "book_bid_levels": 12484,
+          "book_ask_levels": 25826,
+          "last_received_time_ms": 1796173282926,
+          "last_exchange_time_ms": 1796173286408,
+          "elapsed_seconds": 2.7123,
+          "passed": true,
+          "attempt": 1
+        },
+        {
+          "symbol": "BTC-USD",
+          "events": 2,
+          "snapshot": true,
+          "delta": true,
+          "book_valid": true,
+          "snapshot_levels": {
+            "bids": 12488,
+            "asks": 25827
+          },
+          "last_sequence": 1,
+          "book_bid_levels": 12489,
+          "book_ask_levels": 25828,
+          "last_received_time_ms": 1796173284716,
+          "last_exchange_time_ms": 1796173288077,
+          "elapsed_seconds": 1.9243,
+          "passed": true,
+          "attempt": 2
+        }
+      ],
+      "passed": true,
+      "resubscription_verified": true
+    },
+    {
+      "exchange": "binance_us",
+      "public_only": true,
+      "sessions": [
+        {
+          "symbol": "BTC-USD",
+          "events": 2,
+          "snapshot": true,
+          "delta": true,
+          "book_valid": true,
+          "snapshot_levels": {
+            "bids": 359,
+            "asks": 1169
+          },
+          "last_sequence": 4746032077,
+          "book_bid_levels": 359,
+          "book_ask_levels": 1169,
+          "last_received_time_ms": 1796173283632,
+          "last_exchange_time_ms": 1796173287759,
+          "elapsed_seconds": 10.3426,
+          "passed": true,
+          "attempt": 1
+        },
+        {
+          "symbol": "BTC-USD",
+          "events": 2,
+          "snapshot": true,
+          "delta": true,
+          "book_valid": true,
+          "snapshot_levels": {
+            "bids": 356,
+            "asks": 1168
+          },
+          "last_sequence": 4746032443,
+          "book_bid_levels": 356,
+          "book_ask_levels": 1168,
+          "last_received_time_ms": 1796173292240,
+          "last_exchange_time_ms": 1796173296366,
+          "elapsed_seconds": 8.9695,
+          "passed": true,
+          "attempt": 2
+        }
+      ],
+      "passed": true,
+      "resubscription_verified": true
+    },
+    {
+      "exchange": "kraken",
+      "public_only": true,
+      "sessions": [
+        {
+          "symbol": "BTC-USD",
+          "events": 2,
+          "snapshot": true,
+          "delta": true,
+          "book_valid": true,
+          "snapshot_levels": {
+            "bids": 100,
+            "asks": 100
+          },
+          "last_sequence": null,
+          "book_bid_levels": 100,
+          "book_ask_levels": 100,
+          "last_received_time_ms": 1796173282276,
+          "last_exchange_time_ms": 1796173286381,
+          "elapsed_seconds": 1.561,
+          "passed": true,
+          "attempt": 1
+        },
+        {
+          "symbol": "BTC-USD",
+          "events": 2,
+          "snapshot": true,
+          "delta": true,
+          "book_valid": true,
+          "snapshot_levels": {
+            "bids": 100,
+            "asks": 100
+          },
+          "last_sequence": null,
+          "book_bid_levels": 100,
+          "book_ask_levels": 100,
+          "last_received_time_ms": 1796173283316,
+          "last_exchange_time_ms": 1796173287408,
+          "elapsed_seconds": 1.0167,
+          "passed": true,
+          "attempt": 2
+        }
+      ],
+      "passed": true,
+      "resubscription_verified": true
+    },
+    {
+      "exchange": "gemini",
+      "public_only": true,
+      "sessions": [
+        {
+          "symbol": "BTC-USD",
+          "events": 2,
+          "snapshot": true,
+          "delta": true,
+          "book_valid": true,
+          "snapshot_levels": {
+            "bids": 1771,
+            "asks": 2378
+          },
+          "last_sequence": 1794982948045608,
+          "book_bid_levels": 1771,
+          "book_ask_levels": 2377,
+          "last_received_time_ms": 1796173283002,
+          "last_exchange_time_ms": 1796173286394,
+          "elapsed_seconds": 1.9284,
+          "passed": true,
+          "attempt": 1
+        },
+        {
+          "symbol": "BTC-USD",
+          "events": 2,
+          "snapshot": true,
+          "delta": true,
+          "book_valid": true,
+          "snapshot_levels": {
+            "bids": 1771,
+            "asks": 2377
+          },
+          "last_sequence": 1794982948046926,
+          "book_bid_levels": 1771,
+          "book_ask_levels": 2378,
+          "last_received_time_ms": 1796173285518,
+          "last_exchange_time_ms": 1796173288015,
+          "elapsed_seconds": 2.501,
+          "passed": true,
+          "attempt": 2
+        }
+      ],
+      "passed": true,
+      "resubscription_verified": true
+    },
+    {
+      "exchange": "bitstamp",
+      "public_only": true,
+      "sessions": [
+        {
+          "symbol": "BTC-USD",
+          "events": 5,
+          "snapshot": true,
+          "delta": true,
+          "book_valid": true,
+          "snapshot_levels": {
+            "bids": 100,
+            "asks": 100
+          },
+          "last_sequence": null,
+          "book_bid_levels": 100,
+          "book_ask_levels": 100,
+          "last_received_time_ms": 1796173282935,
+          "last_exchange_time_ms": 1796173286920,
+          "elapsed_seconds": 1.6909,
+          "passed": true,
+          "attempt": 1
+        },
+        {
+          "symbol": "BTC-USD",
+          "events": 5,
+          "snapshot": true,
+          "delta": true,
+          "book_valid": true,
+          "snapshot_levels": {
+            "bids": 100,
+            "asks": 100
+          },
+          "last_sequence": null,
+          "book_bid_levels": 101,
+          "book_ask_levels": 100,
+          "last_received_time_ms": 1796173284723,
+          "last_exchange_time_ms": 1796173288587,
+          "elapsed_seconds": 1.781,
+          "passed": true,
+          "attempt": 2
+        }
+      ],
+      "passed": true,
+      "resubscription_verified": true
+    }
+  ],
+  "source_fingerprints_after": {
+    "src/quantaris/domain.py": {
+      "sha256": "ea2bfa1a0ce80a11ac8a3149ec7b890e95e6d327b6b5591e17c9ab13c68c7d58"
+    },
+    "src/quantaris/adapters/base.py": {
+      "sha256": "b183a0c3fbb15f8a31bf0b5afcffab0632abae587e728cebeed71607ecfa5d33"
+    },
+    "src/quantaris/adapters/coinbase.py": {
+      "sha256": "d63ad05fa672994187fbfbbb45b090897604ca4d370da0cc7b8f55014c3b50bc"
+    },
+    "src/quantaris/adapters/binance_us.py": {
+      "sha256": "50a238847cebea876adf0d7e4b04f9b3e6fe5c606492e541ceefa41ae29eb606"
+    },
+    "src/quantaris/adapters/kraken.py": {
+      "sha256": "f20032f223392f6858c847c9aad22416ea6b2ee0e75c7fe057306c6fbabf47a2"
+    },
+    "src/quantaris/adapters/gemini.py": {
+      "sha256": "247d51ae9ec6f1ba2e22fb191b305b7c8c2d66e8b2af9a24a7b46352e8fd6532"
+    },
+    "src/quantaris/adapters/bitstamp.py": {
+      "sha256": "1aac0870ee0e06af9daa9ff58d6e9aeb9ccb40b0908509fdb9a56f839f31fdd7"
+    }
+  },
+  "source_changed_during_run": false,
+  "passed": true,
+  "execution_owner": "/root/exchange_adapters (author verification, not independent approval)",
+  "command": "PYTHONPATH=src evidence/local/dependency-websockets/venv/Scripts/python.exe scripts/probe_websockets_compatibility.py --run-public --timeout 40 --output docs/testing/WEBSOCKETS_COMPATIBILITY.json",
+  "session_timeout_seconds": 40,
+  "offline_version_matrix": [
+    {
+      "websockets_version": "16.1.1",
+      "tests": 8,
+      "passed": true,
+      "pytest_reported_seconds": 1.07,
+      "scope": "identical scratch fixture matrix",
+      "junit_sha256": "e6e5f5021aa2ae01fc1781bd6ca225a15628b25932415bfb0f7452cf4fa0c9a9"
+    },
+    {
+      "websockets_version": "17.4",
+      "tests": 8,
+      "passed": true,
+      "pytest_reported_seconds": 1.09,
+      "scope": "identical scratch fixture matrix",
+      "junit_sha256": "5cf3a9f1d16ff9035e42e3ae7bf555c7c8e9eecf9f416f02ba190445e6e111b3"
+    },
+    {
+      "websockets_version": "17.4",
+      "tests": 8,
+      "passed": true,
+      "pytest_reported_seconds": 1.36,
+      "scope": "integrated tracked candidate",
+      "junit_sha256": "c952eef52cda282f0815a438182f7c338d9acb24b66ceed97e336a9aa22f2a4d"
+    }
+  ],
+  "candidate_metadata": {
+    "name": "websockets",
+    "version": "17.4",
+    "requires_python": ">=3.11",
+    "license_expression": "BSD-3-Clause",
+    "license": null,
+    "project_urls": {
+      "Changelog": "https://websockets.readthedocs.io/en/stable/project/changelog.html",
+      "Documentation": "https://websockets.readthedocs.io/",
+      "Funding": "https://tidelift.com/subscription/pkg/pypi-websockets?utm_source=pypi-websockets&utm_medium=referral&utm_campaign=readme",
+      "Homepage": "https://github.com/python-websockets/websockets",
+      "Tracker": "https://github.com/python-websockets/websockets/issues"
+    },
+    "wheels": [
+      {
+        "filename": "websockets-17.4-cp313-cp313-win_amd64.whl",
+        "sha256": "203e42eb77e06f85778a908b34c5ad032f34e98a68ef33920d6685c1e65a9420",
+        "upload_time": "2026-10-30T15:08:09.108530Z",
+        "url": "https://files.pythonhosted.org/packages/60/a1/17e507dadbfccb755758ba977b165fec92924dfc4a8d2573b4fc1561b0cd/websockets-17.4-cp313-cp313-win_amd64.whl",
+        "size": 219560
+      }
+    ]
+  },
+  "candidate_lock_audit": {
+    "command": "isolated python -m pip_audit -r evidence/local/dependency-websockets/candidate-requirements.lock --format json",
+    "lock_sha256": "8c16015a18835bba87bcd9c766f2a3e9bfc2d6d49f3e41f6ac771758febab622",
+    "dependencies_checked": 62,
+    "known_vulnerabilities": 0,
+    "exit_code": 0,
+    "scope": "Baseline lock with only websockets16.1.1 replaced by17.4; final root lock and hosted scan remain separate gates."
+  },
+  "source_files": {
+    "tests/test_websockets_real_transport.py": {
+      "sha256": "4ddfc2ec908985e029503d2b29ae3198114f76f56ba61ece8b3105d00d4f8730"
+    },
+    "scripts/probe_websockets_compatibility.py": {
+      "sha256": "b1ba5868a1b1c2aa707a569891596f9ed9ab4180fee5722ac26c806944f35319"
+    }
+  }
+}

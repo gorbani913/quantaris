@@ -1,0 +1,845 @@
+{
+  "recorded_at_utc": "2026-12-02T01:05:13.422066+00:00",
+  "scope": "Official pinned upstream production package-lock graphs; NOT application pip audit or proof of actual exploitability.",
+  "command": "npm audit --omit=dev --package-lock-only --json --ignore-scripts",
+  "installed_or_executed_action_packages": false,
+  "independent_review": "docs/testing/DEPENDABOT_ACTION_REVIEW.md",
+  "baseline_actions_certified_clean": false,
+  "no_suppression_or_risk_waiver": true,
+  "candidates": [
+    {
+      "pull_request": 15,
+      "action": "actions/checkout",
+      "tag": "v7.0.1",
+      "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "official_tag_verified": true,
+      "latest_verified_official_release": "v7.0.1",
+      "release_url": "https://github.com/actions/checkout/releases/tag/v7.0.1",
+      "license": "MIT",
+      "runtime": [
+        "  using: node24"
+      ],
+      "production_lock_audit_exit_code": 1,
+      "reported_package_counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 1,
+        "critical": 0,
+        "total": 1
+      },
+      "findings": [
+        {
+          "package": "undici",
+          "severity": "high",
+          "direct": false,
+          "installed_versions": {
+            "node_modules/undici": "6.27.0"
+          },
+          "affected_range": "<=6.29.0",
+          "via": [
+            {
+              "id": "GHSA-8xcm-r25x-g524",
+              "url": "https://github.com/advisories/GHSA-8xcm-r25x-g524",
+              "title": "undici vulnerable to downstream response desynchronization via retry interceptor",
+              "severity": "moderate",
+              "range": "<6.28.0"
+            },
+            {
+              "id": "GHSA-m8rv-5g2x-5cg5",
+              "url": "https://github.com/advisories/GHSA-m8rv-5g2x-5cg5",
+              "title": "undici vulnerable to CRLF Injection via blob-like body 'type' property",
+              "severity": "moderate",
+              "range": "<6.28.0"
+            },
+            {
+              "id": "GHSA-v3r7-h72x-cjcm",
+              "url": "https://github.com/advisories/GHSA-v3r7-h72x-cjcm",
+              "title": "undici vulnerable to cookie attribute injection via unsanitized domain and unparsed setCookie fields",
+              "severity": "moderate",
+              "range": "<6.28.0"
+            },
+            {
+              "id": "GHSA-3wwx-pv8p-q78v",
+              "url": "https://github.com/advisories/GHSA-3wwx-pv8p-q78v",
+              "title": "undici vulnerable to Denial of Service via unhandled error in WebSocket permessage-deflate decompression",
+              "severity": "moderate",
+              "range": ">=6.25.0 <6.28.1"
+            },
+            {
+              "id": "GHSA-r53p-7pc4-xj5r",
+              "url": "https://github.com/advisories/GHSA-r53p-7pc4-xj5r",
+              "title": "undici vulnerable to downstream response splitting via retry interceptor",
+              "severity": "low",
+              "range": "<6.28.1"
+            },
+            {
+              "id": "GHSA-rfgv-xxqx-mfg5",
+              "url": "https://github.com/advisories/GHSA-rfgv-xxqx-mfg5",
+              "title": "undici vulnerable to Denial of Service via unrequested WebSocket subprotocol",
+              "severity": "high",
+              "range": ">=6.7.0 <6.28.1"
+            },
+            {
+              "id": "GHSA-4qv8-2p9j-2685",
+              "url": "https://github.com/advisories/GHSA-4qv8-2p9j-2685",
+              "title": "undici vulnerable to Denial of Service via unbounded memory in the EventSource parser",
+              "severity": "moderate",
+              "range": ">=6.5.0 <6.29.1"
+            },
+            {
+              "id": "GHSA-xjj6-f33q-929c",
+              "url": "https://github.com/advisories/GHSA-xjj6-f33q-929c",
+              "title": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings",
+              "severity": "high",
+              "range": ">=6.23.0 <6.29.1"
+            },
+            {
+              "id": "GHSA-2m5v-pch6-74hx",
+              "url": "https://github.com/advisories/GHSA-2m5v-pch6-74hx",
+              "title": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent",
+              "severity": "high",
+              "range": ">=4.0.0 <6.29.1"
+            },
+            {
+              "id": "GHSA-qrxm-fqhp-jwvm",
+              "url": "https://github.com/advisories/GHSA-qrxm-fqhp-jwvm",
+              "title": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation",
+              "severity": "high",
+              "range": ">=4.2.1 <6.29.1"
+            },
+            {
+              "id": "GHSA-9fm3-97px-rjf6",
+              "url": "https://github.com/advisories/GHSA-9fm3-97px-rjf6",
+              "title": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering",
+              "severity": "moderate",
+              "range": ">=5.15.0 <6.29.1"
+            }
+          ],
+          "fix_available": true
+        }
+      ],
+      "decision": "DEFERRED",
+      "reason": "Unresolved production security findings with shipped Undici network/TLS paths; no clean patched official release verified. Do not represent Windows-only or unshipped critical lock findings as actual Ubuntu RCE."
+    },
+    {
+      "pull_request": 16,
+      "action": "actions/setup-python",
+      "tag": "v7.1.0",
+      "sha": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "official_tag_verified": true,
+      "latest_verified_official_release": "v7.1.0",
+      "release_url": "https://github.com/actions/setup-python/releases/tag/v7.1.0",
+      "license": "MIT",
+      "runtime": [
+        "  using: 'node24'"
+      ],
+      "production_lock_audit_exit_code": 1,
+      "reported_package_counts": {
+        "info": 0,
+        "low": 1,
+        "moderate": 3,
+        "high": 1,
+        "critical": 0,
+        "total": 5
+      },
+      "findings": [
+        {
+          "package": "@actions/cache",
+          "severity": "moderate",
+          "direct": true,
+          "installed_versions": {
+            "node_modules/@actions/cache": "6.3.0"
+          },
+          "affected_range": ">=6.3.0",
+          "via": [
+            "@actions/glob"
+          ],
+          "fix_available": {
+            "name": "@actions/cache",
+            "version": "6.2.0",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "package": "@actions/glob",
+          "severity": "moderate",
+          "direct": true,
+          "installed_versions": {
+            "node_modules/@actions/glob": "0.7.0"
+          },
+          "affected_range": ">=0.7.0",
+          "via": [
+            "minimatch"
+          ],
+          "fix_available": {
+            "name": "@actions/glob",
+            "version": "0.6.1",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "package": "fast-xml-parser",
+          "severity": "low",
+          "direct": false,
+          "installed_versions": {
+            "node_modules/fast-xml-parser": "5.11.2"
+          },
+          "affected_range": "<=5.11.2",
+          "via": [
+            {
+              "id": "GHSA-474x-hrwr-fgx4",
+              "url": "https://github.com/advisories/GHSA-474x-hrwr-fgx4",
+              "title": "fast-xml-parser: Quadratic CPU consumption scanning unterminated stop-node tags",
+              "severity": "low",
+              "range": "<=5.11.2"
+            }
+          ],
+          "fix_available": true
+        },
+        {
+          "package": "minimatch",
+          "severity": "moderate",
+          "direct": false,
+          "installed_versions": {
+            "node_modules/minimatch": "10.2.5"
+          },
+          "affected_range": "7.0.0 - 11.0.7",
+          "via": [
+            {
+              "id": "GHSA-g3hv-75wg-m249",
+              "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+              "title": "minimatch has potential denial of service via globparts amplification",
+              "severity": "moderate",
+              "range": ">=7.0.0 <11.0.1"
+            },
+            {
+              "id": "GHSA-c859-jr93-m5j4",
+              "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+              "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+              "severity": "moderate",
+              "range": ">=7.4.0 <=11.0.7"
+            }
+          ],
+          "fix_available": {
+            "name": "@actions/glob",
+            "version": "0.6.1",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "package": "undici",
+          "severity": "high",
+          "direct": false,
+          "installed_versions": {
+            "node_modules/undici": "6.29.0"
+          },
+          "affected_range": "4.0.0 - 6.29.0",
+          "via": [
+            {
+              "id": "GHSA-4qv8-2p9j-2685",
+              "url": "https://github.com/advisories/GHSA-4qv8-2p9j-2685",
+              "title": "undici vulnerable to Denial of Service via unbounded memory in the EventSource parser",
+              "severity": "moderate",
+              "range": ">=6.5.0 <6.29.1"
+            },
+            {
+              "id": "GHSA-xjj6-f33q-929c",
+              "url": "https://github.com/advisories/GHSA-xjj6-f33q-929c",
+              "title": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings",
+              "severity": "high",
+              "range": ">=6.23.0 <6.29.1"
+            },
+            {
+              "id": "GHSA-2m5v-pch6-74hx",
+              "url": "https://github.com/advisories/GHSA-2m5v-pch6-74hx",
+              "title": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent",
+              "severity": "high",
+              "range": ">=4.0.0 <6.29.1"
+            },
+            {
+              "id": "GHSA-qrxm-fqhp-jwvm",
+              "url": "https://github.com/advisories/GHSA-qrxm-fqhp-jwvm",
+              "title": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation",
+              "severity": "high",
+              "range": ">=4.2.1 <6.29.1"
+            },
+            {
+              "id": "GHSA-9fm3-97px-rjf6",
+              "url": "https://github.com/advisories/GHSA-9fm3-97px-rjf6",
+              "title": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering",
+              "severity": "moderate",
+              "range": ">=5.15.0 <6.29.1"
+            }
+          ],
+          "fix_available": true
+        }
+      ],
+      "decision": "DEFERRED",
+      "reason": "Unresolved production security findings with shipped Undici network/TLS paths; no clean patched official release verified. Do not represent Windows-only or unshipped critical lock findings as actual Ubuntu RCE."
+    },
+    {
+      "pull_request": 17,
+      "action": "actions/upload-artifact",
+      "tag": "v7.0.2",
+      "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "official_tag_verified": true,
+      "latest_verified_official_release": "v7.0.2",
+      "release_url": "https://github.com/actions/upload-artifact/releases/tag/v7.0.2",
+      "license": "MIT",
+      "runtime": [
+        "  using: 'node24'"
+      ],
+      "production_lock_audit_exit_code": 1,
+      "reported_package_counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 6,
+        "high": 5,
+        "critical": 1,
+        "total": 12
+      },
+      "findings": [
+        {
+          "package": "@actions/artifact",
+          "severity": "moderate",
+          "direct": true,
+          "installed_versions": {
+            "node_modules/@actions/artifact": "6.3.1"
+          },
+          "affected_range": ">=2.1.5",
+          "via": [
+            "archiver"
+          ],
+          "fix_available": {
+            "name": "@actions/artifact",
+            "version": "2.1.4",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "package": "archiver",
+          "severity": "moderate",
+          "direct": false,
+          "installed_versions": {
+            "node_modules/archiver": "7.0.1"
+          },
+          "affected_range": "7.0.0 - 7.0.1",
+          "via": [
+            "archiver-utils",
+            "zip-stream"
+          ],
+          "fix_available": {
+            "name": "@actions/artifact",
+            "version": "2.1.4",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "package": "archiver-utils",
+          "severity": "moderate",
+          "direct": false,
+          "installed_versions": {
+            "node_modules/archiver-utils": "5.0.2"
+          },
+          "affected_range": ">=5.0.1",
+          "via": [
+            "glob"
+          ],
+          "fix_available": {
+            "name": "@actions/artifact",
+            "version": "2.1.4",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "package": "brace-expansion",
+          "severity": "high",
+          "direct": false,
+          "installed_versions": {
+            "node_modules/@actions/glob/node_modules/brace-expansion": "1.1.12",
+            "node_modules/brace-expansion": "5.0.3",
+            "node_modules/readdir-glob/node_modules/brace-expansion": "2.0.2"
+          },
+          "affected_range": "<=1.1.20 || 2.0.0 - 2.1.6 || 3.0.0 - 5.0.11",
+          "via": [
+            {
+              "id": "GHSA-f886-m6hf-6m8v",
+              "url": "https://github.com/advisories/GHSA-f886-m6hf-6m8v",
+              "title": "brace-expansion: Zero-step sequence causes process hang and memory exhaustion",
+              "severity": "moderate",
+              "range": "<1.1.13"
+            },
+            {
+              "id": "GHSA-f886-m6hf-6m8v",
+              "url": "https://github.com/advisories/GHSA-f886-m6hf-6m8v",
+              "title": "brace-expansion: Zero-step sequence causes process hang and memory exhaustion",
+              "severity": "moderate",
+              "range": ">=2.0.0 <2.0.3"
+            },
+            {
+              "id": "GHSA-f886-m6hf-6m8v",
+              "url": "https://github.com/advisories/GHSA-f886-m6hf-6m8v",
+              "title": "brace-expansion: Zero-step sequence causes process hang and memory exhaustion",
+              "severity": "moderate",
+              "range": ">=4.0.0 <5.0.5"
+            },
+            {
+              "id": "GHSA-jxxr-4gwj-5jf2",
+              "url": "https://github.com/advisories/GHSA-jxxr-4gwj-5jf2",
+              "title": "brace-expansion: Large numeric range defeats documented `max` DoS protection",
+              "severity": "moderate",
+              "range": ">=5.0.0 <5.0.6"
+            },
+            {
+              "id": "GHSA-3jxr-9vmj-r5cp",
+              "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp",
+              "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+              "severity": "high",
+              "range": ">=2.0.0 <2.1.2"
+            },
+            {
+              "id": "GHSA-3jxr-9vmj-r5cp",
+              "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp",
+              "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+              "severity": "high",
+              "range": "<1.1.16"
+            },
+            {
+              "id": "GHSA-3jxr-9vmj-r5cp",
+              "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp",
+              "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+              "severity": "high",
+              "range": ">=3.0.0 <5.0.7"
+            },
+            {
+              "id": "GHSA-mh99-v99m-4gvg",
+              "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg",
+              "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+              "severity": "high",
+              "range": "<1.1.17"
+            },
+            {
+              "id": "GHSA-mh99-v99m-4gvg",
+              "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg",
+              "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+              "severity": "high",
+              "range": ">=2.0.0 <2.1.3"
+            },
+            {
+              "id": "GHSA-mh99-v99m-4gvg",
+              "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg",
+              "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+              "severity": "high",
+              "range": ">=4.0.0 <5.0.8"
+            },
+            {
+              "id": "GHSA-rgw5-rvv9-x895",
+              "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895",
+              "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+              "severity": "high",
+              "range": ">=4.0.0 <5.0.9"
+            },
+            {
+              "id": "GHSA-rgw5-rvv9-x895",
+              "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895",
+              "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+              "severity": "high",
+              "range": ">=2.0.0 <2.1.4"
+            },
+            {
+              "id": "GHSA-rgw5-rvv9-x895",
+              "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895",
+              "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+              "severity": "high",
+              "range": "<1.1.18"
+            },
+            {
+              "id": "GHSA-q2hr-2g5m-vwhr",
+              "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
+              "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+              "severity": "moderate",
+              "range": "<1.1.21"
+            },
+            {
+              "id": "GHSA-q2hr-2g5m-vwhr",
+              "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
+              "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+              "severity": "moderate",
+              "range": ">=2.0.0 <2.1.7"
+            },
+            {
+              "id": "GHSA-q2hr-2g5m-vwhr",
+              "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
+              "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+              "severity": "moderate",
+              "range": ">=4.0.0 <5.0.12"
+            },
+            {
+              "id": "GHSA-qhr7-859c-m2p7",
+              "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
+              "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+              "severity": "high",
+              "range": "<1.1.20"
+            },
+            {
+              "id": "GHSA-qhr7-859c-m2p7",
+              "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
+              "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+              "severity": "high",
+              "range": ">=2.0.0 <2.1.6"
+            },
+            {
+              "id": "GHSA-qhr7-859c-m2p7",
+              "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
+              "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+              "severity": "high",
+              "range": ">=4.0.0 <5.0.11"
+            },
+            {
+              "id": "GHSA-6j4f-fj2g-mc7p",
+              "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
+              "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+              "severity": "high",
+              "range": "<1.1.19"
+            },
+            {
+              "id": "GHSA-6j4f-fj2g-mc7p",
+              "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
+              "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+              "severity": "high",
+              "range": ">=2.0.0 <2.1.5"
+            },
+            {
+              "id": "GHSA-6j4f-fj2g-mc7p",
+              "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
+              "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+              "severity": "high",
+              "range": ">=4.0.0 <5.0.10"
+            }
+          ],
+          "fix_available": true
+        },
+        {
+          "package": "cross-spawn",
+          "severity": "critical",
+          "direct": false,
+          "installed_versions": {
+            "node_modules/cross-spawn": "7.0.6"
+          },
+          "affected_range": "7.0.0 - 7.0.6",
+          "via": [
+            {
+              "id": "GHSA-ghv9-86vm-4v8m",
+              "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+              "title": "cross-spawn: Command injection on Windows when spawning batch files",
+              "severity": "critical",
+              "range": ">=7.0.0 <7.1.0"
+            }
+          ],
+          "fix_available": true
+        },
+        {
+          "package": "fast-xml-builder",
+          "severity": "high",
+          "direct": false,
+          "installed_versions": {
+            "node_modules/fast-xml-builder": "1.0.0"
+          },
+          "affected_range": "<=1.1.6",
+          "via": [
+            {
+              "id": "GHSA-5wm8-gmm8-39j9",
+              "url": "https://github.com/advisories/GHSA-5wm8-gmm8-39j9",
+              "title": "fast-xml-builder allows attribute values with unwanted quotes to bypass malicious or unwanted attributes",
+              "severity": "high",
+              "range": "<=1.1.6"
+            }
+          ],
+          "fix_available": true
+        },
+        {
+          "package": "fast-xml-parser",
+          "severity": "high",
+          "direct": false,
+          "installed_versions": {
+            "node_modules/fast-xml-parser": "5.4.1"
+          },
+          "affected_range": "<=5.11.2",
+          "via": [
+            {
+              "id": "GHSA-8gc5-j5rx-235r",
+              "url": "https://github.com/advisories/GHSA-8gc5-j5rx-235r",
+              "title": "fast-xml-parser affected by numeric entity expansion bypassing all entity expansion limits (incomplete fix for CVE-2026-26278)",
+              "severity": "high",
+              "range": ">=5.0.0 <5.5.6"
+            },
+            {
+              "id": "GHSA-jp2q-39xq-3w4g",
+              "url": "https://github.com/advisories/GHSA-jp2q-39xq-3w4g",
+              "title": "Entity Expansion Limits Bypassed When Set to Zero Due to JavaScript Falsy Evaluation in fast-xml-parser",
+              "severity": "moderate",
+              "range": ">=5.0.0 <5.5.7"
+            },
+            {
+              "id": "GHSA-474x-hrwr-fgx4",
+              "url": "https://github.com/advisories/GHSA-474x-hrwr-fgx4",
+              "title": "fast-xml-parser: Quadratic CPU consumption scanning unterminated stop-node tags",
+              "severity": "low",
+              "range": "<=5.11.2"
+            },
+            {
+              "id": "GHSA-gh4j-gqv2-49f6",
+              "url": "https://github.com/advisories/GHSA-gh4j-gqv2-49f6",
+              "title": "fast-xml-parser XMLBuilder: XML Comment and CDATA Injection via Unescaped Delimiters",
+              "severity": "moderate",
+              "range": ">=5.0.0 <5.7.0"
+            }
+          ],
+          "fix_available": true
+        },
+        {
+          "package": "glob",
+          "severity": "moderate",
+          "direct": false,
+          "installed_versions": {
+            "node_modules/glob": "10.5.0"
+          },
+          "affected_range": "9.0.0 - 13.0.7",
+          "via": [
+            {
+              "id": "GHSA-3g3m-2fjr-6pw4",
+              "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+              "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+              "severity": "moderate",
+              "range": ">=9.0.0 <13.0.7"
+            },
+            "minimatch"
+          ],
+          "fix_available": {
+            "name": "@actions/artifact",
+            "version": "2.1.4",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "package": "lodash",
+          "severity": "high",
+          "direct": false,
+          "installed_versions": {
+            "node_modules/lodash": "4.17.23"
+          },
+          "affected_range": "4.0.0 - 4.17.23",
+          "via": [
+            {
+              "id": "GHSA-r5fr-rjxr-66jc",
+              "url": "https://github.com/advisories/GHSA-r5fr-rjxr-66jc",
+              "title": "lodash vulnerable to Code Injection via `_.template` imports key names",
+              "severity": "high",
+              "range": ">=4.0.0 <=4.17.23"
+            },
+            {
+              "id": "GHSA-f23m-r3pf-42rh",
+              "url": "https://github.com/advisories/GHSA-f23m-r3pf-42rh",
+              "title": "lodash vulnerable to prototype pollution via array-path bypass in `_.unset`, `_.omit`, and `_.pullAt",
+              "severity": "moderate",
+              "range": "=4.17.23"
+            }
+          ],
+          "fix_available": true
+        },
+        {
+          "package": "minimatch",
+          "severity": "moderate",
+          "direct": true,
+          "installed_versions": {
+            "node_modules/glob/node_modules/minimatch": "9.0.8",
+            "node_modules/minimatch": "10.2.4"
+          },
+          "affected_range": "7.0.0 - 11.0.7",
+          "via": [
+            {
+              "id": "GHSA-g3hv-75wg-m249",
+              "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+              "title": "minimatch has potential denial of service via globparts amplification",
+              "severity": "moderate",
+              "range": ">=7.0.0 <11.0.1"
+            },
+            {
+              "id": "GHSA-c859-jr93-m5j4",
+              "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+              "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+              "severity": "moderate",
+              "range": ">=7.4.0 <=11.0.7"
+            }
+          ],
+          "fix_available": {
+            "name": "minimatch",
+            "version": "11.0.10",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "package": "undici",
+          "severity": "high",
+          "direct": false,
+          "installed_versions": {
+            "node_modules/undici": "6.23.0"
+          },
+          "affected_range": "<=6.29.0",
+          "via": [
+            {
+              "id": "GHSA-f269-vfmq-vjvj",
+              "url": "https://github.com/advisories/GHSA-f269-vfmq-vjvj",
+              "title": "Undici: Malicious WebSocket 64-bit length overflows parser and crashes the client",
+              "severity": "high",
+              "range": ">=6.0.0 <6.24.0"
+            },
+            {
+              "id": "GHSA-2mjp-6q6p-2qxm",
+              "url": "https://github.com/advisories/GHSA-2mjp-6q6p-2qxm",
+              "title": "Undici has an HTTP Request/Response Smuggling issue",
+              "severity": "moderate",
+              "range": "<6.24.0"
+            },
+            {
+              "id": "GHSA-vrm6-8vpv-qv8q",
+              "url": "https://github.com/advisories/GHSA-vrm6-8vpv-qv8q",
+              "title": "Undici has Unbounded Memory Consumption in WebSocket permessage-deflate Decompression",
+              "severity": "high",
+              "range": "<6.24.0"
+            },
+            {
+              "id": "GHSA-v9p9-hfj2-hcw8",
+              "url": "https://github.com/advisories/GHSA-v9p9-hfj2-hcw8",
+              "title": "Undici has Unhandled Exception in WebSocket Client Due to Invalid server_max_window_bits Validation",
+              "severity": "high",
+              "range": "<6.24.0"
+            },
+            {
+              "id": "GHSA-4992-7rv2-5pvq",
+              "url": "https://github.com/advisories/GHSA-4992-7rv2-5pvq",
+              "title": "Undici has CRLF Injection in undici via `upgrade` option",
+              "severity": "moderate",
+              "range": "<6.24.0"
+            },
+            {
+              "id": "GHSA-p88m-4jfj-68fv",
+              "url": "https://github.com/advisories/GHSA-p88m-4jfj-68fv",
+              "title": "undici vulnerable to HTTP header injection via Set-Cookie percent-decoding",
+              "severity": "moderate",
+              "range": "<6.27.0"
+            },
+            {
+              "id": "GHSA-g8m3-5g58-fq7m",
+              "url": "https://github.com/advisories/GHSA-g8m3-5g58-fq7m",
+              "title": "undici vulnerable to Set-Cookie SameSite attribute downgrade via permissive substring matching",
+              "severity": "low",
+              "range": "<6.27.0"
+            },
+            {
+              "id": "GHSA-8xcm-r25x-g524",
+              "url": "https://github.com/advisories/GHSA-8xcm-r25x-g524",
+              "title": "undici vulnerable to downstream response desynchronization via retry interceptor",
+              "severity": "moderate",
+              "range": "<6.28.0"
+            },
+            {
+              "id": "GHSA-m8rv-5g2x-5cg5",
+              "url": "https://github.com/advisories/GHSA-m8rv-5g2x-5cg5",
+              "title": "undici vulnerable to CRLF Injection via blob-like body 'type' property",
+              "severity": "moderate",
+              "range": "<6.28.0"
+            },
+            {
+              "id": "GHSA-v3r7-h72x-cjcm",
+              "url": "https://github.com/advisories/GHSA-v3r7-h72x-cjcm",
+              "title": "undici vulnerable to cookie attribute injection via unsanitized domain and unparsed setCookie fields",
+              "severity": "moderate",
+              "range": "<6.28.0"
+            },
+            {
+              "id": "GHSA-35p6-xmwp-9g52",
+              "url": "https://github.com/advisories/GHSA-35p6-xmwp-9g52",
+              "title": "undici vulnerable to HTTP response queue poisoning via keep-alive socket reuse",
+              "severity": "low",
+              "range": "<6.27.0"
+            },
+            {
+              "id": "GHSA-r53p-7pc4-xj5r",
+              "url": "https://github.com/advisories/GHSA-r53p-7pc4-xj5r",
+              "title": "undici vulnerable to downstream response splitting via retry interceptor",
+              "severity": "low",
+              "range": "<6.28.1"
+            },
+            {
+              "id": "GHSA-rfgv-xxqx-mfg5",
+              "url": "https://github.com/advisories/GHSA-rfgv-xxqx-mfg5",
+              "title": "undici vulnerable to Denial of Service via unrequested WebSocket subprotocol",
+              "severity": "high",
+              "range": ">=6.7.0 <6.28.1"
+            },
+            {
+              "id": "GHSA-4qv8-2p9j-2685",
+              "url": "https://github.com/advisories/GHSA-4qv8-2p9j-2685",
+              "title": "undici vulnerable to Denial of Service via unbounded memory in the EventSource parser",
+              "severity": "moderate",
+              "range": ">=6.5.0 <6.29.1"
+            },
+            {
+              "id": "GHSA-xjj6-f33q-929c",
+              "url": "https://github.com/advisories/GHSA-xjj6-f33q-929c",
+              "title": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings",
+              "severity": "high",
+              "range": ">=6.23.0 <6.29.1"
+            },
+            {
+              "id": "GHSA-2m5v-pch6-74hx",
+              "url": "https://github.com/advisories/GHSA-2m5v-pch6-74hx",
+              "title": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent",
+              "severity": "high",
+              "range": ">=4.0.0 <6.29.1"
+            },
+            {
+              "id": "GHSA-qrxm-fqhp-jwvm",
+              "url": "https://github.com/advisories/GHSA-qrxm-fqhp-jwvm",
+              "title": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation",
+              "severity": "high",
+              "range": ">=4.2.1 <6.29.1"
+            },
+            {
+              "id": "GHSA-9fm3-97px-rjf6",
+              "url": "https://github.com/advisories/GHSA-9fm3-97px-rjf6",
+              "title": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering",
+              "severity": "moderate",
+              "range": ">=5.15.0 <6.29.1"
+            },
+            {
+              "id": "GHSA-vxpw-j846-p89q",
+              "url": "https://github.com/advisories/GHSA-vxpw-j846-p89q",
+              "title": "undici WebSocket client vulnerable to denial of service via fragment count bypass",
+              "severity": "high",
+              "range": "<6.27.0"
+            }
+          ],
+          "fix_available": true
+        },
+        {
+          "package": "zip-stream",
+          "severity": "moderate",
+          "direct": false,
+          "installed_versions": {
+            "node_modules/zip-stream": "6.0.1"
+          },
+          "affected_range": "6.0.0 - 6.0.1",
+          "via": [
+            "archiver-utils"
+          ],
+          "fix_available": true
+        }
+      ],
+      "decision": "DEFERRED",
+      "reason": "Unresolved production security findings with shipped Undici network/TLS paths; no clean patched official release verified. Do not represent Windows-only or unshipped critical lock findings as actual Ubuntu RCE."
+    }
+  ]
+}
