@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01 ? Owner-authorized Phase1 merge
+
+PR14at607d9c5 was squash-merged e706d58 only after all seven owner conditions, exact-head CI/security and independent review, current main and unchanged merge audit passed. Main/full-tree synchronization and fresh isolated startup/browser verified; public8001remains safe. Requested postmerge status/handoff/authorization/audit/acceptance/risks are recorded through ordinary docs issue19. No source/policy/control change, production release, unrestricted future merging, live trading or Phase2.
+
+
 Development history only; no production release.
 
 ## Unreleased - Phase1 continuation, 2026-12-01

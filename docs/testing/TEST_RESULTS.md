@@ -1,6 +1,6 @@
 # Executed verification results
 
-Continuation snapshot:2026-12-01, `feature/13-phase1-continuation`, [issue13](https://github.com/gorbani913/quantaris/issues/13), based on preserved foundation `3a1136a`. Reconciler `/root/exchange_adapters` inspected repository artifacts/reports; execution ownership is identified below. Original70-test and PR11 results are historical baseline evidence. They do not verify the expanded source's future continuation PR/head. Source-commit provenance and hosted execution are verified below; owner merge-policy approval remains **PENDING**; see [acceptance report](../project/PHASE1_ACCEPTANCE.md).
+Continuation snapshot:2026-12-01, `feature/13-phase1-continuation`, [issue13](https://github.com/gorbani913/quantaris/issues/13), based on preserved foundation `3a1136a`. Reconciler `/root/exchange_adapters` inspected repository artifacts/reports; execution ownership is identified below. Original70-test and PR11 results are historical baseline evidence. They do not verify the expanded source's future continuation PR/head. Owner-conditional merge and postmerge verification are complete in the latest section below; earlier pending statements record historical checkpoints; see [acceptance report](../project/PHASE1_ACCEPTANCE.md).
 
 ## Deterministic local checks and independent review
 
@@ -70,3 +70,14 @@ Final visual correction: one static label changed from REST round trip to REST d
 
 
 Actual isolated abrupt-process WAL recovery passed in2.137s: child exited73 without closing EventStore while another connection held an uncommitted deletion;49472byte WAL existed before reopen. Committed snapshot survived, deletion rolled back, integrity_check=ok, historical exact reconstruction valid/stale and post-recovery event cursors1,2. [CRASH_RECOVERY_RESULTS.json](CRASH_RECOVERY_RESULTS.json) includes exact child source and scope. No live service was stopped; physical power-loss is not certified. This closes the earlier unexercised process-crash evidence gap without changing production source or weakening tests.
+
+
+## Owner-authorized merge and postmerge verification
+
+Owner conditional approval was recorded from the actual chat instruction in PR14comment7330468069, with source/time, exact policyhash and exact607d9c5sensitive head. All seven conditions were checked before mutation: required quality/security/browser CI46776745959passed on exact607d9c5 (335tests in10.01s,97.70%domain line), four native-review blockers resolved, all73canonical source/report hashes match, secret/dependency checks passed, targetmain314e8ba current, safe mode exclusive/no private credentials, and no unrestricted future policy. The unchanged actual merge_gate returned eligible=true with verified owner and sensitive-head authority. No formal independent GitHub approval was fabricated.
+
+GitHub squash-merged e706d586a5a52002f85675c296d6b30d0c306363 with exact-head guard and no admin bypass/direct main push/force. Its single parent is314e8ba401e40fe7513757539339faaca3502942 and its entire Git tree equals reviewed607d9c5. Local main synchronized by non-forced fast-forward. Existing automatic cleanup removed the source ref; ordinary branch recreation restored the same607d9c5 and remote readback verified it, preserving original source/review ancestry.
+
+From synchronized merged source, scripts/browser_smoke.py started a new isolated fixture service and all eleven actual Edge158.0.4370.33browser checks passed, including health200, exact/read-only/source rendering, catalog/overlap/fees, bounded pagination/mobile, outage/recovery, malformed200stale safety and zero page errors. Existing public8001root returned200 and health quantaris/MARKET_DATA_ONLY/live_trading_enabled=false. No public duplicate collector or production database change. [POSTMERGE_STARTUP_RESULTS.json](POSTMERGE_STARTUP_RESULTS.json) preserves the actual result. Full335tests were not unnecessarily rerun locally for a byte-identical squash; exact approved-head CI already executed them.
+
+Actual owner directive, authorization, seven checks, eligibility audit and separate merge outcome are committed under docs/project and evidence/governance. Forty scoped Phase1 engineering conditions are complete; bounded operational/security/storage/clock/eligibility risks remain. Postmerge documentation issue19uses its own actual independent review/current-head CI and merge audit. No live trading, private keys, production release or Phase2.
