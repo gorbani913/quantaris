@@ -1,0 +1,29 @@
+name: Phase 1 work package
+description: Traceable approved engineering work
+title: "[P1] "
+labels: ["phase:1"]
+body:
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirement ID, business objective and description
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and definition of done
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and assigned engineering role
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Testing requirements and security considerations
+    validations:
+      required: true

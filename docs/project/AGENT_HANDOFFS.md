@@ -1,0 +1,57 @@
+# Agent execution and handoffs
+
+Current continuation2026-12-01.18provider-neutral roles in agents/ are not18claimed concurrent processes.
+
+| Actual process | Authored work | Independent execution |
+| --- | --- | --- |
+| /root | Core/runtime/history/assets/catalog/API/startup/performance/remote integration | Reviewed architecture_docs governance;335tests/scans/delivery coordination |
+| /root/exchange_adapters | Public protocols/contracts/research/fees/venue identities/tests/probes | Independent UI review, not self-approval of adapters |
+| /root/dashboard | Professional static UI/browser/DOM/catalog/freshness | Independent adapter/protocol review |
+| /root/architecture_docs | Initial docs/roles/ADRs; continuation hooks/gates/policy/tests | Independent root-core review11findings/fixes; no self-approval of governance. Final task only assigned portable/project/environment docs |
+| /root/final_review | Only complete review report/authorized attestation, no implementation | Actual uninvolved331full/affected checks and73-path complete canonical-source comparison; four global findings resolved |
+
+Source4c0f4ee/branch feature/13-phase1-continuation/issue13/PR14; actual source CI46775424452all3jobs pass. Root verify_review accepted committed73-path manifest/real reviewer; evidence/attestation follow-up and its latest-head checks remain. PR11closed as superseded, not merged; main untouched. Scoped reviews cannot be fabricated into one global identity or formal GitHub approval.
+
+Root335local tests/domain97.70%line/Ruff174/mypy10/wheel/scans are attributed actual root execution, distinct from final reviewer's331full/affected checks. Frozen181.053s user-service observation verifies3557/15/88 with explicit stale/recovery/capacity limits. Previous warmup source changes remain labeled. architecture_docs independently mapped D:disk0 ST1000DM010-2EP102 SATA1TBHDD.8001Quantaris health/browser verified by root, PID19516only a checkpoint; MaestroDocker8000 preserved.
+
+Remain Free/private; proposal DRAFT/unapproved and no merge/private trading/Phase2. Root owns final remote/acceptance/actual owner decision. Current instructions are PROJECT_STATUS/HANDOFF/BACKLOG/OPEN_ISSUES.
+
+## Historical handoff records
+
+Following records are preserved chronology. Their proposed/pending/raw-only/two-venue claims apply to older source and are superseded above.
+
+## Initial ownership — 2026-12-01
+
+| Native process | Logical roles / owned files | Output / verification boundary |
+| --- | --- | --- |
+| /root | Orchestrator, Backend, SRE, Governance; runtime/domain/API, .github, root README/status/handoff and actual evidence | Coordinates integration and verification; cannot be sole independent reviewer |
+| /root/architecture_docs | Architecture, Product, PM, Docs, policy Security/Risk; agents/, documentation excluding exchanges and executed-result/remote/review evidence, AGENTS/CLAUDE/contribution/security/context/roadmap | Read directives, authored policies/ADRs/roles/requirements/runbooks; not source-code QA/review execution |
+| /root/exchange_adapters | Exchange/Data protocol research; adapters/, tests/test_adapters.py, fixtures, docs/exchanges, public probe | Implemented Coinbase/BinanceUS; Bitrue offline restriction; compileall reported passed; tests/probe pending at initial handoff |
+| Frontend process | See actual Orchestrator ownership record; static dashboard | Actual agent identity and browser/test results must be recorded before acceptance |
+| Independent reviewer | To be assigned after code integration | Must identify revision and report findings/remediation independently |
+
+## Architecture/Documentation handoff
+
+Inputs: both owner directives, initial workspace inspection and Orchestrator's selected runtime/paths/commands. Decisions: ADRs 0001-0003. Public API source routes observed: /healthz, /api/v1/status, /api/v1/markets, /api/v1/events, /metrics, /openapi.json and /. Runtime paths src/quantaris/{domain,storage,config,engine,api,__main__}. Source tests were inspected for traceability; none are claimed executed by this documentation process.
+
+Outputs: preserved source directives, 18 provider-neutral individual role definitions, authoritative context loader, requirements/acceptance/task ledger and substantive requested documentation. Primary regulatory source links recorded with 2026-12-01 review date; applicability unresolved.
+
+Open concerns: actual checks/connectivity/startup/browser and independent review; remote protection/approval limitations; explicit event schema-version/replay compatibility audit; hardware data access limitations. Orchestrator must reconcile backlog/session/acceptance with actual final evidence.
+
+Every later handoff records task/requirement, actual process/role, inspected revision, owned files, changes, executed commands/results, findings/severity, remaining blocker and next executable task.
+
+## Exchange implementation and independent core QA handoff — 2026-12-01
+
+Actual process: /root/exchange_adapters. Implementation ownership: adapters/,adapter contract tests,synthetic fixtures,exchange sources/restriction matrix,public probe. QA ownership after implementation: PHASE1_ACCEPTANCE,BACKLOG,SESSION_LOG,AGENT_HANDOFFS,TEST_RESULTS,REQUIREMENTS_TRACEABILITY,SECURITY_REVIEW. Core authored by /root was independently inspected and tested; this process does not approve its own adapters.
+
+Executed: adapter22 tests passed after shared-connection sequence fix,scoped Ruff and Bandit clean; full independent QA70 tests passed in3.01s with one deprecation warning,core line97.50%/combined98.33%. Public snapshots+deltas passed core validator. Bitrue Terms section6 excludes United States;all adapter network paths reject before connection. Official source dates and probe evidence retained in docs/exchanges.
+
+Discovered two actual integration defects: full Coinbase snapshot required greater than initial10,000-side bound;root corrected bounded capacity100,000 and rerun passed. Integrated soak then exposed acknowledgements consuming sequence slots;exact sanitized observed envelopes market0,1,2;subscriptions3,4;market5. Adapter fix checks all connection envelopes and retains independent market links;real gaps remain fail-closed. Failed soak preserved before rerun. Independent /root/dashboard requested to rereview changed Coinbase/test fingerprints.
+
+Documentation records raw retained-event retrieval only;snapshot-anchor reconstruction/backtester deferred. Final source committed, scanned, pushed and hosted checks passed; next handoff is external governance decisions. Native reviews cannot replace absent GitHub approving identity/protection. No future phase or trading authorization exists.
+
+## Final verified source checkpoint
+
+Source revision `e21b5dd9d11674840b3d597f17d5e9545e4390e5` is committed and pushed to [PR #11](https://github.com/gorbani913/quantaris/pull/11). Both [PR CI 46759080600](https://github.com/gorbani913/quantaris/actions/runs/46759080600) and [push CI 46759073735](https://github.com/gorbani913/quantaris/actions/runs/46759073735) passed quality/security/browser, including clean Ubuntu install/build, 70 tests/coverage, advisory/static/full-history secret scans and actual Chromium fixture smoke. Independent reviewers report no blocking code findings. Post-fix public browser shows both venues FRESH; the 45.06-second integrated public run recorded Coinbase 702 and Binance.US 132 messages, each with zero errors/reconnects. Before-fix artifacts remain available.
+
+This checkpoint supersedes earlier pending implementation/test fields. Exact results, source hashes and limitations are authoritative in `docs/testing/TEST_RESULTS.md`, the two independent review reports, `docs/project/PHASE1_ACCEPTANCE.md` and `GITHUB_WORKFLOW_STATUS.md`. Subsequent documentation-only commits record evidence; read current Git/PR head and checks. No uncommitted implementation remains after the evidence commit. Only external protection/reviewer decisions and documented scope limitations remain: keep PR unmerged, Bitrue networking blocked, no paid purchase, live trading, production release or Phase 2 authorization.

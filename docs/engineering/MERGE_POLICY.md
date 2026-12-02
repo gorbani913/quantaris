@@ -1,0 +1,13 @@
+# Merge policy — approval pending
+
+**No agent merge is authorized until compensating controls are verified and the owner approves the concrete policy.** The continuation directive supersedes earlier ordinary-auto-merge authorization. Main stays untouched while work continues through feature PRs.
+
+The proposal is docs/project/MERGE_POLICY_PROPOSAL.md. scripts/merge_gate.py audits eligibility but cannot merge. It requires exact latest-head successful quality/security/browser checks; complete independent current-source provenance; distinct author/reviewer identities and committed report; resolved blocking/high findings; passed relevant acceptance; security attestations; resolved GitHub threads/no active changes-requested review; and actual owner approval of the exact policy hash. Missing/malformed/stale/unavailable evidence fails closed.
+
+Proposed owner approval fetches an actual owner-authored repository issue/PR comment with exact line `APPROVE QUANTARIS MERGE POLICY SHA256 <current-64-character-policy-digest>`. No script posts it. Policy edits invalidate approval. An editable approved:true flag, AI-authored comment or native reviewer recommendation does not authorize merging. This proposed channel awaits the owner's decision.
+
+Even after policy approval, live activation, financially critical execution/methodology, hard limits, credentials/auth architecture, destructive migrations, material architecture, gate/protection changes, production/customer activation and later phases require separate explicit owner authority. Authorized initial gate setup does not permit later weakening.
+
+Sensitive path changes require an actual owner line `APPROVE QUANTARIS SENSITIVE CHANGE PR <number> HEAD <exact-head-SHA>` in the policy comment or separately fetched --owner-change-comment. The read-only gate computes changed paths against current main and refuses generic-policy-only approval for its conservative CI/hooks/gate/build/core/architecture/security/risk path set. Exact scope is SENSITIVE_EXACT/SENSITIVE_PREFIXES; real independent review must classify semantic sensitivity beyond filenames. Both source and report must exist unchanged in the claimed reviewed commit and latest head. One actual uninvolved global reviewer is required by the initial attestation contract; scoped reports cannot be falsely combined under an invented reviewer.
+
+Local hooks/scripts can be bypassed and are not branch protection or proof of thought quality. Attest actual native review with process identity, distinct authors, source/report hashes and evidence without impersonating GitHub approvals. Record exact revision, CI URLs, reviewer, owner policy/comment provenance, eligibility decision and remaining risks before any separately authorized merge.

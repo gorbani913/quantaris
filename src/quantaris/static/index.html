@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Quantaris local market data and exchange operations console.">
+  <title>Quantaris | Market operations</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to market operations</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Application navigation">
+      <a class="brand" href="/" aria-label="Quantaris home"><span class="brand-mark" aria-hidden="true">Q</span><span>QUANTARIS<small>MARKET INTELLIGENCE</small></span></a>
+      <div class="workspace-label">LOCAL WORKSPACE</div>
+      <nav aria-label="Dashboard sections">
+        <a class="nav-link active" href="#overview"><span class="nav-glyph" aria-hidden="true">◫</span> Overview</a>
+        <a class="nav-link" href="#markets"><span class="nav-glyph" aria-hidden="true">≋</span> Market monitor</a>
+        <a class="nav-link" href="#catalog"><span class="nav-glyph" aria-hidden="true">▤</span> Market catalog</a>
+        <a class="nav-link" href="#fees"><span class="nav-glyph" aria-hidden="true">≡</span> Public fees</a>
+        <a class="nav-link" href="#exchanges"><span class="nav-glyph" aria-hidden="true">⌘</span> Exchange health</a>
+        <a class="nav-link" href="#operations"><span class="nav-glyph" aria-hidden="true">◎</span> Operations</a>
+      </nav>
+      <div class="sidebar-footer"><span class="phase-label">PHASE 1</span><p>Engineering &amp;<br>market data foundation</p><span class="local-label">Local · Single user</span></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> Market operations</div><div class="connection"><span id="api-indicator" class="indicator pending"></span><span id="api-state">Connecting to local API</span><time id="local-clock">—</time></div></header>
+      <main id="main">
+        <section id="overview" aria-labelledby="page-title">
+          <div class="page-heading"><div><div class="eyebrow">OPERATIONS CONSOLE</div><h1 id="page-title">Market overview</h1><p class="subtitle">Public market data. Observable infrastructure. Exact prices.</p></div><span id="source-badge" class="badge neutral">AWAITING DATA</span></div>
+          <div class="safety-banner"><span class="safety-icon" aria-hidden="true">▣</span><div><strong>MARKET_DATA_ONLY</strong><span>Live trading is disabled. No order execution is available in Phase 1.</span></div><span class="read-only">READ ONLY</span></div>
+          <div id="fixture-warning" class="fixture-warning" hidden>FIXTURE DATA — Synthetic test market events. These are not live exchange prices.</div>
+          <div id="api-error" class="error-banner" role="alert" hidden></div>
+          <div class="summary-grid">
+            <article class="metric"><span class="metric-label">Connected exchanges</span><strong id="metric-connected">—</strong><span id="metric-connections-note" class="metric-note">Awaiting connectivity status</span></article>
+            <article class="metric"><span class="metric-label">Discovered markets</span><strong id="metric-markets">—</strong><span class="metric-note">Normalized exchange instruments</span></article>
+            <article class="metric"><span class="metric-label">Active subscriptions</span><strong id="metric-active">—</strong><span id="metric-active-note" class="metric-note">Bounded public market selection</span></article>
+            <article class="metric"><span class="metric-label">Shared trading pairs</span><strong id="metric-overlaps">—</strong><span class="metric-note">Same base asset and quote asset</span></article>
+            <article class="metric"><span class="metric-label">Message throughput</span><strong><span id="metric-throughput">—</span><small>msg/s</small></strong><span class="metric-note">Observed between dashboard polls</span></article>
+            <article class="metric"><span class="metric-label">Fresh order books</span><strong id="metric-fresh">—</strong><span id="metric-fresh-note" class="metric-note">Waiting for validated snapshots</span></article>
+          </div>
+        </section>
+        <section id="exchanges" class="section" aria-labelledby="exchange-title"><div class="section-heading"><h2 id="exchange-title">Exchange connectivity</h2><span class="section-note">Public endpoints only</span></div><div id="exchange-grid" class="exchange-grid"><div class="empty-state">Exchange connectivity will appear after the first API response.</div></div></section>
+        <section id="markets" class="section market-section" aria-labelledby="markets-title">
+          <div class="section-heading"><div><h2 id="markets-title">Active market monitor</h2><p class="section-note">Subscriptions are bounded by server configuration. Discovered markets appear in the catalog below.</p></div><div class="market-controls"><label for="exchange-filter" class="sr-only">Filter by exchange</label><select id="exchange-filter"><option value="">All exchanges</option></select><label for="market-search" class="sr-only">Search trading pairs</label><input id="market-search" type="search" placeholder="Search pair…" autocomplete="off"></div></div>
+          <div class="market-layout"><div class="panel market-panel"><div class="table-scroll"><table class="market-table"><caption class="sr-only">Normalized public order books; select a market to view depth.</caption><thead><tr><th scope="col">Instrument / Exchange</th><th scope="col" class="numeric">Best bid</th><th scope="col" class="numeric">Best ask</th><th scope="col">Freshness</th><th scope="col">Book status</th></tr></thead><tbody id="market-rows"><tr><td colspan="5" class="table-empty">No market snapshots received.</td></tr></tbody></table></div><div class="table-footer"><span id="market-count">0 books displayed</span><span>Prices retain exchange precision</span></div></div>
+            <aside class="panel depth-panel" aria-labelledby="depth-title"><div class="panel-heading"><h3 id="depth-title">Order book</h3><span id="depth-status" class="badge neutral">NO SELECTION</span></div><div class="depth-instrument"><strong id="depth-symbol">Select a market</strong><span id="depth-exchange">Validated depth appears here</span></div><div class="depth-grid"><div><div class="depth-heading bid">BIDS <span>Quantity</span></div><div id="depth-bids"><p class="depth-empty">No bid levels</p></div></div><div><div class="depth-heading ask">ASKS <span>Quantity</span></div><div id="depth-asks"><p class="depth-empty">No ask levels</p></div></div></div><dl id="depth-metrics" class="depth-metrics"></dl><div class="depth-footer" id="depth-sequence">Sequence: —</div></aside>
+          </div>
+        </section>
+        <section id="catalog" class="section" aria-labelledby="catalog-title">
+          <div class="section-heading"><div><h2 id="catalog-title">Discovered market catalog</h2><p class="section-note">USD, USDT and USDC are separate quote assets. Discovery does not imply an active order book or compatible transfer networks.</p></div><span id="catalog-state" class="badge neutral">AWAITING CATALOG</span></div>
+          <div id="catalog-error" class="error-banner" role="status" hidden></div>
+          <div class="catalog-toolbar"><div class="view-tabs" role="group" aria-label="Catalog view"><button id="view-catalog" type="button" class="tab active" aria-pressed="true">All markets</button><button id="view-overlaps" type="button" class="tab" aria-pressed="false">Shared pairs</button></div><div class="catalog-filters"><label for="quote-filter" class="sr-only">Filter quote asset</label><select id="quote-filter"><option value="">All quote assets</option></select><label for="catalog-scope" class="sr-only">Filter catalog subscription status</label><select id="catalog-scope"><option value="">Any subscription state</option><option value="active">Actively subscribed</option><option value="discovered">Discovered only</option></select></div></div>
+          <div class="panel"><div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable discovered market catalog"><table class="catalog-table"><caption id="catalog-caption" class="sr-only">Discovered normalized markets, metadata and subscription states.</caption><thead id="catalog-head"></thead><tbody id="catalog-rows"><tr><td class="table-empty">Catalog has not been received.</td></tr></tbody></table></div><div class="table-footer catalog-pagination"><span id="catalog-count">0 markets displayed</span><div><button id="catalog-prev" class="page-button" type="button" disabled>Previous</button><span id="catalog-page">Page 1 of 1</span><button id="catalog-next" class="page-button" type="button" disabled>Next</button></div></div></div>
+          <p id="selection-policy" class="section-note catalog-note">Subscription policy will appear after catalog discovery.</p>
+        </section>
+        <section id="fees" class="section" aria-labelledby="fees-title"><div class="section-heading"><div><h2 id="fees-title">Public fee assumptions</h2><p class="section-note">Planning references only. Public schedules do not establish your account fee tier or executable profitability.</p></div><span class="badge neutral">NO PRIVATE ACCOUNT ACCESS</span></div><div id="fee-grid" class="fee-grid"><div class="empty-state">Verified public fee references are unavailable.</div></div></section>
+        <section id="operations" class="section operations-grid" aria-label="Operational monitoring"><div class="panel"><div class="panel-heading"><h2>System resources</h2><span class="section-note">Local process</span></div><dl class="resource-list"><div><dt>Process CPU</dt><dd id="resource-cpu">—</dd></div><div><dt>Resident memory</dt><dd id="resource-memory">—</dd></div><div><dt>Market data storage</dt><dd id="resource-storage">—</dd></div><div><dt>Persisted events</dt><dd id="resource-events">—</dd></div><div><dt>Persistence queue</dt><dd id="resource-queue">—</dd></div><div><dt>Application uptime</dt><dd id="resource-uptime">—</dd></div></dl></div><div class="panel"><div class="panel-heading"><h2>Operational alerts</h2><span id="alerts-count" class="badge neutral">AWAITING STATUS</span></div><ul id="alerts-list" class="alerts-list"><li class="muted">Waiting for the application health report.</li></ul></div></section>
+        <footer class="footer"><span>QUANTARIS <span class="footer-divider">/</span> Engineering &amp; market data foundation</span><span id="last-updated">No status received</span></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

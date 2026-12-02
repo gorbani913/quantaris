@@ -1,0 +1,238 @@
+{
+  "suite": "synthetic_pipeline",
+  "workloads": [
+    {
+      "offered_target_events_per_second": 100,
+      "synthetic_events": 200,
+      "requested_seconds": 2,
+      "producer_seconds": 2.0014822999946773,
+      "completed_and_durable_seconds": 2.2584171999478713,
+      "achieved_durable_events_per_second": 88.55759688892574,
+      "max_producer_schedule_lag_ms": 10.015699956566149,
+      "processing_latency_last_2048": {
+        "p50_ms": 0.0903,
+        "p95_ms": 0.2853,
+        "p99_ms": 0.3638
+      },
+      "ingress_latency_last_2048": {
+        "p50_ms": 0.8191,
+        "p95_ms": 4.6184,
+        "p99_ms": 6.8669
+      },
+      "api_latency": {
+        "samples": 62,
+        "p50_ms": 4.1789,
+        "p95_ms": 32.588,
+        "p99_ms": 39.275,
+        "max_ms": 46.3108
+      },
+      "api_errors": [],
+      "persistence": {
+        "queue_depth": 0,
+        "queue_bytes": 0,
+        "queue_high_water": 26,
+        "events_written": 210,
+        "batches_written": 25,
+        "rejected_events": 0,
+        "error": null,
+        "dropped_events": 0,
+        "latency": {
+          "p50_ms": 65.9579,
+          "p95_ms": 120.3428,
+          "p99_ms": 124.9238
+        }
+      },
+      "ingress": {
+        "queue_depth": 0,
+        "queue_high_water": 2,
+        "queue_bytes": 0,
+        "rejected_events": 0,
+        "backpressure_waits": 0
+      },
+      "persistence_final_flush_ms": 255.1558,
+      "storage_growth_bytes": 753960,
+      "estimated_storage_bytes_per_accepted_event": 3769.8,
+      "cpu_percent_process": 18.7,
+      "resident_memory_bytes": 59138048,
+      "books_consistent": true,
+      "includes_network": false,
+      "book_depth_levels_per_side": 20,
+      "monitored_synthetic_markets": 10
+    },
+    {
+      "offered_target_events_per_second": 1000,
+      "synthetic_events": 2000,
+      "requested_seconds": 2,
+      "producer_seconds": 2.007949599996209,
+      "completed_and_durable_seconds": 2.0602911999449134,
+      "achieved_durable_events_per_second": 970.7365638670275,
+      "max_producer_schedule_lag_ms": 6.999299977906048,
+      "processing_latency_last_2048": {
+        "p50_ms": 0.0294,
+        "p95_ms": 0.0762,
+        "p99_ms": 0.2048
+      },
+      "ingress_latency_last_2048": {
+        "p50_ms": 1.245,
+        "p95_ms": 2.6043,
+        "p99_ms": 4.1498
+      },
+      "api_latency": {
+        "samples": 60,
+        "p50_ms": 3.88085,
+        "p95_ms": 31.5778,
+        "p99_ms": 53.71,
+        "max_ms": 79.2666
+      },
+      "api_errors": [],
+      "persistence": {
+        "queue_depth": 0,
+        "queue_bytes": 0,
+        "queue_high_water": 217,
+        "events_written": 2010,
+        "batches_written": 25,
+        "rejected_events": 0,
+        "error": null,
+        "dropped_events": 0,
+        "latency": {
+          "p50_ms": 52.9498,
+          "p95_ms": 104.6904,
+          "p99_ms": 104.9612
+        }
+      },
+      "ingress": {
+        "queue_depth": 0,
+        "queue_high_water": 17,
+        "queue_bytes": 0,
+        "rejected_events": 0,
+        "backpressure_waits": 0
+      },
+      "persistence_final_flush_ms": 50.8021,
+      "storage_growth_bytes": 3242440,
+      "estimated_storage_bytes_per_accepted_event": 1621.22,
+      "cpu_percent_process": 5.2,
+      "resident_memory_bytes": 60686336,
+      "books_consistent": true,
+      "includes_network": false,
+      "book_depth_levels_per_side": 20,
+      "monitored_synthetic_markets": 10
+    },
+    {
+      "offered_target_events_per_second": 5000,
+      "synthetic_events": 10000,
+      "requested_seconds": 2,
+      "producer_seconds": 4.137083400040865,
+      "completed_and_durable_seconds": 4.953558700042777,
+      "achieved_durable_events_per_second": 2018.75068118475,
+      "max_producer_schedule_lag_ms": 2143.5369999643417,
+      "processing_latency_last_2048": {
+        "p50_ms": 0.0254,
+        "p95_ms": 0.0634,
+        "p99_ms": 0.1627
+      },
+      "ingress_latency_last_2048": {
+        "p50_ms": 3.3637,
+        "p95_ms": 6.8197,
+        "p99_ms": 10.2834
+      },
+      "api_latency": {
+        "samples": 145,
+        "p50_ms": 4.5184,
+        "p95_ms": 24.0118,
+        "p99_ms": 35.8671,
+        "max_ms": 53.4907
+      },
+      "api_errors": [],
+      "persistence": {
+        "queue_depth": 0,
+        "queue_bytes": 0,
+        "queue_high_water": 2048,
+        "events_written": 10010,
+        "batches_written": 80,
+        "rejected_events": 0,
+        "error": null,
+        "dropped_events": 0,
+        "latency": {
+          "p50_ms": 51.8298,
+          "p95_ms": 150.0644,
+          "p99_ms": 189.4008
+        }
+      },
+      "ingress": {
+        "queue_depth": 0,
+        "queue_high_water": 123,
+        "queue_bytes": 0,
+        "rejected_events": 0,
+        "backpressure_waits": 51
+      },
+      "persistence_final_flush_ms": 813.6242,
+      "storage_growth_bytes": 7328608,
+      "estimated_storage_bytes_per_accepted_event": 732.8608,
+      "cpu_percent_process": 27.0,
+      "resident_memory_bytes": 65396736,
+      "books_consistent": true,
+      "includes_network": false,
+      "book_depth_levels_per_side": 20,
+      "monitored_synthetic_markets": 10
+    },
+    {
+      "offered_target_events_per_second": 10000,
+      "synthetic_events": 20000,
+      "requested_seconds": 2,
+      "producer_seconds": 8.494233599980362,
+      "completed_and_durable_seconds": 9.478629300021566,
+      "achieved_durable_events_per_second": 2110.009724713519,
+      "max_producer_schedule_lag_ms": 6494.054700015113,
+      "processing_latency_last_2048": {
+        "p50_ms": 0.028,
+        "p95_ms": 0.1274,
+        "p99_ms": 0.1686
+      },
+      "ingress_latency_last_2048": {
+        "p50_ms": 3.8425,
+        "p95_ms": 16.0469,
+        "p99_ms": 24.0424
+      },
+      "api_latency": {
+        "samples": 268,
+        "p50_ms": 4.11545,
+        "p95_ms": 28.28,
+        "p99_ms": 68.357,
+        "max_ms": 196.9139
+      },
+      "api_errors": [],
+      "persistence": {
+        "queue_depth": 0,
+        "queue_bytes": 0,
+        "queue_high_water": 2048,
+        "events_written": 20010,
+        "batches_written": 158,
+        "rejected_events": 0,
+        "error": null,
+        "dropped_events": 0,
+        "latency": {
+          "p50_ms": 43.4866,
+          "p95_ms": 168.2608,
+          "p99_ms": 215.0707
+        }
+      },
+      "ingress": {
+        "queue_depth": 0,
+        "queue_high_water": 128,
+        "queue_bytes": 0,
+        "rejected_events": 0,
+        "backpressure_waits": 137
+      },
+      "persistence_final_flush_ms": 981.8064,
+      "storage_growth_bytes": 11153984,
+      "estimated_storage_bytes_per_accepted_event": 557.6992,
+      "cpu_percent_process": 27.1,
+      "resident_memory_bytes": 65949696,
+      "books_consistent": true,
+      "includes_network": false,
+      "book_depth_levels_per_side": 20,
+      "monitored_synthetic_markets": 10
+    }
+  ],
+  "limits": "20-level books and local disk; offered targets are not guaranteed capabilities. API/worker/commit costs included. Live exchange measurements are separate."
+}

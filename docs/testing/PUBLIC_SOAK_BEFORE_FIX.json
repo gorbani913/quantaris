@@ -1,0 +1,140 @@
+{
+  "duration_seconds": 45.02,
+  "states": [
+    {
+      "exchange": "coinbase",
+      "status": "disconnected",
+      "markets_count": 903,
+      "messages": 21,
+      "errors": 8,
+      "reconnects": 8,
+      "rest_latency_ms": 412.5796,
+      "ws_connect_latency_ms": 471.3758999714628,
+      "last_message_ms": 1796163292296,
+      "error": "AdapterError"
+    },
+    {
+      "exchange": "binance_us",
+      "status": "connected",
+      "markets_count": 629,
+      "messages": 134,
+      "errors": 0,
+      "reconnects": 0,
+      "rest_latency_ms": 628.366,
+      "ws_connect_latency_ms": 863.2312000263482,
+      "last_message_ms": 1796163304369,
+      "error": null
+    },
+    {
+      "exchange": "bitrue",
+      "status": "restricted",
+      "markets_count": 0,
+      "messages": 0,
+      "errors": 1,
+      "reconnects": 0,
+      "rest_latency_ms": null,
+      "ws_connect_latency_ms": null,
+      "last_message_ms": null,
+      "error": "RestrictedExchange"
+    }
+  ],
+  "failures": [
+    {
+      "elapsed_seconds": 0.05,
+      "exchange": "bitrue",
+      "error": "RestrictedExchange",
+      "errors": 1,
+      "book_reasons": []
+    },
+    {
+      "elapsed_seconds": 2.05,
+      "exchange": "coinbase",
+      "error": "AdapterError",
+      "errors": 1,
+      "book_reasons": [
+        "exchange disconnected"
+      ]
+    },
+    {
+      "elapsed_seconds": 5.8,
+      "exchange": "coinbase",
+      "error": "AdapterError",
+      "errors": 2,
+      "book_reasons": [
+        "exchange disconnected"
+      ]
+    },
+    {
+      "elapsed_seconds": 10.02,
+      "exchange": "coinbase",
+      "error": "AdapterError",
+      "errors": 3,
+      "book_reasons": [
+        "exchange disconnected"
+      ]
+    },
+    {
+      "elapsed_seconds": 14.04,
+      "exchange": "coinbase",
+      "error": "AdapterError",
+      "errors": 4,
+      "book_reasons": [
+        "exchange disconnected"
+      ]
+    },
+    {
+      "elapsed_seconds": 18.98,
+      "exchange": "coinbase",
+      "error": "AdapterError",
+      "errors": 5,
+      "book_reasons": [
+        "exchange disconnected"
+      ]
+    },
+    {
+      "elapsed_seconds": 23.95,
+      "exchange": "coinbase",
+      "error": "AdapterError",
+      "errors": 6,
+      "book_reasons": [
+        "exchange disconnected"
+      ]
+    },
+    {
+      "elapsed_seconds": 28.78,
+      "exchange": "coinbase",
+      "error": "AdapterError",
+      "errors": 7,
+      "book_reasons": [
+        "exchange disconnected"
+      ]
+    },
+    {
+      "elapsed_seconds": 42.84,
+      "exchange": "coinbase",
+      "error": "AdapterError",
+      "errors": 8,
+      "book_reasons": [
+        "exchange disconnected"
+      ]
+    }
+  ],
+  "books": [
+    {
+      "exchange": "coinbase",
+      "symbol": "BTC-USD",
+      "valid": false,
+      "reason": "exchange disconnected",
+      "bids_count": 12665,
+      "asks_count": 25707
+    },
+    {
+      "exchange": "binance_us",
+      "symbol": "BTC-USD",
+      "valid": true,
+      "reason": "",
+      "bids_count": 379,
+      "asks_count": 1148
+    }
+  ]
+}

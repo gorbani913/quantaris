@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "repository": "gorbani913/quantaris",
+  "pull_request": 14,
+  "pull_request_url": "https://github.com/gorbani913/quantaris/pull/14",
+  "reviewer_id": "/root/final_review",
+  "author_ids": [
+    "/root",
+    "/root/exchange_adapters",
+    "/root/dashboard",
+    "/root/architecture_docs"
+  ],
+  "independent": true,
+  "reviewed_commit": "9406478c6d9a5abe8922002482c0a0504f27a04d",
+  "recorded_at_utc": "2026-12-02T00:10:03.963936+00:00",
+  "source_manifest": {
+    ".editorconfig": {
+      "sha256": "4ca8381a61583d80eb96c207d454f1bbe355a76a680ab89c3c59e5106f66f52b"
+    },
+    ".env.example": {
+      "sha256": "5257616544c7761167062304ecc3f2b79b45362f2f710edcca71abb89cc282ed"
+    },
+    ".gitattributes": {
+      "sha256": "93699a1108fd9da226b06f84ee12e317f4ea4d2f18a8fd05260443fd1bf2faef"
+    },
+    ".githooks/pre-push": {
+      "sha256": "36df39308f905365d21c832443286785f4709b9019c0758bd53c52e1e8b9cecf"
+    },
+    ".github/CODEOWNERS": {
+      "sha256": "bfa5a85d74ce5867c69309031aa158bc026b7cc2a3ba648f25b28e4aca795f9b"
+    },
+    ".github/ISSUE_TEMPLATE/defect.yml": {
+      "sha256": "9ad201c64bdcf3c9704f6115405778649fd1787c7456676a551d8a0a640f030f"
+    },
+    ".github/ISSUE_TEMPLATE/work-package.yml": {
+      "sha256": "4b132855a919dc158cf7402dba9efb477827f99595bc87c32b0c3376adc25063"
+    },
+    ".github/dependabot.yml": {
+      "sha256": "c5d9cdc38cae054819e3ebc37071aafab3635a214628f6fa971fb74a87a9e3af"
+    },
+    ".github/pull_request_template.md": {
+      "sha256": "1d05514b6176791945aa0a8ce8eab28c0b336b706ea6b1248ab55ce768d33e64"
+    },
+    ".github/workflows/ci.yml": {
+      "sha256": "ae1ce4e987b4fffef20432f8ea21a6c52bc2bbe8baf7e90c5396e1bbed8fec13"
+    },
+    ".gitignore": {
+      "sha256": "84ccaa71f4ad28a88b0c71f0c15e4ec47cd119e54194332be754796181b3f541"
+    },
+    "docs/engineering/CI_CD_ARCHITECTURE.md": {
+      "sha256": "902684ea0fd9e2c0f35721a90f61a689f2b19e7bf70ea1640453c7a7b1263544"
+    },
+    "docs/engineering/GITHUB_GOVERNANCE.md": {
+      "sha256": "5036c9392e41c8ead5856471c71da113712e1904c361e6329bbba60bbde8dddf"
+    },
+    "docs/engineering/MERGE_POLICY.md": {
+      "sha256": "d28407e9c28d1dbafb1d3bcdd808eef8e418ae323c8bdf0083b5a6c91497e446"
+    },
+    "docs/engineering/QUALITY_GATES.md": {
+      "sha256": "c4100134ec3ae703ce0ba40780b5f6fb9bddb2038315c9345e3e724cb408a062"
+    },
+    "docs/project/MERGE_POLICY_PROPOSAL.md": {
+      "sha256": "99cc8710c4ab3b5ed174c0c61f060a39b4779ef3aec85bd1da923cdb8d42847b"
+    },
+    "pyproject.toml": {
+      "sha256": "a4f94937527230c94b639f7adf22d842e9cfcbd4f44de2f1508bf4f6b389c30a"
+    },
+    "requirements.lock": {
+      "sha256": "0c831697a1ce53a026587a7f80631428fdfd7d955a5795a3126405667cb47e1c"
+    },
+    "scripts/__init__.py": {
+      "sha256": "685260830c1635a79849d6ea5d5a54cb2a4af93474b61b4389b337e1735fa8b8"
+    },
+    "scripts/benchmark.py": {
+      "sha256": "068412025fb3a3dde21c5e4a624bbce5466006978cca33659582bc3381f8f7b4"
+    },
+    "scripts/benchmark_pipeline.py": {
+      "sha256": "251a1e4e57b6a29f409ac753fd116fd4bd30a3826824af5afef4895dc57044a2"
+    },
+    "scripts/browser_smoke.py": {
+      "sha256": "5119d44967afdc992780999c522e49907c3688a93aee0e1b71d71359ca8f07d7"
+    },
+    "scripts/github_governance.py": {
+      "sha256": "fa1b282a4783ecb323157ecf3dc06fb4af63ec91de3cffd26d08fd47c4cfd58c"
+    },
+    "scripts/history.py": {
+      "sha256": "35ec05a1e74590c41e9e9d3fe4e2d80849e6ae870eefec1355b1551668f962bb"
+    },
+    "scripts/install_hooks.py": {
+      "sha256": "79fcbeaa52525353f1a2c26cc1445fe9c342f3d7b267b7c882de4d2b9bba7f0d"
+    },
+    "scripts/merge_gate.py": {
+      "sha256": "cc2eed27a949131a6b44757723d49b45133dd80cdcce677dc0ed4734e82c12fb"
+    },
+    "scripts/probe_exchanges.py": {
+      "sha256": "71fb5bdaef67ba237b8abc6960a0d2affe716eaa4c67d17d45ebf0e826234456"
+    },
+    "scripts/public_dashboard_verify.py": {
+      "sha256": "b3f3a24d9be1b27b2aad83692795aa901ea4d920ec217d380ff0c88573af7240"
+    },
+    "scripts/quality_gate.py": {
+      "sha256": "19fe710e28b7bf38acb8a83b19c87f5d9ab440fb6a31a790a3faf3fbdbc0e95f"
+    },
+    "scripts/reliability.py": {
+      "sha256": "b51b347e81158dcfc08c6b1eddf95414a37df76df819539f1d2069b8d293373e"
+    },
+    "scripts/scan_secrets.py": {
+      "sha256": "178a1fc8593ecad188a6cf7c7a5110367873a1859df7bda2f724e5bcbc437ff5"
+    },
+    "scripts/soak_public.py": {
+      "sha256": "586f4ebed3832fb2b96cc4934fce1447d5f7b8e67b57c81c52e0b22ecb7488ef"
+    },
+    "scripts/validate_docs.py": {
+      "sha256": "ff192e3c01cf699ab7c27640cb9e982fc1302a2467cde1a521803598f499d705"
+    },
+    "scripts/validate_pr.py": {
+      "sha256": "c5aa6ac555608d282fd21d934a35bae96aa5827aab147c3798cc7fc2586a2a0f"
+    },
+    "src/quantaris/__init__.py": {
+      "sha256": "71409f1987187d3adcbaaa284d29b5251b1571804632b2c6aa69087a0c666404"
+    },
+    "src/quantaris/__main__.py": {
+      "sha256": "5d1c89cfa863dae3316a8aa44f5d9eebf020d9f4899ed84e101b258a9574594c"
+    },
+    "src/quantaris/adapters/__init__.py": {
+      "sha256": "ed7e78cddf6dc8b43140951c974fe4fd83c9e961c1a278e94b63d37def9e7bbb"
+    },
+    "src/quantaris/adapters/base.py": {
+      "sha256": "b183a0c3fbb15f8a31bf0b5afcffab0632abae587e728cebeed71607ecfa5d33"
+    },
+    "src/quantaris/adapters/binance_us.py": {
+      "sha256": "50a238847cebea876adf0d7e4b04f9b3e6fe5c606492e541ceefa41ae29eb606"
+    },
+    "src/quantaris/adapters/bitrue.py": {
+      "sha256": "1bab347f6ec6d9778f371159c393ab27795f26ff1804b7d7aae74331e3dcd74d"
+    },
+    "src/quantaris/adapters/bitstamp.py": {
+      "sha256": "1aac0870ee0e06af9daa9ff58d6e9aeb9ccb40b0908509fdb9a56f839f31fdd7"
+    },
+    "src/quantaris/adapters/coinbase.py": {
+      "sha256": "d63ad05fa672994187fbfbbb45b090897604ca4d370da0cc7b8f55014c3b50bc"
+    },
+    "src/quantaris/adapters/gemini.py": {
+      "sha256": "247d51ae9ec6f1ba2e22fb191b305b7c8c2d66e8b2af9a24a7b46352e8fd6532"
+    },
+    "src/quantaris/adapters/http.py": {
+      "sha256": "a871d24aac1dbda1f2acf22f173f525a7d51ce2a42fcf502ffb4655169f42c7c"
+    },
+    "src/quantaris/adapters/kraken.py": {
+      "sha256": "f20032f223392f6858c847c9aad22416ea6b2ee0e75c7fe057306c6fbabf47a2"
+    },
+    "src/quantaris/adapters/registry.py": {
+      "sha256": "27bcdec29c8ae2a9f469ac5ff5a0222041b3101001fa471d0ea5474db7b0b54e"
+    },
+    "src/quantaris/api.py": {
+      "sha256": "27e7059d33528338e50261907306b5d4c189e48560ff7cafb85c82589b467532"
+    },
+    "src/quantaris/assets.py": {
+      "sha256": "de8f85d9cd2149fe9fcace6b755e7b6202d33aa1fadb086a5f8b4d1227eeefed"
+    },
+    "src/quantaris/catalog.py": {
+      "sha256": "89fca14c906902a494a66cf5195e3326db4e3b6dd500c0c276a1b77215d06890"
+    },
+    "src/quantaris/config.py": {
+      "sha256": "fa5dc248d7d1a43befc8414de28943225672df5e3cce4978a30249d3f52a5084"
+    },
+    "src/quantaris/domain.py": {
+      "sha256": "ea2bfa1a0ce80a11ac8a3149ec7b890e95e6d327b6b5591e17c9ab13c68c7d58"
+    },
+    "src/quantaris/engine.py": {
+      "sha256": "294affb66fb240093ff4bd02eacdc3f0ec35ced9e2947ae907274ae3b8071823"
+    },
+    "src/quantaris/persistence.py": {
+      "sha256": "699c214f18f106dcbf456bbed73d2e083ddcdc56751fd5ead8cd61042cf0757e"
+    },
+    "src/quantaris/runtime.py": {
+      "sha256": "3878b36f59f047102845aa9204bad73350541aa3bed173f6a59be4c1c2a26ff6"
+    },
+    "src/quantaris/schemas.py": {
+      "sha256": "440a9f9c6b50c210ba5077ebd363639eb3705a64023a727e663117e663670c11"
+    },
+    "src/quantaris/static/app.css": {
+      "sha256": "26aab3c819e8bb5085ef59583c7d9d7cfeaafcf35e755d87a8b42148c849f78f"
+    },
+    "src/quantaris/static/app.js": {
+      "sha256": "446e6d4142d20edbe3c91539355fbef564ba6dacb9c23a61fb1f7c74cc4cf401"
+    },
+    "src/quantaris/static/icon.svg": {
+      "sha256": "7530ff5aa8419f8bb732a6d1d67e45a31cea6da7b8a5af50011e26136a43f345"
+    },
+    "src/quantaris/static/index.html": {
+      "sha256": "cfcff119f1ef7af49f93fe6e3f56675e62e451788cdb41f482b1c60a81686286"
+    },
+    "src/quantaris/storage.py": {
+      "sha256": "81cfc96d3e5eae9dcd83174c26c13c39f83b05bfe4ac7d95679e32c220b858e6"
+    },
+    "tests/fixtures/README.md": {
+      "sha256": "85914bfefe65786e1484392bc78f48866dc33ab831708d7029e5a7e47b1c21a6"
+    },
+    "tests/fixtures/coinbase_level2.json": {
+      "sha256": "629acdacd2d0482817aad32682c70dfdb776cb8f110df98349c41211b03ded02"
+    },
+    "tests/test_adapters.py": {
+      "sha256": "644e7a494d03dd9bea8ed0ead5a9e8972a650a8effb23f9affe93682c8790312"
+    },
+    "tests/test_adapters_expansion.py": {
+      "sha256": "f05b1f7a8da25d662ab78793bf98c2d2c54f5ef4afcbc7a0b00701009a9d1296"
+    },
+    "tests/test_asset_registry.py": {
+      "sha256": "a8fe3c41948b3a39cbe4d69ad5aa35f314193c4462a7eaedc3ac56bbde64427c"
+    },
+    "tests/test_catalog.py": {
+      "sha256": "5ded437c702b16586200ee67ee95d66f096c4169c7b48b6b1fa32cda31bf03b8"
+    },
+    "tests/test_dashboard.py": {
+      "sha256": "d44d583bbcfe1fcc71d8f52d05980616ce69224c2f80a19addf666bd3c01a46b"
+    },
+    "tests/test_domain.py": {
+      "sha256": "c415fc36de49b4a1fe233899219210544fcc57fb913ab0ae67a38de77fd04fdc"
+    },
+    "tests/test_governance.py": {
+      "sha256": "e1a72318fdb37a8ba696201a20a225c400d597d51d3d15eb46f7b52684e4f954"
+    },
+    "tests/test_governance_controls.py": {
+      "sha256": "69044d6ff1e1b89392e115c826f86fc478efcb5c65aad997c0e13faf47af781d"
+    },
+    "tests/test_history.py": {
+      "sha256": "856759dae844d07b0969ee364d83c447030b269331d2d7efcf968e4a09cd5149"
+    },
+    "tests/test_launcher.py": {
+      "sha256": "e1d9e26e5578f6358a5ae1cd711b3ab7509a3c52952b63fb1720ee34276285bf"
+    },
+    "tests/test_runtime.py": {
+      "sha256": "fc887cb72f2293ecae7b5b5c39a8327614df613f1dbd4d35ebb3faf4b501985e"
+    }
+  },
+  "review_report": "docs/testing/FINAL_CONTINUATION_REVIEW.md",
+  "report_sha256": "fc314d4243de4cee2fbdf994b5d4d8091985158a1d6e1486e1564f43b52b436a",
+  "findings": [
+    {
+      "id": "FINAL-01",
+      "severity": "medium",
+      "blocking": true,
+      "status": "resolved",
+      "summary": "Probe overlaps now use canonical verified base and quote identities; raw symbol overlaps are labeled separately.",
+      "resolution_evidence": [
+        "docs/testing/FINAL_CONTINUATION_REVIEW.md",
+        "scripts/probe_exchanges.py",
+        "tests/test_asset_registry.py",
+        "docs/exchanges/ASSET_IDENTITY_EVIDENCE.md"
+      ]
+    },
+    {
+      "id": "FINAL-02",
+      "severity": "medium",
+      "blocking": true,
+      "status": "resolved",
+      "summary": "Shared trade and ticker contracts reject invalid financial values and timestamps while retaining exact precision.",
+      "resolution_evidence": [
+        "docs/testing/FINAL_CONTINUATION_REVIEW.md",
+        "src/quantaris/adapters/base.py",
+        "tests/test_adapters_expansion.py"
+      ]
+    },
+    {
+      "id": "FINAL-03",
+      "severity": "medium",
+      "blocking": true,
+      "status": "resolved",
+      "summary": "Additive schema3 persistent counter prevents replay cursor reuse after full retention pruning and restart.",
+      "resolution_evidence": [
+        "docs/testing/FINAL_CONTINUATION_REVIEW.md",
+        "src/quantaris/persistence.py",
+        "tests/test_history.py"
+      ]
+    },
+    {
+      "id": "FINAL-04",
+      "severity": "medium",
+      "blocking": true,
+      "status": "resolved",
+      "summary": "Reviewed and current complete source path sets must match; source removal invalidates review provenance.",
+      "resolution_evidence": [
+        "docs/testing/FINAL_CONTINUATION_REVIEW.md",
+        "scripts/merge_gate.py",
+        "tests/test_governance_controls.py"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "P1-SAFE-LOCAL-SOURCE",
+      "status": "passed",
+      "evidence": [
+        "docs/testing/FINAL_CONTINUATION_REVIEW.md",
+        "tests/test_runtime.py",
+        "src/quantaris/config.py"
+      ],
+      "scope": "Read-only local MARKET_DATA_ONLY source and negative configuration/API checks; no private account, order or transfer path."
+    },
+    {
+      "id": "P1-IDENTITY-LOCAL-SOURCE",
+      "status": "passed",
+      "evidence": [
+        "docs/testing/FINAL_CONTINUATION_REVIEW.md",
+        "tests/test_asset_registry.py",
+        "tests/test_catalog.py",
+        "docs/exchanges/ASSET_IDENTITY_EVIDENCE.md"
+      ],
+      "scope": "Explicit venue memberships, unknown/wrapped quarantine, quote distinction and labeled canonical monitoring-volume reference."
+    },
+    {
+      "id": "P1-BOOK-HISTORY-LOCAL-SOURCE",
+      "status": "passed",
+      "evidence": [
+        "docs/testing/FINAL_CONTINUATION_REVIEW.md",
+        "tests/test_domain.py",
+        "tests/test_history.py",
+        "tests/test_runtime.py"
+      ],
+      "scope": "Exact atomic books, recovery/freshness, bounded workers, durability/replay/retention cursors, graceful cleanup and optional metadata isolation; limits remain in report."
+    },
+    {
+      "id": "P1-UI-LOCAL-SOURCE",
+      "status": "passed",
+      "evidence": [
+        "docs/testing/FINAL_CONTINUATION_REVIEW.md",
+        "tests/test_dashboard.py",
+        "docs/testing/UI_INDEPENDENT_BROWSER_RESULTS.json"
+      ],
+      "scope": "Read-only fixture browser/DOM behavior, exact display, catalog bounds, outage and malformed-response stale/recovery checks."
+    },
+    {
+      "id": "P1-GOVERNANCE-LOCAL-SOURCE",
+      "status": "passed",
+      "evidence": [
+        "docs/testing/FINAL_CONTINUATION_REVIEW.md",
+        "tests/test_governance_controls.py",
+        "docs/testing/GOVERNANCE_CONTINUATION_REVIEW.md"
+      ],
+      "scope": "Local hook/refusal and provenance control behavior only; no server enforcement, owner policy approval, sensitive-change approval or merge eligibility claim."
+    },
+    {
+      "id": "P1-QA-LOCAL-REVIEW",
+      "status": "passed",
+      "evidence": [
+        "docs/testing/FINAL_CONTINUATION_REVIEW.md",
+        "docs/testing/TEST_RESULTS.md"
+      ],
+      "scope": "Actual independent complete source review and executed local checks, with author and reviewer results distinguished; hosted latest-head CI is excluded."
+    }
+  ],
+  "security_attestation": {
+    "no_unauthorized_secrets": true,
+    "no_unresolved_high_risk": true,
+    "basis": "Actual complete source/config/policy inspection, independent Bandit execution and four resolved independently reproduced findings; inspected Orchestrator security report records locked/staged/history scanner results. No independent Gitleaks/advisory execution is fabricated.",
+    "evidence": [
+      "docs/testing/FINAL_CONTINUATION_REVIEW.md",
+      "docs/security/SECURITY_REVIEW.md",
+      "docs/testing/TEST_RESULTS.md"
+    ],
+    "limitations": "Bounded inspection/scans do not prove absence of all defects or secrets. Residual resource, SQLite capacity, Bitstamp sequencing, crash-test, public eligibility and reliability limits remain explicit in the report."
+  },
+  "attestation_scope": "Native independent review of the complete frozen Phase1 source/config/policy scope and relevant local-source criteria only.",
+  "excluded_claims": [
+    "owner merge-policy approval",
+    "sensitive-change owner approval",
+    "formal GitHub account approval",
+    "latest-head remote CI success",
+    "merge eligibility or authorization",
+    "unconditional overall Phase1 acceptance",
+    "production release",
+    "Phase2 or private/live trading authorization"
+  ],
+  "formal_github_approval": false,
+  "owner_approval_claimed": false,
+  "merge_authorized": false,
+  "provenance_verification": {
+    "method": "Independently compared all73report manifest entries against exact committed Git blobs, checked complete source_paths set and verified pre-push mode100755. The sole source change since4c0f4ee is the reviewed REST discovery label; other72source/config/policy blobs are unchanged. The label matches full discover() duration; independent Node syntax and existing dashboardDOM1test passed. No full-suite or public rerun is falsely claimed for the label change.",
+    "source_paths_verified": 73,
+    "report_verified": true,
+    "verification_at_head": "9406478c6d9a5abe8922002482c0a0504f27a04d",
+    "verify_review_result": "passed: actual scripts.merge_gate.verify_review returned /root/final_review"
+  }
+}

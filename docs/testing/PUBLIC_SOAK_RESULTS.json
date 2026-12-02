@@ -1,0 +1,72 @@
+{
+  "duration_seconds": 45.06,
+  "states": [
+    {
+      "exchange": "coinbase",
+      "status": "connected",
+      "markets_count": 903,
+      "messages": 702,
+      "errors": 0,
+      "reconnects": 0,
+      "rest_latency_ms": 282.2141,
+      "ws_connect_latency_ms": 437.2045999625698,
+      "last_message_ms": 1796163536217,
+      "error": null
+    },
+    {
+      "exchange": "binance_us",
+      "status": "connected",
+      "markets_count": 629,
+      "messages": 132,
+      "errors": 0,
+      "reconnects": 0,
+      "rest_latency_ms": 613.184,
+      "ws_connect_latency_ms": 636.164499912411,
+      "last_message_ms": 1796163536163,
+      "error": null
+    },
+    {
+      "exchange": "bitrue",
+      "status": "restricted",
+      "markets_count": 0,
+      "messages": 0,
+      "errors": 1,
+      "reconnects": 0,
+      "rest_latency_ms": null,
+      "ws_connect_latency_ms": null,
+      "last_message_ms": null,
+      "error": "RestrictedExchange"
+    }
+  ],
+  "failures": [
+    {
+      "elapsed_seconds": 0.67,
+      "exchange": "bitrue",
+      "error": "RestrictedExchange",
+      "errors": 1,
+      "book_reasons": []
+    }
+  ],
+  "books": [
+    {
+      "exchange": "coinbase",
+      "symbol": "BTC-USD",
+      "valid": true,
+      "stale": false,
+      "age_ms": 10,
+      "reason": "",
+      "bids_count": 12672,
+      "asks_count": 25697
+    },
+    {
+      "exchange": "binance_us",
+      "symbol": "BTC-USD",
+      "valid": true,
+      "stale": false,
+      "age_ms": 64,
+      "reason": "",
+      "bids_count": 383,
+      "asks_count": 1150
+    }
+  ]
+}

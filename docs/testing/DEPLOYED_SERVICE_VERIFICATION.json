@@ -1,0 +1,258 @@
+{
+  "suite": "deployed_user_service",
+  "base_url": "http://127.0.0.1:8001",
+  "started_at_ms": 1796169443567,
+  "source": "public",
+  "mode": "MARKET_DATA_ONLY",
+  "live_trading_enabled": false,
+  "source_fingerprints": {
+    "src/quantaris/api.py": {
+      "sha256": "27e7059d33528338e50261907306b5d4c189e48560ff7cafb85c82589b467532"
+    },
+    "src/quantaris/assets.py": {
+      "sha256": "de8f85d9cd2149fe9fcace6b755e7b6202d33aa1fadb086a5f8b4d1227eeefed"
+    },
+    "src/quantaris/catalog.py": {
+      "sha256": "89fca14c906902a494a66cf5195e3326db4e3b6dd500c0c276a1b77215d06890"
+    },
+    "src/quantaris/config.py": {
+      "sha256": "fa5dc248d7d1a43befc8414de28943225672df5e3cce4978a30249d3f52a5084"
+    },
+    "src/quantaris/domain.py": {
+      "sha256": "ea2bfa1a0ce80a11ac8a3149ec7b890e95e6d327b6b5591e17c9ab13c68c7d58"
+    },
+    "src/quantaris/engine.py": {
+      "sha256": "294affb66fb240093ff4bd02eacdc3f0ec35ced9e2947ae907274ae3b8071823"
+    },
+    "src/quantaris/persistence.py": {
+      "sha256": "699c214f18f106dcbf456bbed73d2e083ddcdc56751fd5ead8cd61042cf0757e"
+    },
+    "src/quantaris/runtime.py": {
+      "sha256": "3878b36f59f047102845aa9204bad73350541aa3bed173f6a59be4c1c2a26ff6"
+    },
+    "src/quantaris/schemas.py": {
+      "sha256": "440a9f9c6b50c210ba5077ebd363639eb3705a64023a727e663117e663670c11"
+    },
+    "src/quantaris/storage.py": {
+      "sha256": "81cfc96d3e5eae9dcd83174c26c13c39f83b05bfe4ac7d95679e32c220b858e6"
+    },
+    "src/quantaris/__init__.py": {
+      "sha256": "71409f1987187d3adcbaaa284d29b5251b1571804632b2c6aa69087a0c666404"
+    },
+    "src/quantaris/__main__.py": {
+      "sha256": "5d1c89cfa863dae3316a8aa44f5d9eebf020d9f4899ed84e101b258a9574594c"
+    },
+    "src/quantaris/adapters/base.py": {
+      "sha256": "b183a0c3fbb15f8a31bf0b5afcffab0632abae587e728cebeed71607ecfa5d33"
+    },
+    "src/quantaris/adapters/binance_us.py": {
+      "sha256": "50a238847cebea876adf0d7e4b04f9b3e6fe5c606492e541ceefa41ae29eb606"
+    },
+    "src/quantaris/adapters/bitrue.py": {
+      "sha256": "1bab347f6ec6d9778f371159c393ab27795f26ff1804b7d7aae74331e3dcd74d"
+    },
+    "src/quantaris/adapters/bitstamp.py": {
+      "sha256": "1aac0870ee0e06af9daa9ff58d6e9aeb9ccb40b0908509fdb9a56f839f31fdd7"
+    },
+    "src/quantaris/adapters/coinbase.py": {
+      "sha256": "d63ad05fa672994187fbfbbb45b090897604ca4d370da0cc7b8f55014c3b50bc"
+    },
+    "src/quantaris/adapters/gemini.py": {
+      "sha256": "247d51ae9ec6f1ba2e22fb191b305b7c8c2d66e8b2af9a24a7b46352e8fd6532"
+    },
+    "src/quantaris/adapters/http.py": {
+      "sha256": "a871d24aac1dbda1f2acf22f173f525a7d51ce2a42fcf502ffb4655169f42c7c"
+    },
+    "src/quantaris/adapters/kraken.py": {
+      "sha256": "f20032f223392f6858c847c9aad22416ea6b2ee0e75c7fe057306c6fbabf47a2"
+    },
+    "src/quantaris/adapters/registry.py": {
+      "sha256": "27bcdec29c8ae2a9f469ac5ff5a0222041b3101001fa471d0ea5474db7b0b54e"
+    },
+    "src/quantaris/adapters/__init__.py": {
+      "sha256": "ed7e78cddf6dc8b43140951c974fe4fd83c9e961c1a278e94b63d37def9e7bbb"
+    },
+    "src/quantaris/static/app.css": {
+      "sha256": "26aab3c819e8bb5085ef59583c7d9d7cfeaafcf35e755d87a8b42148c849f78f"
+    },
+    "src/quantaris/static/app.js": {
+      "sha256": "51f67ea1b8586722b55a618fb64c8cfe10701cf8c2422c19babab1c0d61ffc30"
+    },
+    "src/quantaris/static/index.html": {
+      "sha256": "cfcff119f1ef7af49f93fe6e3f56675e62e451788cdb41f482b1c60a81686286"
+    }
+  },
+  "health": {
+    "application": "quantaris",
+    "status": "ok",
+    "mode": "MARKET_DATA_ONLY",
+    "live_trading_enabled": false
+  },
+  "browser": {
+    "http_status": 200,
+    "title": "Quantaris | Market operations",
+    "page_errors": []
+  },
+  "measured_seconds": 181.0532966000028,
+  "samples": 174,
+  "catalog_counts": {
+    "discovered": 3557,
+    "active": 15,
+    "overlapping_pairs": 88
+  },
+  "source_changed_during_run": false,
+  "api_errors": [],
+  "measured_queue_max": 1262,
+  "persistence": {
+    "queue_depth": 120,
+    "queue_bytes": 33003,
+    "queue_high_water": 1321,
+    "events_written": 205229,
+    "batches_written": 5054,
+    "rejected_events": 0,
+    "error": null,
+    "dropped_events": 0,
+    "latency": {
+      "p50_ms": 37.603,
+      "p95_ms": 191.2755,
+      "p99_ms": 545.1172
+    }
+  },
+  "ingress": {
+    "queue_depth": 0,
+    "queue_high_water": 13,
+    "queue_bytes": 8842,
+    "rejected_events": 0,
+    "backpressure_waits": 0
+  },
+  "resources": {
+    "cpu_percent": 88.1,
+    "memory_bytes": 142393344,
+    "storage_bytes": 206300432,
+    "disk_free_bytes": 581765152768
+  },
+  "processing_latency": {
+    "p50_ms": 0.0677,
+    "p95_ms": 2.9177,
+    "p99_ms": 5.3648
+  },
+  "storage_growth_bytes": 63610880,
+  "events_written_during_run": 84172,
+  "exchange_results": [
+    {
+      "exchange": "coinbase",
+      "status": "connected",
+      "active_markets": [
+        "SOL-USD",
+        "BTC-USD",
+        "ETH-USD"
+      ],
+      "messages_during_run": 8849,
+      "errors_during_run": 0,
+      "reconnects_during_run": 0,
+      "any_fresh_fraction": 1.0,
+      "all_active_books_fresh_fraction": 1.0,
+      "latency": {
+        "p50_ms": 2.613,
+        "p95_ms": 8.2736,
+        "p99_ms": 13.3837
+      }
+    },
+    {
+      "exchange": "binance_us",
+      "status": "connected",
+      "active_markets": [
+        "ETH-USD",
+        "SOL-USD",
+        "BTC-USD"
+      ],
+      "messages_during_run": 1748,
+      "errors_during_run": 0,
+      "reconnects_during_run": 0,
+      "any_fresh_fraction": 1.0,
+      "all_active_books_fresh_fraction": 0.9885057471264368,
+      "latency": {
+        "p50_ms": 0.3762,
+        "p95_ms": 1.0008,
+        "p99_ms": 2.728
+      }
+    },
+    {
+      "exchange": "kraken",
+      "status": "connected",
+      "active_markets": [
+        "SOL-USD",
+        "BTC-USD",
+        "ETH-USD"
+      ],
+      "messages_during_run": 65922,
+      "errors_during_run": 0,
+      "reconnects_during_run": 0,
+      "any_fresh_fraction": 1.0,
+      "all_active_books_fresh_fraction": 1.0,
+      "latency": {
+        "p50_ms": 0.0615,
+        "p95_ms": 0.1563,
+        "p99_ms": 0.3482
+      }
+    },
+    {
+      "exchange": "gemini",
+      "status": "connected",
+      "active_markets": [
+        "ETH-USD",
+        "SOL-USD",
+        "BTC-USD"
+      ],
+      "messages_during_run": 2896,
+      "errors_during_run": 0,
+      "reconnects_during_run": 0,
+      "any_fresh_fraction": 1.0,
+      "all_active_books_fresh_fraction": 0.9712643678160919,
+      "latency": {
+        "p50_ms": 0.5069,
+        "p95_ms": 1.4783,
+        "p99_ms": 4.3622
+      }
+    },
+    {
+      "exchange": "bitstamp",
+      "status": "connected",
+      "active_markets": [
+        "SOL-USD",
+        "BTC-USD",
+        "ETH-USD"
+      ],
+      "messages_during_run": 4652,
+      "errors_during_run": 2,
+      "reconnects_during_run": 2,
+      "any_fresh_fraction": 1.0,
+      "all_active_books_fresh_fraction": 0.9655172413793104,
+      "latency": {
+        "p50_ms": 0.977,
+        "p95_ms": 2.136,
+        "p99_ms": 5.2671
+      }
+    },
+    {
+      "exchange": "bitrue",
+      "status": "restricted",
+      "active_markets": [],
+      "messages_during_run": 0,
+      "errors_during_run": 0,
+      "reconnects_during_run": 0,
+      "any_fresh_fraction": 0.0,
+      "all_active_books_fresh_fraction": 0.0,
+      "latency": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null
+      }
+    }
+  ],
+  "limitations": [
+    "Three-minute observation is not an uptime or long-term profitability proof.",
+    "Initial lifetime counters include startup; measured venue counters are deltas.",
+    "Public books do not establish account eligibility, executable liquidity or net profit."
+  ]
+}

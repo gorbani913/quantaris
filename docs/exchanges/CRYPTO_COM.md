@@ -1,0 +1,9 @@
+# Crypto.com Exchange assessment
+
+Status: pending eligibility/entity/API review and implementation; disabled, no network adapter. Reviewed 2026-12-01. Do not repeat an obsolete blanket assertion that Crypto.com Exchange is unavailable throughout the US.
+
+Primary evidence now includes [official US Exchange launch](https://crypto.com/us/company-news/crypto-com-exchange-set-for-u-s-launch) for institutional/advanced users in2025 and [official US retail instant-deposit announcement](https://crypto.com/us/product-news/exchange-instant-usd-deposit-ach-live). The [current spot restriction list](https://help.crypto.com/en/articles/6320975-spot-trading-geo-restrictions) does not list the US. These establish changed availability, not final California account/API/redistribution permission. The consumer App and Exchange are distinct; derivative availability must never be inferred from spot.
+
+Next integration requires current US Exchange legal entity/California terms, spot instrument catalog, applicable public hosts and market-data license verification. Use [official Exchange v1 WebSocket schema](https://exchange-developer.crypto.com/exchange/v1/docs/api/websocket-single-page/) and [official delta-update notice](https://crypto.com/document/exchange-market-api-update-318), with public book snapshots/u/pu continuity, full-snapshot replacements, heartbeat reply and exact decimal strings. Require deterministic gap/reconnect/duplicate tests and live public proof before adding to registry. No global/private endpoint substitution or credentials.
+
+No fee value is selected for an unverified deployment. Actual account/trading/withdrawal/network fees require source/date/pair treatment; no institutional rate is assumed for 1000 USD capital. No implementation/network/eligibility approval is claimed.

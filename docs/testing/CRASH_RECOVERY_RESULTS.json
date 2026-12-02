@@ -1,0 +1,26 @@
+{
+  "suite": "abrupt_process_sqlite_wal_recovery",
+  "status": "passed",
+  "duration_seconds": 2.1367411999963224,
+  "child_exit_code": 73,
+  "wal_bytes_before_reopen": 49472,
+  "integrity_check": "ok",
+  "checks": [
+    "committed snapshot survives abrupt child exit without close/checkpoint",
+    "uncommitted deletion rolled back on reopen",
+    "exact historical reconstruction remains valid/stale",
+    "post-recovery append retains monotonic cursor1,2"
+  ],
+  "scope": "Isolated disposable fixture database; no running public service terminated. This is process-crash recovery, not power-loss or hardware-fault certification.",
+  "child_source": [
+    "import os,sqlite3,sys",
+    "from quantaris.persistence import EventStore",
+    "from quantaris.adapters.base import BookEvent",
+    "store=EventStore(sys.argv[1])",
+    "store.append(BookEvent(\"crash_probe\",\"BTC-USD\",[(\"100\",\"1\")],[(\"101\",\"1\")],\"snapshot\",sequence=1,received_time_ms=1000))",
+    "connection=sqlite3.connect(sys.argv[1])",
+    "connection.execute(\"BEGIN IMMEDIATE\")",
+    "connection.execute(\"DELETE FROM events\")",
+    "os._exit(73)"
+  ]
+}

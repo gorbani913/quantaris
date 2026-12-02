@@ -1,0 +1,183 @@
+{
+  "repository": {
+    "success": true,
+    "result": {
+      "full_name": "gorbani913/quantaris",
+      "private": true,
+      "default_branch": "main",
+      "delete_branch_on_merge": true,
+      "allow_auto_merge": false,
+      "security_and_analysis": null
+    },
+    "error": null
+  },
+  "existing_protection": {
+    "success": false,
+    "result": {
+      "message": "Upgrade to GitHub Pro or make this repository public to enable this feature.",
+      "documentation_url": "https://docs.github.com/rest/branches/branch-protection#get-branch-protection",
+      "status": "403"
+    },
+    "error": "gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)"
+  },
+  "merged_branch_cleanup": {
+    "success": true,
+    "result": {
+      "full_name": "gorbani913/quantaris",
+      "private": true,
+      "default_branch": "main",
+      "delete_branch_on_merge": true,
+      "allow_auto_merge": false,
+      "security_and_analysis": {
+        "secret_scanning": {
+          "status": "disabled"
+        },
+        "secret_scanning_push_protection": {
+          "status": "disabled"
+        },
+        "dependabot_security_updates": {
+          "status": "enabled"
+        },
+        "secret_scanning_non_provider_patterns": {
+          "status": "disabled"
+        },
+        "secret_scanning_validity_checks": {
+          "status": "disabled"
+        }
+      }
+    },
+    "error": null
+  },
+  "dependabot_alerts": {
+    "success": true,
+    "result": null,
+    "error": null
+  },
+  "dependabot_security_updates": {
+    "success": true,
+    "result": null,
+    "error": null
+  },
+  "secret_scanning": {
+    "success": false,
+    "result": {
+      "message": "Secret scanning is not available for this repository.",
+      "documentation_url": "https://docs.github.com/rest/repos/repos#update-a-repository",
+      "status": "422"
+    },
+    "error": "gh: Secret scanning is not available for this repository. (HTTP 422)"
+  },
+  "private_vulnerability_reporting": {
+    "success": false,
+    "result": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest",
+      "status": "404"
+    },
+    "error": "gh: Not Found (HTTP 404)"
+  },
+  "actions_permissions": {
+    "success": true,
+    "result": null,
+    "error": null
+  },
+  "labels": {
+    "type:feature": true,
+    "type:defect": true,
+    "type:security": true,
+    "type:architecture": true,
+    "type:technical-debt": true,
+    "type:performance": true,
+    "type:documentation": true,
+    "type:testing": true,
+    "area:exchange": true,
+    "area:trading-risk": true,
+    "status:blocked": true,
+    "phase:1": true,
+    "priority:p0": true,
+    "priority:p1": true,
+    "priority:p2": true
+  },
+  "issues": [
+    {
+      "number": 1,
+      "title": "[P1 WP1] Engineering organization and portable knowledge",
+      "html_url": null,
+      "url": "https://github.com/gorbani913/quantaris/issues/1",
+      "synchronized": true,
+      "error": null
+    },
+    {
+      "number": 2,
+      "title": "[P1 WP2] GitHub governance and deterministic quality gates",
+      "html_url": null,
+      "url": "https://github.com/gorbani913/quantaris/issues/2",
+      "synchronized": true,
+      "error": null
+    },
+    {
+      "number": 3,
+      "title": "[P1 WP3] Secure application and hardware foundation",
+      "html_url": null,
+      "url": "https://github.com/gorbani913/quantaris/issues/3",
+      "synchronized": true,
+      "error": null
+    },
+    {
+      "number": 4,
+      "title": "[P1 WP4] Public exchange adapter contract",
+      "html_url": null,
+      "url": "https://github.com/gorbani913/quantaris/issues/4",
+      "synchronized": true,
+      "error": null
+    },
+    {
+      "number": 5,
+      "title": "[P1 WP5] Initial exchange integrations and eligibility evidence",
+      "html_url": null,
+      "url": "https://github.com/gorbani913/quantaris/issues/5",
+      "synchronized": true,
+      "error": null
+    },
+    {
+      "number": 6,
+      "title": "[P1 WP6] Order book, persistence and recovery",
+      "html_url": null,
+      "url": "https://github.com/gorbani913/quantaris/issues/6",
+      "synchronized": true,
+      "error": null
+    },
+    {
+      "number": 7,
+      "title": "[P1 WP7] Operational metrics and performance",
+      "html_url": null,
+      "url": "https://github.com/gorbani913/quantaris/issues/7",
+      "synchronized": true,
+      "error": null
+    },
+    {
+      "number": 8,
+      "title": "[P1 WP8] Local operational dashboard",
+      "html_url": null,
+      "url": "https://github.com/gorbani913/quantaris/issues/8",
+      "synchronized": true,
+      "error": null
+    },
+    {
+      "number": 9,
+      "title": "[P1 WP9] Independent verification and security remediation",
+      "html_url": null,
+      "url": "https://github.com/gorbani913/quantaris/issues/9",
+      "synchronized": true,
+      "error": null
+    },
+    {
+      "number": 10,
+      "title": "[P1 WP10] Phase 1 acceptance and handoff",
+      "html_url": null,
+      "url": "https://github.com/gorbani913/quantaris/issues/10",
+      "synchronized": true,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "single_level_delta_no_io",
+  "iterations": 10000,
+  "unit": "microseconds",
+  "p50": 4.5,
+  "p95": 5.1,
+  "p99": 6.6,
+  "max": 53.0,
+  "includes_network": false,
+  "includes_storage": false
+}

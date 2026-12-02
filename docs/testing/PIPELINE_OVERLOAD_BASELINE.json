@@ -1,0 +1,30 @@
+{
+  "offered_target_events_per_second": 5000,
+  "offered_events": 6231,
+  "first_observed_error": "PersistenceBackpressure",
+  "invalid_book_reasons": [
+    "PersistenceBackpressure",
+    "delta before valid snapshot"
+  ],
+  "persistence": {
+    "queue_depth": 4224,
+    "queue_bytes": 874368,
+    "queue_high_water": 4224,
+    "events_written": 1930,
+    "batches_written": 16,
+    "rejected_events": 10,
+    "error": null,
+    "dropped_events": 10,
+    "latency": {
+      "p50_ms": 65.9503,
+      "p95_ms": 119.633,
+      "p99_ms": 119.633
+    }
+  },
+  "ingress": {
+    "queue_depth": 76,
+    "queue_high_water": 108,
+    "queue_bytes": 46512,
+    "rejected_events": 0
+  }
+}

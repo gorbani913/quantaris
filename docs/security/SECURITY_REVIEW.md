@@ -1,0 +1,15 @@
+# Continuation security review
+
+The current independent complete source review is [FINAL_CONTINUATION_REVIEW](../testing/FINAL_CONTINUATION_REVIEW.md), by an actual uninvolved native reviewer. Scoped adapter, UI and core continuation reviews preserve actual authorship, findings and remediation. These native reviews are distinct from formal GitHub account approval. Earlier two-exchange reviews and their70test/CI records remain historical evidence.
+
+Current implementation is public market data only: loopback/TrustedHost, safe-mode validation, same-origin read-only API, restrictive CSP/text rendering, exact bounded decimals/timestamps, bounded HTTP/WS messages and retry behavior, fixed official endpoints, no redirect following, no account credential intake, no order/transfer/withdrawal implementation, and Bitrue denial before network.
+
+Remediated continuation findings include snapshot retention, durable writer backpressure/failure propagation, replay cursor reuse after complete pruning, independent history read connections, timestamp boundaries, quiet-stream publication, retired-subscription races, metadata refresh isolation, response-shape UI stale safety, venue alias identity, Kraken replay handling, extreme decimal expansion and fail-closed governance provenance. Complete reports record severity and regression evidence; no blocking reviewed source finding remains at the frozen checkpoint.
+
+Local full-suite result335passed with domain97.70%line coverage is reported by the orchestrator. Ruff/strict mypy, Bandit medium/high, locked advisory audit, and checksum-pinned Gitleaks were executed. Successful scans are bounded observations, not proof of absence. Current remote CI must match the final PR head; consult TEST_RESULTS and GitHub status rather than historical runs.
+
+Initial staged Gitleaks matches were publicly reproducible SHA256 source digests adjacent to service filenames, not credentials. Evidence now labels each digest with sha256 and exact content verification remains enforced. Re-scanning passes without an allowlist, suppressed rule or reduced history scope. The original false-positive representation was never committed in the continuation history.
+
+GitHub stays private and Free. Dependabot alerts/security updates are enabled, default Actions token read-only, workflow approval disabled and auto-merge disabled. Server branch protection403 and hosted secret/push scanning422 are unavailable under the plan. Versioned local hooks and merge validation are bypassable compensating controls. The policy is DRAFT until actual owner approval; no fabricated owner comment or formal reviewer approval exists.
+
+Residual limits: trusted local workstation only; public data is not verified private-account eligibility; unknown account fees remain unknown; no secure customer/tenant/execution system is delivered. One-process CPU/GIL contention, observed public feed recovery, host/source clock skew and finite SQLite storage remain documented. DELETE cannot guarantee physical database shrink; do not silently exceed disk ceilings. No Phase2, live trading or profitability claim follows from these tests.

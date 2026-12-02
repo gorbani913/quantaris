@@ -1,0 +1,17 @@
+{
+  "suite": "local_fixture_browser_smoke",
+  "status": "passed",
+  "checks": [
+    "isolated fixture service health returned HTTP 200",
+    "fixture label, read-only mode, exact bid and fresh book rendered",
+    "search empty state and market selection work",
+    "390px mobile viewport has no page horizontal overflow",
+    "API outage invalidates freshness and hides throughput",
+    "API recovery restores verified fresh snapshot",
+    "no unexpected browser console or page errors"
+  ],
+  "browser_version": "158.0.4370.33",
+  "browser_executable": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "screenshot": "artifacts/dashboard.png",
+  "console_errors": []
+}
