@@ -39,6 +39,10 @@ Final affected policy review permits recording only an actual explicit owner dec
 
 ## Correctness and control observations
 
+### Affected discovery-duration label review
+
+Final visual QA identified that the exchange card's `rest_latency_ms` measures the complete `adapter.discover()` duration in the runtime, including paced multi-request metadata discovery. It is not a single-request network round trip. Independently inspected the one-line dashboard change from `REST round trip` to `REST discovery`, checked that the runtime surrounds the complete discovery call, and confirmed the other72source/config/policy hashes are unchanged. WS-connect and internal-book-processing measurements retain their distinct scopes. Independent Node syntax check and the existing dashboard DOM behavior test passed (one test). No runtime, protocol or financial behavior changed; no duplicate public measurement or complete335-test execution is claimed for this label correction. The earlier4c0f4ee attestation remains historical until a new committed report/source checkpoint is bound.
+
 ### Affected monitoring selection review
 
 The preserved final300-second public measurement observed Binance.US with four reconnects and approximately89.53%fresh-venue samples while the other four eligible venues had100%fresh-venue samples; the measurement reports source unchanged,3557discovered markets,15active subscriptions and88canonical overlaps. These are inspected Orchestrator-produced observations, not an independently repeated public run. The pre-change result remains evidence and is not erased by the monitoring improvement.
@@ -78,7 +82,7 @@ Pending final committed-source comparison. A later attestation must enumerate **
 
 ## Reviewed canonical source manifest
 
-The following 73 paths are the complete current `source_paths()` scope. SHA256 was read from the staged canonical Git blobs (`git show :path`), with canonical working-copy equality independently checked. The tracked pre-push hook mode was verified as100755. Committed blobs must be compared before attestation. This table makes the reviewed snapshot portable independently of chat memory.
+The following73paths are the complete current `source_paths()` scope. SHA256 was read from staged canonical Git blobs (`git show :path`) and canonical working-copy equality checked. After4c0f4ee, the sole source difference is the independently reviewed REST discovery label in app.js; the other72source/config/policy blobs are unchanged. The tracked pre-push mode is100755. Compare committed blobs before renewing attestation.
 
 | Path | Canonical SHA256 |
 | --- | --- |
@@ -138,7 +142,7 @@ The following 73 paths are the complete current `source_paths()` scope. SHA256 w
 | `src/quantaris/runtime.py` | `3878b36f59f047102845aa9204bad73350541aa3bed173f6a59be4c1c2a26ff6` |
 | `src/quantaris/schemas.py` | `440a9f9c6b50c210ba5077ebd363639eb3705a64023a727e663117e663670c11` |
 | `src/quantaris/static/app.css` | `26aab3c819e8bb5085ef59583c7d9d7cfeaafcf35e755d87a8b42148c849f78f` |
-| `src/quantaris/static/app.js` | `51f67ea1b8586722b55a618fb64c8cfe10701cf8c2422c19babab1c0d61ffc30` |
+| `src/quantaris/static/app.js` | `446e6d4142d20edbe3c91539355fbef564ba6dacb9c23a61fb1f7c74cc4cf401` |
 | `src/quantaris/static/icon.svg` | `7530ff5aa8419f8bb732a6d1d67e45a31cea6da7b8a5af50011e26136a43f345` |
 | `src/quantaris/static/index.html` | `cfcff119f1ef7af49f93fe6e3f56675e62e451788cdb41f482b1c60a81686286` |
 | `src/quantaris/storage.py` | `81cfc96d3e5eae9dcd83174c26c13c39f83b05bfe4ac7d95679e32c220b858e6` |

@@ -74,7 +74,7 @@
       title.append(element("h3", "exchange-name", exchangeName(exchange.exchange)), element("div", "exchange-card-subtitle", `${number(exchange.markets_count)} discovered · ${number(subscribed)} active`));
       heading.append(title, badge(text(exchange.status, "unknown").toUpperCase(), connected ? "ok" : "warning"));
       const stats = element("dl", "exchange-stats");
-      for (const [label, value] of [["REST round trip", latency(exchange.rest_latency_ms)], ["WS connect", latency(exchange.ws_connect_latency_ms)], ["Messages", number(exchange.messages)]]) {
+      for (const [label, value] of [["REST discovery", latency(exchange.rest_latency_ms)], ["WS connect", latency(exchange.ws_connect_latency_ms)], ["Messages", number(exchange.messages)]]) {
         const stat = element("div", "exchange-stat");
         stat.append(element("dt", "", label), element("dd", "", value));
         stats.append(stat);
