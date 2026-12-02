@@ -1,0 +1,6 @@
+#!/bin/sh
+# Local compensating control; privileged users can bypass Git hooks.
+set -eu
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+exec python -m scripts.quality_gate --pre-push

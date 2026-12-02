@@ -1,0 +1,3278 @@
+{
+  "suite": "real_public_multi_market",
+  "phase": "complete",
+  "source_fingerprints": {
+    "src/quantaris/api.py": {
+      "sha256": "27e7059d33528338e50261907306b5d4c189e48560ff7cafb85c82589b467532"
+    },
+    "src/quantaris/assets.py": {
+      "sha256": "3f43aa3552c2f16df2c34c294ead9a013d5f07572e96faa48632bfdba3bea3b7"
+    },
+    "src/quantaris/catalog.py": {
+      "sha256": "b55f87869af6901d2520fd83993376407cd2782cdb7843a2a03c381bc797bd8f"
+    },
+    "src/quantaris/config.py": {
+      "sha256": "b4d085e8a7e34249bdb973c00da5b6944979a15d5c9bbe69505813191b1e7335"
+    },
+    "src/quantaris/domain.py": {
+      "sha256": "a6ef9d4e13bbdc0ca8ce12995555245b01dd646c69aa3a4f5cbce3cc9455a43d"
+    },
+    "src/quantaris/engine.py": {
+      "sha256": "294affb66fb240093ff4bd02eacdc3f0ec35ced9e2947ae907274ae3b8071823"
+    },
+    "src/quantaris/persistence.py": {
+      "sha256": "47a76ad728a8143dc17aa427caa0eb5ca6f1e0969a4cb55218b5ecb464e41102"
+    },
+    "src/quantaris/runtime.py": {
+      "sha256": "5405a32857f0ad7b8c4b0431cabaa789008d9d17bfd5a8fb51157cb7dc3073be"
+    },
+    "src/quantaris/schemas.py": {
+      "sha256": "13207e3d688e468fdd025957dc8b2249f5c78e45542dbeb719ecdbeceef1c6b1"
+    },
+    "src/quantaris/storage.py": {
+      "sha256": "81cfc96d3e5eae9dcd83174c26c13c39f83b05bfe4ac7d95679e32c220b858e6"
+    },
+    "src/quantaris/__init__.py": {
+      "sha256": "71409f1987187d3adcbaaa284d29b5251b1571804632b2c6aa69087a0c666404"
+    },
+    "src/quantaris/__main__.py": {
+      "sha256": "5d2cc512c6bffb274e5747861b6a6ca3ad8410e1cf7d737fd377c91a4ff05074"
+    },
+    "src/quantaris/adapters/base.py": {
+      "sha256": "220e999570421a0699d026ab01721bcfef6123d07603131b6962df3fc5d7f261"
+    },
+    "src/quantaris/adapters/binance_us.py": {
+      "sha256": "50a238847cebea876adf0d7e4b04f9b3e6fe5c606492e541ceefa41ae29eb606"
+    },
+    "src/quantaris/adapters/bitrue.py": {
+      "sha256": "1bab347f6ec6d9778f371159c393ab27795f26ff1804b7d7aae74331e3dcd74d"
+    },
+    "src/quantaris/adapters/bitstamp.py": {
+      "sha256": "1aac0870ee0e06af9daa9ff58d6e9aeb9ccb40b0908509fdb9a56f839f31fdd7"
+    },
+    "src/quantaris/adapters/coinbase.py": {
+      "sha256": "d63ad05fa672994187fbfbbb45b090897604ca4d370da0cc7b8f55014c3b50bc"
+    },
+    "src/quantaris/adapters/gemini.py": {
+      "sha256": "247d51ae9ec6f1ba2e22fb191b305b7c8c2d66e8b2af9a24a7b46352e8fd6532"
+    },
+    "src/quantaris/adapters/http.py": {
+      "sha256": "a871d24aac1dbda1f2acf22f173f525a7d51ce2a42fcf502ffb4655169f42c7c"
+    },
+    "src/quantaris/adapters/kraken.py": {
+      "sha256": "f20032f223392f6858c847c9aad22416ea6b2ee0e75c7fe057306c6fbabf47a2"
+    },
+    "src/quantaris/adapters/registry.py": {
+      "sha256": "27bcdec29c8ae2a9f469ac5ff5a0222041b3101001fa471d0ea5474db7b0b54e"
+    },
+    "src/quantaris/adapters/__init__.py": {
+      "sha256": "ed7e78cddf6dc8b43140951c974fe4fd83c9e961c1a278e94b63d37def9e7bbb"
+    }
+  },
+  "status": "measured",
+  "warmup_seconds": 200.65012160001788,
+  "measured_seconds": 301.6320664000232,
+  "total_seconds": 502.28225679998286,
+  "samples": 297,
+  "catalog_counts": {
+    "discovered": 3557,
+    "active": 15,
+    "overlapping_pairs": 74
+  },
+  "selection": {
+    "max_markets_per_exchange": 3,
+    "preferred_quotes": [
+      "USD",
+      "USDT",
+      "USDC"
+    ],
+    "min_quote_volume": "0",
+    "max_min_notional": "200",
+    "active": [
+      {
+        "exchange": "binance_us",
+        "symbol": "ATOM-USD"
+      },
+      {
+        "exchange": "binance_us",
+        "symbol": "AVAX-USD"
+      },
+      {
+        "exchange": "binance_us",
+        "symbol": "BCH-USD"
+      },
+      {
+        "exchange": "bitstamp",
+        "symbol": "ATOM-USD"
+      },
+      {
+        "exchange": "bitstamp",
+        "symbol": "AVAX-USD"
+      },
+      {
+        "exchange": "bitstamp",
+        "symbol": "BCH-USD"
+      },
+      {
+        "exchange": "coinbase",
+        "symbol": "BTC-USD"
+      },
+      {
+        "exchange": "coinbase",
+        "symbol": "ETH-USD"
+      },
+      {
+        "exchange": "coinbase",
+        "symbol": "SOL-USD"
+      },
+      {
+        "exchange": "gemini",
+        "symbol": "ATOM-USD"
+      },
+      {
+        "exchange": "gemini",
+        "symbol": "AVAX-USD"
+      },
+      {
+        "exchange": "gemini",
+        "symbol": "BCH-USD"
+      },
+      {
+        "exchange": "kraken",
+        "symbol": "ATOM-USD"
+      },
+      {
+        "exchange": "kraken",
+        "symbol": "AVAX-USD"
+      },
+      {
+        "exchange": "kraken",
+        "symbol": "BCH-USD"
+      }
+    ],
+    "planned": [
+      {
+        "exchange": "coinbase",
+        "symbol": "BTC-USD"
+      },
+      {
+        "exchange": "coinbase",
+        "symbol": "ETH-USD"
+      },
+      {
+        "exchange": "coinbase",
+        "symbol": "SOL-USD"
+      },
+      {
+        "exchange": "kraken",
+        "symbol": "ATOM-USD"
+      },
+      {
+        "exchange": "binance_us",
+        "symbol": "ATOM-USD"
+      },
+      {
+        "exchange": "bitstamp",
+        "symbol": "ATOM-USD"
+      },
+      {
+        "exchange": "gemini",
+        "symbol": "ATOM-USD"
+      },
+      {
+        "exchange": "kraken",
+        "symbol": "AVAX-USD"
+      },
+      {
+        "exchange": "binance_us",
+        "symbol": "AVAX-USD"
+      },
+      {
+        "exchange": "bitstamp",
+        "symbol": "AVAX-USD"
+      },
+      {
+        "exchange": "gemini",
+        "symbol": "AVAX-USD"
+      },
+      {
+        "exchange": "kraken",
+        "symbol": "BCH-USD"
+      },
+      {
+        "exchange": "binance_us",
+        "symbol": "BCH-USD"
+      },
+      {
+        "exchange": "bitstamp",
+        "symbol": "BCH-USD"
+      },
+      {
+        "exchange": "gemini",
+        "symbol": "BCH-USD"
+      }
+    ],
+    "criteria": "verified identity; online; overlap; quote preference; public volume; minimum notional; bounded count",
+    "limitations": "Unknown fees, volumes or trading constraints are not zero. Liquidity and spread are measured from active books; no executable opportunity is asserted."
+  },
+  "exchange_results": [
+    {
+      "exchange": "coinbase",
+      "status": "connected",
+      "markets_count": 903,
+      "messages": 25582,
+      "errors": 0,
+      "reconnects": 0,
+      "rest_latency_ms": 737.4658,
+      "ws_connect_latency_ms": 571.0753999883309,
+      "last_message_ms": 1796167126799,
+      "error": null,
+      "measured_messages": 15227,
+      "measured_errors": 0,
+      "measured_reconnects": 0,
+      "fresh_sample_fraction": 1.0
+    },
+    {
+      "exchange": "binance_us",
+      "status": "connected",
+      "markets_count": 629,
+      "messages": 1238,
+      "errors": 1,
+      "reconnects": 1,
+      "rest_latency_ms": 641.2956,
+      "ws_connect_latency_ms": 634.12880001124,
+      "last_message_ms": 1796167126054,
+      "error": null,
+      "measured_messages": 462,
+      "measured_errors": 1,
+      "measured_reconnects": 1,
+      "fresh_sample_fraction": 0.9797979797979798
+    },
+    {
+      "exchange": "kraken",
+      "status": "connected",
+      "markets_count": 1437,
+      "messages": 68661,
+      "errors": 0,
+      "reconnects": 0,
+      "rest_latency_ms": 355.8155,
+      "ws_connect_latency_ms": 465.95790004357696,
+      "last_message_ms": 1796167126784,
+      "error": null,
+      "measured_messages": 24682,
+      "measured_errors": 0,
+      "measured_reconnects": 0,
+      "fresh_sample_fraction": 1.0
+    },
+    {
+      "exchange": "gemini",
+      "status": "connected",
+      "markets_count": 336,
+      "messages": 1040,
+      "errors": 0,
+      "reconnects": 0,
+      "rest_latency_ms": 179850.2116,
+      "ws_connect_latency_ms": 680.2213999908417,
+      "last_message_ms": 1796167125917,
+      "error": null,
+      "measured_messages": 1036,
+      "measured_errors": 0,
+      "measured_reconnects": 0,
+      "fresh_sample_fraction": 1.0
+    },
+    {
+      "exchange": "bitstamp",
+      "status": "connected",
+      "markets_count": 252,
+      "messages": 7072,
+      "errors": 0,
+      "reconnects": 0,
+      "rest_latency_ms": 835.6826,
+      "ws_connect_latency_ms": 950.9138000430539,
+      "last_message_ms": 1796167126735,
+      "error": null,
+      "measured_messages": 4197,
+      "measured_errors": 0,
+      "measured_reconnects": 0,
+      "fresh_sample_fraction": 1.0
+    },
+    {
+      "exchange": "bitrue",
+      "status": "restricted",
+      "markets_count": 0,
+      "messages": 0,
+      "errors": 1,
+      "reconnects": 0,
+      "rest_latency_ms": null,
+      "ws_connect_latency_ms": null,
+      "last_message_ms": null,
+      "error": "RestrictedExchange",
+      "measured_messages": 0,
+      "measured_errors": 0,
+      "measured_reconnects": 0,
+      "fresh_sample_fraction": 0.0
+    }
+  ],
+  "maximum_cached_books": 15,
+  "final_snapshot": {
+    "mode": "MARKET_DATA_ONLY",
+    "live_trading_enabled": false,
+    "source": "public",
+    "stale_ms": 5000,
+    "started_at_ms": 1796166624540,
+    "now_ms": 1796167126821,
+    "exchanges": [
+      {
+        "exchange": "coinbase",
+        "status": "connected",
+        "markets_count": 903,
+        "messages": 25582,
+        "errors": 0,
+        "reconnects": 0,
+        "rest_latency_ms": 737.4658,
+        "ws_connect_latency_ms": 571.0753999883309,
+        "last_message_ms": 1796167126799,
+        "error": null,
+        "latency": {
+          "p50_ms": 2.768,
+          "p95_ms": 8.5718,
+          "p99_ms": 14.5829
+        },
+        "latency_kind": "internal_book_processing_excludes_async_commit",
+        "active_markets": [
+          "ETH-USD",
+          "SOL-USD",
+          "BTC-USD"
+        ],
+        "active_count": 3
+      },
+      {
+        "exchange": "binance_us",
+        "status": "connected",
+        "markets_count": 629,
+        "messages": 1238,
+        "errors": 1,
+        "reconnects": 1,
+        "rest_latency_ms": 641.2956,
+        "ws_connect_latency_ms": 634.12880001124,
+        "last_message_ms": 1796167126054,
+        "error": null,
+        "latency": {
+          "p50_ms": 0.2696,
+          "p95_ms": 0.5333,
+          "p99_ms": 1.3436
+        },
+        "latency_kind": "internal_book_processing_excludes_async_commit",
+        "active_markets": [
+          "AVAX-USD",
+          "ATOM-USD",
+          "BCH-USD"
+        ],
+        "active_count": 3
+      },
+      {
+        "exchange": "kraken",
+        "status": "connected",
+        "markets_count": 1437,
+        "messages": 68661,
+        "errors": 0,
+        "reconnects": 0,
+        "rest_latency_ms": 355.8155,
+        "ws_connect_latency_ms": 465.95790004357696,
+        "last_message_ms": 1796167126784,
+        "error": null,
+        "latency": {
+          "p50_ms": 0.0778,
+          "p95_ms": 0.3063,
+          "p99_ms": 0.4474
+        },
+        "latency_kind": "internal_book_processing_excludes_async_commit",
+        "active_markets": [
+          "AVAX-USD",
+          "ATOM-USD",
+          "BCH-USD"
+        ],
+        "active_count": 3
+      },
+      {
+        "exchange": "gemini",
+        "status": "connected",
+        "markets_count": 336,
+        "messages": 1040,
+        "errors": 0,
+        "reconnects": 0,
+        "rest_latency_ms": 179850.2116,
+        "ws_connect_latency_ms": 680.2213999908417,
+        "last_message_ms": 1796167125917,
+        "error": null,
+        "latency": {
+          "p50_ms": 0.3289,
+          "p95_ms": 0.8958,
+          "p99_ms": 1.7066
+        },
+        "latency_kind": "internal_book_processing_excludes_async_commit",
+        "active_markets": [
+          "AVAX-USD",
+          "BCH-USD",
+          "ATOM-USD"
+        ],
+        "active_count": 3
+      },
+      {
+        "exchange": "bitstamp",
+        "status": "connected",
+        "markets_count": 252,
+        "messages": 7072,
+        "errors": 0,
+        "reconnects": 0,
+        "rest_latency_ms": 835.6826,
+        "ws_connect_latency_ms": 950.9138000430539,
+        "last_message_ms": 1796167126735,
+        "error": null,
+        "latency": {
+          "p50_ms": 0.2649,
+          "p95_ms": 1.2534,
+          "p99_ms": 2.462
+        },
+        "latency_kind": "internal_book_processing_excludes_async_commit",
+        "active_markets": [
+          "AVAX-USD",
+          "ATOM-USD",
+          "BCH-USD"
+        ],
+        "active_count": 3
+      },
+      {
+        "exchange": "bitrue",
+        "status": "restricted",
+        "markets_count": 0,
+        "messages": 0,
+        "errors": 1,
+        "reconnects": 0,
+        "rest_latency_ms": null,
+        "ws_connect_latency_ms": null,
+        "last_message_ms": null,
+        "error": "RestrictedExchange",
+        "latency": {
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "latency_kind": "internal_book_processing_excludes_async_commit",
+        "active_markets": [],
+        "active_count": 0
+      }
+    ],
+    "books": [
+      {
+        "exchange": "kraken",
+        "symbol": "ATOM-USD",
+        "bids": [
+          [
+            "1.1802",
+            "635.48551093"
+          ],
+          [
+            "1.1799",
+            "790.64893910"
+          ],
+          [
+            "1.1798",
+            "74.52082800"
+          ],
+          [
+            "1.1795",
+            "649.56912959"
+          ],
+          [
+            "1.1794",
+            "7.00000000"
+          ],
+          [
+            "1.1793",
+            "7.00000000"
+          ],
+          [
+            "1.1792",
+            "13945.61748869"
+          ],
+          [
+            "1.1791",
+            "1270.68997472"
+          ],
+          [
+            "1.1790",
+            "106.02205258"
+          ],
+          [
+            "1.1789",
+            "1272.37255068"
+          ],
+          [
+            "1.1788",
+            "7.00000000"
+          ],
+          [
+            "1.1787",
+            "123.26901871"
+          ],
+          [
+            "1.1786",
+            "176.34573109"
+          ],
+          [
+            "1.1785",
+            "88.89221406"
+          ],
+          [
+            "1.1784",
+            "1270.68997472"
+          ],
+          [
+            "1.1783",
+            "12643.89974726"
+          ],
+          [
+            "1.1782",
+            "22182.75400285"
+          ],
+          [
+            "1.1781",
+            "12636.89974726"
+          ],
+          [
+            "1.1779",
+            "1263.68997472"
+          ],
+          [
+            "1.1773",
+            "7.00000000"
+          ]
+        ],
+        "asks": [
+          [
+            "1.1811",
+            "730.79771078"
+          ],
+          [
+            "1.1812",
+            "165.93614794"
+          ],
+          [
+            "1.1819",
+            "7.00000000"
+          ],
+          [
+            "1.1821",
+            "28.32684700"
+          ],
+          [
+            "1.1822",
+            "1606.64095440"
+          ],
+          [
+            "1.1823",
+            "1263.68997472"
+          ],
+          [
+            "1.1825",
+            "1270.68997472"
+          ],
+          [
+            "1.1828",
+            "422.72573554"
+          ],
+          [
+            "1.1829",
+            "1301.79754736"
+          ],
+          [
+            "1.1831",
+            "633.92781675"
+          ],
+          [
+            "1.1832",
+            "91.59282263"
+          ],
+          [
+            "1.1834",
+            "7.00000000"
+          ],
+          [
+            "1.1835",
+            "1263.68997472"
+          ],
+          [
+            "1.1838",
+            "10.76943080"
+          ],
+          [
+            "1.1844",
+            "1266.46403242"
+          ],
+          [
+            "1.1845",
+            "7.00000000"
+          ],
+          [
+            "1.1848",
+            "557.93166497"
+          ],
+          [
+            "1.1849",
+            "2588.65679000"
+          ],
+          [
+            "1.1858",
+            "426.18597437"
+          ],
+          [
+            "1.1859",
+            "2843.24494900"
+          ]
+        ],
+        "sequence": null,
+        "received_time_ms": 1796167126687,
+        "exchange_time_ms": 1796167130767,
+        "stale": false,
+        "valid": true,
+        "reason": "",
+        "spread": "0.0009",
+        "spread_bps": "7.620015240030480060960121920243840487680975361950723901447802895605791211582423164846329692659385319",
+        "bid_depth_quantity": "69159.36688496",
+        "ask_depth_quantity": "16494.06834812",
+        "bid_depth_notional": "81503.258099633484",
+        "ask_depth_notional": "19525.612472813729",
+        "depth_levels": 20,
+        "depth_scope": "displayed levels only; not an executable sizing calculation",
+        "durable": true
+      },
+      {
+        "exchange": "kraken",
+        "symbol": "AVAX-USD",
+        "bids": [
+          [
+            "6.505",
+            "109.85896934"
+          ],
+          [
+            "6.504",
+            "590.82578796"
+          ],
+          [
+            "6.503",
+            "1223.48655599"
+          ],
+          [
+            "6.502",
+            "2621.63327171"
+          ],
+          [
+            "6.501",
+            "5312.35938659"
+          ],
+          [
+            "6.500",
+            "5702.36846171"
+          ],
+          [
+            "6.499",
+            "2946.75049706"
+          ],
+          [
+            "6.498",
+            "153.75822996"
+          ],
+          [
+            "6.497",
+            "462.40000000"
+          ],
+          [
+            "6.496",
+            "1526.96242034"
+          ],
+          [
+            "6.495",
+            "2127.16964811"
+          ],
+          [
+            "6.494",
+            "2811.69294678"
+          ],
+          [
+            "6.493",
+            "1537.82500000"
+          ],
+          [
+            "6.492",
+            "1885.74148419"
+          ],
+          [
+            "6.491",
+            "1.00000000"
+          ],
+          [
+            "6.490",
+            "3226.50465688"
+          ],
+          [
+            "6.489",
+            "514.08043159"
+          ],
+          [
+            "6.488",
+            "385.32675709"
+          ],
+          [
+            "6.487",
+            "40.93428440"
+          ],
+          [
+            "6.486",
+            "5477.02660463"
+          ]
+        ],
+        "asks": [
+          [
+            "6.507",
+            "191.38387815"
+          ],
+          [
+            "6.508",
+            "149.80321722"
+          ],
+          [
+            "6.509",
+            "31.66666645"
+          ],
+          [
+            "6.510",
+            "3.11177770"
+          ],
+          [
+            "6.511",
+            "3410.44688049"
+          ],
+          [
+            "6.512",
+            "1331.27097896"
+          ],
+          [
+            "6.513",
+            "630.27316351"
+          ],
+          [
+            "6.514",
+            "1125.50364204"
+          ],
+          [
+            "6.515",
+            "3419.74402996"
+          ],
+          [
+            "6.516",
+            "628.11910269"
+          ],
+          [
+            "6.517",
+            "3402.22079913"
+          ],
+          [
+            "6.518",
+            "1760.00249120"
+          ],
+          [
+            "6.519",
+            "528.91153051"
+          ],
+          [
+            "6.520",
+            "1396.34803960"
+          ],
+          [
+            "6.521",
+            "2076.96680202"
+          ],
+          [
+            "6.522",
+            "526.99320601"
+          ],
+          [
+            "6.524",
+            "383.26718386"
+          ],
+          [
+            "6.525",
+            "1.00000000"
+          ],
+          [
+            "6.526",
+            "1757.29649740"
+          ],
+          [
+            "6.527",
+            "267.30454200"
+          ]
+        ],
+        "sequence": null,
+        "received_time_ms": 1796167126665,
+        "exchange_time_ms": 1796167130736,
+        "stale": false,
+        "valid": true,
+        "reason": "",
+        "spread": "0.002",
+        "spread_bps": "3.073613032119256185646227140003073613032119256185646227140003073613032119256185646227140003073613032",
+        "bid_depth_quantity": "38657.70539433",
+        "ask_depth_quantity": "23021.63442890",
+        "bid_depth_notional": "251108.35434674504",
+        "ask_depth_notional": "150027.09942980158",
+        "depth_levels": 20,
+        "depth_scope": "displayed levels only; not an executable sizing calculation",
+        "durable": true
+      },
+      {
+        "exchange": "coinbase",
+        "symbol": "SOL-USD",
+        "bids": [
+          [
+            "72.52",
+            "83.94373873"
+          ],
+          [
+            "72.51",
+            "101.1310741"
+          ],
+          [
+            "72.5",
+            "404.63387026"
+          ],
+          [
+            "72.49",
+            "715.44107529"
+          ],
+          [
+            "72.48",
+            "707.54725788"
+          ],
+          [
+            "72.47",
+            "1220.24645868"
+          ],
+          [
+            "72.46",
+            "1873.43709615"
+          ],
+          [
+            "72.45",
+            "1215.45042637"
+          ],
+          [
+            "72.44",
+            "2822.42491463"
+          ],
+          [
+            "72.43",
+            "2261.1269399"
+          ],
+          [
+            "72.42",
+            "1534.68497656"
+          ],
+          [
+            "72.41",
+            "1925.68130343"
+          ],
+          [
+            "72.4",
+            "1030.90973489"
+          ],
+          [
+            "72.39",
+            "1973.55732348"
+          ],
+          [
+            "72.38",
+            "1207.67196414"
+          ],
+          [
+            "72.37",
+            "690.12273182"
+          ],
+          [
+            "72.36",
+            "484.26382146"
+          ],
+          [
+            "72.35",
+            "588.08434467"
+          ],
+          [
+            "72.34",
+            "1742.29734901"
+          ],
+          [
+            "72.33",
+            "131.91969375"
+          ]
+        ],
+        "asks": [
+          [
+            "72.53",
+            "62.02555954"
+          ],
+          [
+            "72.54",
+            "186.18900042"
+          ],
+          [
+            "72.55",
+            "326.54037354"
+          ],
+          [
+            "72.56",
+            "759.8806201"
+          ],
+          [
+            "72.57",
+            "782.3588853"
+          ],
+          [
+            "72.58",
+            "714.01506546"
+          ],
+          [
+            "72.59",
+            "1247.57526796"
+          ],
+          [
+            "72.6",
+            "1064.24465692"
+          ],
+          [
+            "72.61",
+            "260.64307956"
+          ],
+          [
+            "72.62",
+            "324.41225164"
+          ],
+          [
+            "72.63",
+            "1563.84717916"
+          ],
+          [
+            "72.64",
+            "1443.26209896"
+          ],
+          [
+            "72.65",
+            "2136.95015034"
+          ],
+          [
+            "72.66",
+            "2289.63557928"
+          ],
+          [
+            "72.67",
+            "475.57871794"
+          ],
+          [
+            "72.68",
+            "1469.92382348"
+          ],
+          [
+            "72.69",
+            "2707.67434161"
+          ],
+          [
+            "72.7",
+            "1077.13610396"
+          ],
+          [
+            "72.71",
+            "607.62012415"
+          ],
+          [
+            "72.72",
+            "895.60215184"
+          ]
+        ],
+        "sequence": 7473,
+        "received_time_ms": 1796167126700,
+        "exchange_time_ms": 1796167130826,
+        "stale": false,
+        "valid": true,
+        "reason": "",
+        "spread": "0.01",
+        "spread_bps": "1.378739831793740521163656418033916999862126016820625947883634358196608300013787398317937405211636564",
+        "bid_depth_quantity": "22714.57609520",
+        "ask_depth_quantity": "20395.11503116",
+        "bid_depth_notional": "1644980.1014561867",
+        "ask_depth_notional": "1481607.4544755820",
+        "depth_levels": 20,
+        "depth_scope": "displayed levels only; not an executable sizing calculation",
+        "durable": true
+      },
+      {
+        "exchange": "coinbase",
+        "symbol": "ETH-USD",
+        "bids": [
+          [
+            "1661.92",
+            "1.07746822"
+          ],
+          [
+            "1661.84",
+            "1.80480439"
+          ],
+          [
+            "1661.83",
+            "4.17366452"
+          ],
+          [
+            "1661.81",
+            "0.0013"
+          ],
+          [
+            "1661.78",
+            "5.41586534"
+          ],
+          [
+            "1661.76",
+            "1.80480439"
+          ],
+          [
+            "1661.74",
+            "6.67313397"
+          ],
+          [
+            "1661.72",
+            "0.0013"
+          ],
+          [
+            "1661.68",
+            "17.85719815"
+          ],
+          [
+            "1661.65",
+            "1.80480439"
+          ],
+          [
+            "1661.63",
+            "0.0013"
+          ],
+          [
+            "1661.6",
+            "12.63841004"
+          ],
+          [
+            "1661.57",
+            "1.80480439"
+          ],
+          [
+            "1661.56",
+            "7.27013397"
+          ],
+          [
+            "1661.54",
+            "4.51781691"
+          ],
+          [
+            "1661.53",
+            "9.43177114"
+          ],
+          [
+            "1661.52",
+            "0.60185853"
+          ],
+          [
+            "1661.51",
+            "12.63905912"
+          ],
+          [
+            "1661.49",
+            "0.14171294"
+          ],
+          [
+            "1661.47",
+            "0.4766504"
+          ]
+        ],
+        "asks": [
+          [
+            "1662.06",
+            "0.00694977"
+          ],
+          [
+            "1662.08",
+            "1"
+          ],
+          [
+            "1662.09",
+            "5.41488719"
+          ],
+          [
+            "1662.14",
+            "1"
+          ],
+          [
+            "1662.15",
+            "9.57873999"
+          ],
+          [
+            "1662.17",
+            "1"
+          ],
+          [
+            "1662.18",
+            "0.0013"
+          ],
+          [
+            "1662.19",
+            "1.80480439"
+          ],
+          [
+            "1662.22",
+            "7.54229411"
+          ],
+          [
+            "1662.23",
+            "12.63365848"
+          ],
+          [
+            "1662.26",
+            "10.89943762"
+          ],
+          [
+            "1662.27",
+            "14.2338915"
+          ],
+          [
+            "1662.36",
+            "17.65332631"
+          ],
+          [
+            "1662.37",
+            "12.63257696"
+          ],
+          [
+            "1662.38",
+            "6.4586559"
+          ],
+          [
+            "1662.39",
+            "0.4766504"
+          ],
+          [
+            "1662.4",
+            "23.52393921"
+          ],
+          [
+            "1662.41",
+            "9.57873999"
+          ],
+          [
+            "1662.44",
+            "0.0902133"
+          ],
+          [
+            "1662.45",
+            "12.63417999"
+          ]
+        ],
+        "sequence": 9596,
+        "received_time_ms": 1796167126720,
+        "exchange_time_ms": 1796167130827,
+        "stale": false,
+        "valid": true,
+        "reason": "",
+        "spread": "0.14",
+        "spread_bps": "0.8423281951313430321408372742259605549739479922505806047916441043042970771211628942396784712946584359",
+        "bid_depth_quantity": "90.13786081",
+        "ask_depth_quantity": "148.16424511",
+        "bid_depth_notional": "149775.9850954470",
+        "ask_depth_notional": "246295.6065058989",
+        "depth_levels": 20,
+        "depth_scope": "displayed levels only; not an executable sizing calculation",
+        "durable": true
+      },
+      {
+        "exchange": "bitstamp",
+        "symbol": "ATOM-USD",
+        "bids": [
+          [
+            "1.1363",
+            "56.528"
+          ],
+          [
+            "1.1362",
+            "3520.154"
+          ],
+          [
+            "1.1314",
+            "62.061"
+          ],
+          [
+            "1.1313",
+            "13.258"
+          ],
+          [
+            "1.0001",
+            "14.998"
+          ],
+          [
+            "1.0000",
+            "10.010"
+          ],
+          [
+            "0.9660",
+            "21.488"
+          ],
+          [
+            "0.8453",
+            "24.557"
+          ],
+          [
+            "0.8000",
+            "12.512"
+          ],
+          [
+            "0.7000",
+            "14.300"
+          ],
+          [
+            "0.6000",
+            "16.683"
+          ],
+          [
+            "0.5000",
+            "20.020"
+          ],
+          [
+            "0.4000",
+            "25.000"
+          ]
+        ],
+        "asks": [
+          [
+            "1.1953",
+            "9.120"
+          ],
+          [
+            "4.9998",
+            "9.120"
+          ],
+          [
+            "5.0000",
+            "2.000"
+          ]
+        ],
+        "sequence": null,
+        "received_time_ms": 1796167126735,
+        "exchange_time_ms": 1796167130797,
+        "stale": false,
+        "valid": true,
+        "reason": "",
+        "spread": "0.0590",
+        "spread_bps": "493.5999330711955157700995565966702919769095624529406843470258512507320337990462645360997239186815026",
+        "bid_depth_quantity": "3811.569",
+        "ask_depth_quantity": "20.240",
+        "bid_depth_notional": "4265.6106719",
+        "ask_depth_notional": "66.4993120",
+        "depth_levels": 3,
+        "depth_scope": "displayed levels only; not an executable sizing calculation",
+        "durable": true
+      },
+      {
+        "exchange": "coinbase",
+        "symbol": "BTC-USD",
+        "bids": [
+          [
+            "59660.79",
+            "0.00383629"
+          ],
+          [
+            "59659.7",
+            "0.00016785"
+          ],
+          [
+            "59659.57",
+            "0.00016785"
+          ],
+          [
+            "59659.26",
+            "0.00502836"
+          ],
+          [
+            "59658.47",
+            "0.00016785"
+          ],
+          [
+            "59658.37",
+            "0.00016785"
+          ],
+          [
+            "59657.62",
+            "0.08400966"
+          ],
+          [
+            "59657.61",
+            "0.13409855"
+          ],
+          [
+            "59657.24",
+            "0.00628545"
+          ],
+          [
+            "59657.19",
+            "0.00016785"
+          ],
+          [
+            "59657.17",
+            "0.00016785"
+          ],
+          [
+            "59655.92",
+            "0.0003357"
+          ],
+          [
+            "59654.67",
+            "0.00016785"
+          ],
+          [
+            "59654.61",
+            "0.00016785"
+          ],
+          [
+            "59653.41",
+            "0.0003357"
+          ],
+          [
+            "59652.73",
+            "0.38371712"
+          ],
+          [
+            "59652.34",
+            "0.50100682"
+          ],
+          [
+            "59652.33",
+            "0.50029344"
+          ],
+          [
+            "59651.96",
+            "0.00030535"
+          ],
+          [
+            "59650.76",
+            "0.0003357"
+          ]
+        ],
+        "asks": [
+          [
+            "59660.8",
+            "0.09356337"
+          ],
+          [
+            "59661.12",
+            "0.0043565"
+          ],
+          [
+            "59661.95",
+            "0.00016785"
+          ],
+          [
+            "59662.29",
+            "0.00502842"
+          ],
+          [
+            "59662.41",
+            "0.00015446"
+          ],
+          [
+            "59663.22",
+            "0.02"
+          ],
+          [
+            "59663.23",
+            "0.13408594"
+          ],
+          [
+            "59663.64",
+            "0.02"
+          ],
+          [
+            "59663.65",
+            "0.42337329"
+          ],
+          [
+            "59663.66",
+            "0.17019822"
+          ],
+          [
+            "59663.67",
+            "0.01100602"
+          ],
+          [
+            "59663.7",
+            "0.02"
+          ],
+          [
+            "59663.71",
+            "0.50100682"
+          ],
+          [
+            "59663.99",
+            "0.0003357"
+          ],
+          [
+            "59664.31",
+            "0.00628553"
+          ],
+          [
+            "59665.19",
+            "0.0003357"
+          ],
+          [
+            "59666.22",
+            "0.00778928"
+          ],
+          [
+            "59666.25",
+            "0.56025031"
+          ],
+          [
+            "59666.28",
+            "0.0002"
+          ],
+          [
+            "59666.41",
+            "0.00016785"
+          ]
+        ],
+        "sequence": 10007,
+        "received_time_ms": 1796167126725,
+        "exchange_time_ms": 1796167130857,
+        "stale": false,
+        "valid": true,
+        "reason": "",
+        "spread": "0.01",
+        "spread_bps": "0.001676142458699849817635700493456339841235786311950225273546449259815490238146320532074662089680326110",
+        "bid_depth_quantity": "1.62093094",
+        "ask_depth_quantity": "1.97830526",
+        "bid_depth_notional": "96693.7242795635",
+        "ask_depth_notional": "118034.0779372273",
+        "depth_levels": 20,
+        "depth_scope": "displayed levels only; not an executable sizing calculation",
+        "durable": true
+      },
+      {
+        "exchange": "bitstamp",
+        "symbol": "AVAX-USD",
+        "bids": [
+          [
+            "6.5064",
+            "173.1676"
+          ],
+          [
+            "6.5057",
+            "115.2824"
+          ],
+          [
+            "6.5050",
+            "3.2508"
+          ],
+          [
+            "6.5047",
+            "122.7865"
+          ],
+          [
+            "6.5046",
+            "124.5149"
+          ],
+          [
+            "6.5044",
+            "30.8325"
+          ],
+          [
+            "6.5042",
+            "7.1654"
+          ],
+          [
+            "6.5040",
+            "355.3244"
+          ],
+          [
+            "6.5039",
+            "335.4531"
+          ],
+          [
+            "6.5038",
+            "3.2508"
+          ],
+          [
+            "6.5036",
+            "76.8420"
+          ],
+          [
+            "6.5030",
+            "3.2508"
+          ],
+          [
+            "6.5028",
+            "384.4477"
+          ],
+          [
+            "6.5027",
+            "346.4149"
+          ],
+          [
+            "6.5026",
+            "176.4184"
+          ],
+          [
+            "6.5022",
+            "261.6000"
+          ],
+          [
+            "6.5019",
+            "1845.6065"
+          ],
+          [
+            "6.5018",
+            "3.2508"
+          ],
+          [
+            "6.5016",
+            "1296.8347"
+          ],
+          [
+            "6.5014",
+            "3.2508"
+          ]
+        ],
+        "asks": [
+          [
+            "6.5070",
+            "115.2605"
+          ],
+          [
+            "6.5086",
+            "268.8789"
+          ],
+          [
+            "6.5088",
+            "66.3869"
+          ],
+          [
+            "6.5097",
+            "232.4878"
+          ],
+          [
+            "6.5098",
+            "173.1676"
+          ],
+          [
+            "6.5102",
+            "76.8420"
+          ],
+          [
+            "6.5104",
+            "3.9146"
+          ],
+          [
+            "6.5107",
+            "176.0553"
+          ],
+          [
+            "6.5108",
+            "1612.7102"
+          ],
+          [
+            "6.5109",
+            "232.4878"
+          ],
+          [
+            "6.5113",
+            "232.4878"
+          ],
+          [
+            "6.5115",
+            "3.2508"
+          ],
+          [
+            "6.5117",
+            "2016.0120"
+          ],
+          [
+            "6.5119",
+            "235.7386"
+          ],
+          [
+            "6.5123",
+            "5996.5070"
+          ],
+          [
+            "6.5127",
+            "3.2508"
+          ],
+          [
+            "6.5131",
+            "176.4184"
+          ],
+          [
+            "6.5143",
+            "3.2508"
+          ],
+          [
+            "6.5145",
+            "66.3869"
+          ],
+          [
+            "6.5146",
+            "523.2000"
+          ]
+        ],
+        "sequence": null,
+        "received_time_ms": 1796167126732,
+        "exchange_time_ms": 1796167130773,
+        "stale": false,
+        "valid": true,
+        "reason": "",
+        "spread": "0.0006",
+        "spread_bps": "0.9220839096357768556938681420009220839096357768556938681420009220839096357768556938681420009220839096",
+        "bid_depth_quantity": "5668.9450",
+        "ask_depth_quantity": "12214.6947",
+        "bid_depth_notional": "36862.90603248",
+        "ask_depth_notional": "79539.64513490",
+        "depth_levels": 20,
+        "depth_scope": "displayed levels only; not an executable sizing calculation",
+        "durable": true
+      },
+      {
+        "exchange": "binance_us",
+        "symbol": "AVAX-USD",
+        "bids": [
+          [
+            "6.50600000",
+            "2.08000000"
+          ],
+          [
+            "6.50500000",
+            "2.12000000"
+          ],
+          [
+            "6.50400000",
+            "153.73000000"
+          ],
+          [
+            "6.50200000",
+            "39.45000000"
+          ],
+          [
+            "6.50100000",
+            "61.75000000"
+          ],
+          [
+            "6.50000000",
+            "61.75000000"
+          ],
+          [
+            "6.49900000",
+            "70.34000000"
+          ],
+          [
+            "6.49800000",
+            "454.94000000"
+          ],
+          [
+            "6.49700000",
+            "91.75000000"
+          ],
+          [
+            "6.49600000",
+            "94.14000000"
+          ],
+          [
+            "6.49500000",
+            "88.29000000"
+          ],
+          [
+            "6.49400000",
+            "178.11000000"
+          ],
+          [
+            "6.49300000",
+            "106.02000000"
+          ],
+          [
+            "6.49200000",
+            "104.45000000"
+          ],
+          [
+            "6.49100000",
+            "102.94000000"
+          ],
+          [
+            "6.49000000",
+            "104.23000000"
+          ],
+          [
+            "6.48900000",
+            "106.12000000"
+          ],
+          [
+            "6.48800000",
+            "103.58000000"
+          ],
+          [
+            "6.48700000",
+            "104.93000000"
+          ],
+          [
+            "6.48600000",
+            "1233.24000000"
+          ]
+        ],
+        "asks": [
+          [
+            "6.51100000",
+            "2.07000000"
+          ],
+          [
+            "6.51600000",
+            "38.93000000"
+          ],
+          [
+            "6.51700000",
+            "39.21000000"
+          ],
+          [
+            "6.51800000",
+            "62.70000000"
+          ],
+          [
+            "6.51900000",
+            "70.09000000"
+          ],
+          [
+            "6.52000000",
+            "70.60000000"
+          ],
+          [
+            "6.52100000",
+            "71.31000000"
+          ],
+          [
+            "6.52200000",
+            "71.08000000"
+          ],
+          [
+            "6.52300000",
+            "85.05000000"
+          ],
+          [
+            "6.52400000",
+            "89.06000000"
+          ],
+          [
+            "6.52500000",
+            "102.76000000"
+          ],
+          [
+            "6.52600000",
+            "101.27000000"
+          ],
+          [
+            "6.52700000",
+            "102.07000000"
+          ],
+          [
+            "6.52800000",
+            "101.04000000"
+          ],
+          [
+            "6.52900000",
+            "103.32000000"
+          ],
+          [
+            "6.53000000",
+            "102.76000000"
+          ],
+          [
+            "6.74900000",
+            "2.80000000"
+          ],
+          [
+            "6.75000000",
+            "300.00000000"
+          ],
+          [
+            "6.91500000",
+            "73.17000000"
+          ],
+          [
+            "7.70000000",
+            "2000.00000000"
+          ]
+        ],
+        "sequence": 615812521,
+        "received_time_ms": 1796167125810,
+        "exchange_time_ms": 1796167129914,
+        "stale": false,
+        "valid": true,
+        "reason": "",
+        "spread": "0.00500000",
+        "spread_bps": "7.679311933650744893257564122254645983719858700660420826293964060820150514513899554599907848256796191",
+        "bid_depth_quantity": "3263.96000000",
+        "ask_depth_quantity": "3589.29000000",
+        "bid_depth_notional": "21188.7902800000000000",
+        "ask_depth_notional": "25865.6532500000000000",
+        "depth_levels": 20,
+        "depth_scope": "displayed levels only; not an executable sizing calculation",
+        "durable": true
+      },
+      {
+        "exchange": "binance_us",
+        "symbol": "ATOM-USD",
+        "bids": [
+          [
+            "1.17300000",
+            "65.30000000"
+          ],
+          [
+            "1.17200000",
+            "66.22000000"
+          ],
+          [
+            "1.17100000",
+            "65.94000000"
+          ],
+          [
+            "1.17000000",
+            "65.95000000"
+          ],
+          [
+            "1.16900000",
+            "66.69000000"
+          ],
+          [
+            "1.16800000",
+            "93.45000000"
+          ],
+          [
+            "1.16700000",
+            "86.87000000"
+          ],
+          [
+            "1.16600000",
+            "136.25000000"
+          ],
+          [
+            "1.16500000",
+            "92.61000000"
+          ],
+          [
+            "1.16400000",
+            "92.77000000"
+          ],
+          [
+            "1.14100000",
+            "41.62000000"
+          ],
+          [
+            "1.13000000",
+            "20.35000000"
+          ],
+          [
+            "1.12000000",
+            "15.00000000"
+          ],
+          [
+            "1.11700000",
+            "3.95000000"
+          ],
+          [
+            "1.11000000",
+            "526.17000000"
+          ],
+          [
+            "1.10500000",
+            "63.51000000"
+          ],
+          [
+            "1.10400000",
+            "21.52000000"
+          ],
+          [
+            "1.10200000",
+            "56.12000000"
+          ],
+          [
+            "1.10000000",
+            "8.00000000"
+          ],
+          [
+            "1.09900000",
+            "15.00000000"
+          ]
+        ],
+        "asks": [
+          [
+            "1.18700000",
+            "101.97000000"
+          ],
+          [
+            "1.18800000",
+            "44.08000000"
+          ],
+          [
+            "1.18900000",
+            "44.31000000"
+          ],
+          [
+            "1.19000000",
+            "66.34000000"
+          ],
+          [
+            "1.19100000",
+            "65.78000000"
+          ],
+          [
+            "1.19200000",
+            "82.25000000"
+          ],
+          [
+            "1.19300000",
+            "81.59000000"
+          ],
+          [
+            "1.19400000",
+            "86.20000000"
+          ],
+          [
+            "1.19500000",
+            "85.31000000"
+          ],
+          [
+            "1.19600000",
+            "86.75000000"
+          ],
+          [
+            "1.23400000",
+            "2.00000000"
+          ],
+          [
+            "1.34100000",
+            "29.83000000"
+          ],
+          [
+            "1.34200000",
+            "16.07000000"
+          ],
+          [
+            "1.50000000",
+            "2.00000000"
+          ],
+          [
+            "1.51200000",
+            "24.27000000"
+          ],
+          [
+            "1.62900000",
+            "9.68000000"
+          ],
+          [
+            "1.68400000",
+            "60.51000000"
+          ],
+          [
+            "1.86000000",
+            "7.00000000"
+          ],
+          [
+            "1.90000000",
+            "40.04000000"
+          ],
+          [
+            "1.92000000",
+            "13.35000000"
+          ]
+        ],
+        "sequence": 1074751265,
+        "received_time_ms": 1796167125771,
+        "exchange_time_ms": 1796167129877,
+        "stale": false,
+        "valid": true,
+        "reason": "",
+        "spread": "0.01400000",
+        "spread_bps": "117.9443976411120471777590564448188711036225779275484414490311710193765796124684077506318449873631003",
+        "bid_depth_quantity": "1603.29000000",
+        "ask_depth_quantity": "949.33000000",
+        "bid_depth_notional": "1828.6245500000000000",
+        "ask_depth_notional": "1223.5064900000000000",
+        "depth_levels": 20,
+        "depth_scope": "displayed levels only; not an executable sizing calculation",
+        "durable": true
+      },
+      {
+        "exchange": "gemini",
+        "symbol": "BCH-USD",
+        "bids": [
+          [
+            "211.97000",
+            "2.82281300"
+          ],
+          [
+            "211.91000",
+            "1.55770500"
+          ],
+          [
+            "211.82000",
+            "2.58149800"
+          ],
+          [
+            "211.53000",
+            "1.73714400"
+          ],
+          [
+            "211.47000",
+            "7.49919700"
+          ],
+          [
+            "211.22000",
+            "13.52650100"
+          ],
+          [
+            "211.17000",
+            "4.80862700"
+          ],
+          [
+            "211.11000",
+            "15.63478900"
+          ],
+          [
+            "211.05000",
+            "5.26146500"
+          ],
+          [
+            "210.79000",
+            "16.54448600"
+          ],
+          [
+            "210.70000",
+            "0.20156900"
+          ],
+          [
+            "210.50000",
+            "20.28155100"
+          ],
+          [
+            "210.06000",
+            "9.61725400"
+          ],
+          [
+            "209.97000",
+            "9.90931500"
+          ],
+          [
+            "209.74000",
+            "2.39700000"
+          ],
+          [
+            "208.51000",
+            "6.13878900"
+          ],
+          [
+            "208.04000",
+            "174.43058900"
+          ],
+          [
+            "208.02000",
+            "0.15077100"
+          ],
+          [
+            "205.88000",
+            "0.05994300"
+          ],
+          [
+            "205.05000",
+            "3.72554200"
+          ]
+        ],
+        "asks": [
+          [
+            "212.36000",
+            "2.44870100"
+          ],
+          [
+            "212.47000",
+            "2.40306700"
+          ],
+          [
+            "212.53000",
+            "1.47101200"
+          ],
+          [
+            "213.15000",
+            "5.19849800"
+          ],
+          [
+            "213.18000",
+            "4.80862700"
+          ],
+          [
+            "213.99000",
+            "2.40500000"
+          ],
+          [
+            "214.08000",
+            "9.61725400"
+          ],
+          [
+            "214.22000",
+            "10.28192000"
+          ],
+          [
+            "216.09000",
+            "174.43058900"
+          ],
+          [
+            "217.82000",
+            "0.09328400"
+          ],
+          [
+            "219.14000",
+            "3.72554200"
+          ],
+          [
+            "219.88000",
+            "0.13097200"
+          ],
+          [
+            "220.40000",
+            "22.35324900"
+          ],
+          [
+            "220.75000",
+            "0.12221200"
+          ],
+          [
+            "221.56000",
+            "40.98095700"
+          ],
+          [
+            "221.65000",
+            "0.12221200"
+          ],
+          [
+            "221.91000",
+            "0.15150200"
+          ],
+          [
+            "222.71000",
+            "1.67938100"
+          ],
+          [
+            "222.72000",
+            "59.60866400"
+          ],
+          [
+            "223.27000",
+            "0.09100800"
+          ]
+        ],
+        "sequence": 1794982941638751,
+        "received_time_ms": 1796167125917,
+        "exchange_time_ms": 1796167130013,
+        "stale": false,
+        "valid": true,
+        "reason": "",
+        "spread": "0.39000",
+        "spread_bps": "18.36504049726878884912412883782256545488792616311923149368996044452815972876247880956865699755132793",
+        "bid_depth_quantity": "298.88654800",
+        "ask_depth_quantity": "342.12365100",
+        "bid_depth_notional": "62491.0896721200000",
+        "ask_depth_notional": "74575.1812615100000",
+        "depth_levels": 20,
+        "depth_scope": "displayed levels only; not an executable sizing calculation",
+        "durable": true
+      },
+      {
+        "exchange": "gemini",
+        "symbol": "ATOM-USD",
+        "bids": [
+          [
+            "1.16800",
+            "34.56032500"
+          ],
+          [
+            "1.16700",
+            "41.90234200"
+          ],
+          [
+            "1.16300",
+            "16.31561900"
+          ],
+          [
+            "1.15700",
+            "0.05033500"
+          ],
+          [
+            "1.14600",
+            "316.09792600"
+          ],
+          [
+            "1.14500",
+            "16.57771400"
+          ],
+          [
+            "1.13900",
+            "0.05033000"
+          ],
+          [
+            "1.13600",
+            "16.71033500"
+          ],
+          [
+            "1.13500",
+            "9.33303900"
+          ],
+          [
+            "1.12100",
+            "0.05030700"
+          ],
+          [
+            "1.11800",
+            "9.66010700"
+          ],
+          [
+            "1.11700",
+            "25.54752900"
+          ],
+          [
+            "1.09300",
+            "8.20838300"
+          ],
+          [
+            "1.03300",
+            "10.00000000"
+          ],
+          [
+            "1.00000",
+            "1855.00000000"
+          ],
+          [
+            "0.92200",
+            "10.00000000"
+          ],
+          [
+            "0.58400",
+            "4233.74143900"
+          ],
+          [
+            "0.51100",
+            "10.00000000"
+          ],
+          [
+            "0.27700",
+            "50.00000000"
+          ],
+          [
+            "0.20000",
+            "10.00000000"
+          ]
+        ],
+        "asks": [
+          [
+            "1.18500",
+            "21155.00000000"
+          ],
+          [
+            "1.22000",
+            "7.87525000"
+          ],
+          [
+            "1.23900",
+            "0.04903300"
+          ],
+          [
+            "1.25900",
+            "0.04903300"
+          ],
+          [
+            "1.26300",
+            "7.76883000"
+          ],
+          [
+            "1.27800",
+            "0.04903300"
+          ],
+          [
+            "1.29800",
+            "0.04903300"
+          ],
+          [
+            "1.31900",
+            "0.04903300"
+          ],
+          [
+            "1.34000",
+            "0.04903300"
+          ],
+          [
+            "1.35200",
+            "6.62898800"
+          ],
+          [
+            "1.36100",
+            "0.04903300"
+          ],
+          [
+            "1.36300",
+            "6.62898800"
+          ],
+          [
+            "1.38100",
+            "0.04903300"
+          ],
+          [
+            "1.40300",
+            "0.04903300"
+          ],
+          [
+            "1.42500",
+            "0.04903300"
+          ],
+          [
+            "1.42800",
+            "6.62898800"
+          ],
+          [
+            "1.44700",
+            "0.04903300"
+          ],
+          [
+            "1.47000",
+            "0.04903300"
+          ],
+          [
+            "1.49200",
+            "0.04903300"
+          ],
+          [
+            "1.50000",
+            "4.00000000"
+          ]
+        ],
+        "sequence": 1794982941629999,
+        "received_time_ms": 1796167117234,
+        "exchange_time_ms": 1796167121294,
+        "stale": true,
+        "valid": true,
+        "reason": "",
+        "spread": "0.01700",
+        "spread_bps": "143.4599156118143459915611814345991561181434599156118143459915611814345991561181434599156118143459916",
+        "bid_depth_quantity": "6673.80573000",
+        "ask_depth_quantity": "21195.16847300",
+        "bid_depth_notional": "4935.5425132880000",
+        "ask_depth_notional": "25122.4272070700000",
+        "depth_levels": 20,
+        "depth_scope": "displayed levels only; not an executable sizing calculation",
+        "durable": true
+      },
+      {
+        "exchange": "kraken",
+        "symbol": "BCH-USD",
+        "bids": [
+          [
+            "212.14",
+            "0.64167130"
+          ],
+          [
+            "212.13",
+            "2.09999794"
+          ],
+          [
+            "212.11",
+            "7.39888877"
+          ],
+          [
+            "212.10",
+            "9.40994297"
+          ],
+          [
+            "212.09",
+            "12.41277604"
+          ],
+          [
+            "212.07",
+            "1.66151600"
+          ],
+          [
+            "212.06",
+            "1.41464974"
+          ],
+          [
+            "212.01",
+            "9.28375806"
+          ],
+          [
+            "212.00",
+            "48.30873344"
+          ],
+          [
+            "211.99",
+            "23.09567836"
+          ],
+          [
+            "211.96",
+            "9.28375806"
+          ],
+          [
+            "211.91",
+            "4.71882721"
+          ],
+          [
+            "211.89",
+            "65.43945721"
+          ],
+          [
+            "211.88",
+            "92.83758065"
+          ],
+          [
+            "211.87",
+            "8.25978193"
+          ],
+          [
+            "211.86",
+            "4.71991924"
+          ],
+          [
+            "211.85",
+            "92.83758065"
+          ],
+          [
+            "211.81",
+            "4.72113544"
+          ],
+          [
+            "211.80",
+            "7.65974467"
+          ],
+          [
+            "211.76",
+            "0.62806951"
+          ]
+        ],
+        "asks": [
+          [
+            "212.26",
+            "0.63981364"
+          ],
+          [
+            "212.27",
+            "18.39484717"
+          ],
+          [
+            "212.28",
+            "8.23854366"
+          ],
+          [
+            "212.29",
+            "9.28375806"
+          ],
+          [
+            "212.30",
+            "11.16790072"
+          ],
+          [
+            "212.33",
+            "3.70273443"
+          ],
+          [
+            "212.35",
+            "9.28375806"
+          ],
+          [
+            "212.36",
+            "35.39482605"
+          ],
+          [
+            "212.37",
+            "29.40994297"
+          ],
+          [
+            "212.45",
+            "4.70703102"
+          ],
+          [
+            "212.46",
+            "9.42300000"
+          ],
+          [
+            "212.48",
+            "39.85983890"
+          ],
+          [
+            "212.51",
+            "30.15996536"
+          ],
+          [
+            "212.54",
+            "7.68328072"
+          ],
+          [
+            "212.55",
+            "4.70477534"
+          ],
+          [
+            "212.56",
+            "18.67881909"
+          ],
+          [
+            "212.61",
+            "0.02353494"
+          ],
+          [
+            "212.62",
+            "4.70325583"
+          ],
+          [
+            "212.69",
+            "47.01891193"
+          ],
+          [
+            "212.77",
+            "0.15766512"
+          ]
+        ],
+        "sequence": null,
+        "received_time_ms": 1796167126448,
+        "exchange_time_ms": 1796167130534,
+        "stale": false,
+        "valid": true,
+        "reason": "",
+        "spread": "0.12",
+        "spread_bps": "5.653443889569396023744464336191463299726750212004145858852350890417412607179873739753132950155469707",
+        "bid_depth_quantity": "406.83346719",
+        "ask_depth_quantity": "292.63620301",
+        "bid_depth_notional": "86214.6181722665",
+        "ask_depth_notional": "62174.1110966232",
+        "depth_levels": 20,
+        "depth_scope": "displayed levels only; not an executable sizing calculation",
+        "durable": true
+      },
+      {
+        "exchange": "gemini",
+        "symbol": "AVAX-USD",
+        "bids": [
+          [
+            "6.50700",
+            "60.71551300"
+          ],
+          [
+            "6.50500",
+            "0.02000000"
+          ],
+          [
+            "6.50400",
+            "626.92654800"
+          ],
+          [
+            "6.50300",
+            "104.91640600"
+          ],
+          [
+            "6.50200",
+            "186.92588700"
+          ],
+          [
+            "6.50100",
+            "312.82557400"
+          ],
+          [
+            "6.50000",
+            "33.19524100"
+          ],
+          [
+            "6.49900",
+            "633.89555900"
+          ],
+          [
+            "6.49800",
+            "0.02000000"
+          ],
+          [
+            "6.49600",
+            "0.02000000"
+          ],
+          [
+            "6.49400",
+            "0.01000000"
+          ],
+          [
+            "6.49300",
+            "0.01000000"
+          ],
+          [
+            "6.49200",
+            "1159.20226300"
+          ],
+          [
+            "6.49100",
+            "1611.16849400"
+          ],
+          [
+            "6.49000",
+            "0.02000000"
+          ],
+          [
+            "6.48800",
+            "0.01000000"
+          ],
+          [
+            "6.48700",
+            "0.02000000"
+          ],
+          [
+            "6.48600",
+            "0.01000000"
+          ],
+          [
+            "6.48500",
+            "1079.05220100"
+          ],
+          [
+            "6.48400",
+            "1079.05220100"
+          ]
+        ],
+        "asks": [
+          [
+            "6.51100",
+            "160.78623000"
+          ],
+          [
+            "6.51200",
+            "247.63140000"
+          ],
+          [
+            "6.51300",
+            "124.63059100"
+          ],
+          [
+            "6.51400",
+            "274.36622500"
+          ],
+          [
+            "6.51500",
+            "823.00960500"
+          ],
+          [
+            "6.51600",
+            "343.20625000"
+          ],
+          [
+            "6.51700",
+            "125.89968700"
+          ],
+          [
+            "6.51800",
+            "167.09371800"
+          ],
+          [
+            "6.51900",
+            "0.02000000"
+          ],
+          [
+            "6.52000",
+            "167.09371800"
+          ],
+          [
+            "6.52200",
+            "167.09371800"
+          ],
+          [
+            "6.52400",
+            "0.02000000"
+          ],
+          [
+            "6.52500",
+            "795.36933800"
+          ],
+          [
+            "6.52600",
+            "0.02000000"
+          ],
+          [
+            "6.52700",
+            "0.02000000"
+          ],
+          [
+            "6.52900",
+            "0.02000000"
+          ],
+          [
+            "6.54600",
+            "40.02400000"
+          ],
+          [
+            "6.64400",
+            "1.56399000"
+          ],
+          [
+            "6.74600",
+            "1.86199200"
+          ],
+          [
+            "6.74700",
+            "1.56399000"
+          ]
+        ],
+        "sequence": 1794982941638511,
+        "received_time_ms": 1796167125758,
+        "exchange_time_ms": 1796167129838,
+        "stale": false,
+        "valid": true,
+        "reason": "",
+        "spread": "0.00400",
+        "spread_bps": "6.143449546920595914606051297803716786975886960528336661035171248656120411611119643679926278605436953",
+        "bid_depth_quantity": "6888.01588700",
+        "ask_depth_quantity": "3441.29445200",
+        "bid_depth_notional": "44718.1778885090000",
+        "ask_depth_notional": "22431.4152575690000",
+        "depth_levels": 20,
+        "depth_scope": "displayed levels only; not an executable sizing calculation",
+        "durable": true
+      },
+      {
+        "exchange": "bitstamp",
+        "symbol": "BCH-USD",
+        "bids": [
+          [
+            "212.14",
+            "3.76468182"
+          ],
+          [
+            "212.13",
+            "4.71400719"
+          ],
+          [
+            "212.10",
+            "4.18968654"
+          ],
+          [
+            "212.07",
+            "9.43063761"
+          ],
+          [
+            "212.06",
+            "14.21735683"
+          ],
+          [
+            "212.04",
+            "15.81862171"
+          ],
+          [
+            "212.03",
+            "149.61122788"
+          ],
+          [
+            "212.02",
+            "0.09980000"
+          ],
+          [
+            "212.01",
+            "0.36186783"
+          ],
+          [
+            "211.99",
+            "4.70076834"
+          ],
+          [
+            "211.98",
+            "14.11755683"
+          ],
+          [
+            "211.97",
+            "25.94612788"
+          ],
+          [
+            "211.96",
+            "0.49259228"
+          ],
+          [
+            "211.94",
+            "0.09980000"
+          ],
+          [
+            "211.93",
+            "30.65218120"
+          ],
+          [
+            "211.92",
+            "15.82269961"
+          ],
+          [
+            "211.90",
+            "9.06041712"
+          ],
+          [
+            "211.88",
+            "75.49456834"
+          ],
+          [
+            "211.86",
+            "44.28129455"
+          ],
+          [
+            "211.84",
+            "11.41080000"
+          ]
+        ],
+        "asks": [
+          [
+            "212.24",
+            "4.71185473"
+          ],
+          [
+            "212.26",
+            "15.70512065"
+          ],
+          [
+            "212.27",
+            "3.29880000"
+          ],
+          [
+            "212.28",
+            "9.42169769"
+          ],
+          [
+            "212.29",
+            "0.09980000"
+          ],
+          [
+            "212.30",
+            "2.95426430"
+          ],
+          [
+            "212.31",
+            "9.40153668"
+          ],
+          [
+            "212.33",
+            "11.87424448"
+          ],
+          [
+            "212.34",
+            "20.40182031"
+          ],
+          [
+            "212.37",
+            "0.09980000"
+          ],
+          [
+            "212.38",
+            "30.59844167"
+          ],
+          [
+            "212.39",
+            "0.09980000"
+          ],
+          [
+            "212.40",
+            "138.18262186"
+          ],
+          [
+            "212.41",
+            "19.42290467"
+          ],
+          [
+            "212.42",
+            "16.21436361"
+          ],
+          [
+            "212.43",
+            "25.99150406"
+          ],
+          [
+            "212.45",
+            "1.23542224"
+          ],
+          [
+            "212.47",
+            "19.42291024"
+          ],
+          [
+            "212.48",
+            "12.66000000"
+          ],
+          [
+            "212.49",
+            "0.09980000"
+          ]
+        ],
+        "sequence": null,
+        "received_time_ms": 1796167126732,
+        "exchange_time_ms": 1796167130777,
+        "stale": false,
+        "valid": true,
+        "reason": "",
+        "spread": "0.10",
+        "spread_bps": "4.711647191858273652468903128533735393893705239351677346400301545420278929513758009800226159065209197",
+        "bid_depth_quantity": "434.28669356",
+        "ask_depth_quantity": "341.89670719",
+        "bid_depth_notional": "92054.4423600389",
+        "ask_depth_notional": "72614.2661541581",
+        "depth_levels": 20,
+        "depth_scope": "displayed levels only; not an executable sizing calculation",
+        "durable": true
+      },
+      {
+        "exchange": "binance_us",
+        "symbol": "BCH-USD",
+        "bids": [
+          [
+            "211.60000000",
+            "0.01200000"
+          ],
+          [
+            "211.30000000",
+            "0.25000000"
+          ],
+          [
+            "211.20000000",
+            "0.24800000"
+          ],
+          [
+            "211.10000000",
+            "0.25100000"
+          ],
+          [
+            "211.00000000",
+            "0.41700000"
+          ],
+          [
+            "210.90000000",
+            "0.32000000"
+          ],
+          [
+            "210.80000000",
+            "0.31800000"
+          ],
+          [
+            "210.70000000",
+            "0.51800000"
+          ],
+          [
+            "210.60000000",
+            "0.50900000"
+          ],
+          [
+            "210.50000000",
+            "0.50300000"
+          ],
+          [
+            "210.40000000",
+            "0.60100000"
+          ],
+          [
+            "209.80000000",
+            "0.10000000"
+          ],
+          [
+            "209.20000000",
+            "0.10000000"
+          ],
+          [
+            "208.60000000",
+            "0.10000000"
+          ],
+          [
+            "208.10000000",
+            "0.00700000"
+          ],
+          [
+            "208.00000000",
+            "0.10000000"
+          ],
+          [
+            "207.40000000",
+            "0.10000000"
+          ],
+          [
+            "206.80000000",
+            "0.10000000"
+          ],
+          [
+            "206.20000000",
+            "0.10000000"
+          ],
+          [
+            "205.60000000",
+            "0.10000000"
+          ]
+        ],
+        "asks": [
+          [
+            "212.80000000",
+            "0.03500000"
+          ],
+          [
+            "213.20000000",
+            "0.24800000"
+          ],
+          [
+            "213.30000000",
+            "0.37200000"
+          ],
+          [
+            "213.40000000",
+            "0.46900000"
+          ],
+          [
+            "213.50000000",
+            "0.37200000"
+          ],
+          [
+            "213.60000000",
+            "0.36700000"
+          ],
+          [
+            "213.70000000",
+            "0.37300000"
+          ],
+          [
+            "213.80000000",
+            "0.36800000"
+          ],
+          [
+            "213.90000000",
+            "0.51900000"
+          ],
+          [
+            "214.00000000",
+            "0.61600000"
+          ],
+          [
+            "214.10000000",
+            "0.51400000"
+          ],
+          [
+            "214.60000000",
+            "0.10000000"
+          ],
+          [
+            "215.20000000",
+            "0.00100000"
+          ],
+          [
+            "215.80000000",
+            "0.10000000"
+          ],
+          [
+            "216.40000000",
+            "0.10000000"
+          ],
+          [
+            "217.00000000",
+            "0.10000000"
+          ],
+          [
+            "217.60000000",
+            "0.10000000"
+          ],
+          [
+            "218.20000000",
+            "0.10000000"
+          ],
+          [
+            "218.80000000",
+            "0.10000000"
+          ],
+          [
+            "219.40000000",
+            "0.10000000"
+          ]
+        ],
+        "sequence": 890844440,
+        "received_time_ms": 1796167126054,
+        "exchange_time_ms": 1796167130159,
+        "stale": false,
+        "valid": true,
+        "reason": "",
+        "spread": "1.20000000",
+        "spread_bps": "56.39097744360902255639097744360902255639097744360902255639097744360902255639097744360902255639097744",
+        "bid_depth_quantity": "4.75400000",
+        "ask_depth_quantity": "5.05400000",
+        "bid_depth_notional": "999.5239000000000000",
+        "ask_depth_notional": "1082.8362000000000000",
+        "depth_levels": 20,
+        "depth_scope": "displayed levels only; not an executable sizing calculation",
+        "durable": true
+      }
+    ],
+    "alerts": [
+      "bitrue: restricted"
+    ],
+    "processing_latency": {
+      "p50_ms": 0.2997,
+      "p95_ms": 5.4781,
+      "p99_ms": 12.5856
+    },
+    "ingress_latency": {
+      "p50_ms": 1.2972,
+      "p95_ms": 11.5569,
+      "p99_ms": 26.7015
+    },
+    "persistence": {
+      "queue_depth": 0,
+      "queue_bytes": 0,
+      "queue_high_water": 497,
+      "events_written": 103752,
+      "batches_written": 7050,
+      "rejected_events": 0,
+      "error": null,
+      "dropped_events": 0,
+      "latency": {
+        "p50_ms": 25.4947,
+        "p95_ms": 70.007,
+        "p99_ms": 296.6095
+      }
+    },
+    "ingress": {
+      "queue_depth": 0,
+      "queue_high_water": 11,
+      "queue_bytes": 0,
+      "rejected_events": 0
+    },
+    "catalog": {
+      "discovered": 3557,
+      "active": 15,
+      "overlapping_pairs": 74
+    }
+  },
+  "storage": {
+    "storage_bytes": 95010208,
+    "disk_free_bytes": 581927567360,
+    "max_bytes": 5368709120
+  },
+  "clock_receive_minus_source_ms": {
+    "kraken": -4093,
+    "coinbase": -4133,
+    "bitstamp": -4081,
+    "binance_us": -4094,
+    "gemini": -4055
+  },
+  "clock_limit": "Uncalibrated wall clocks; signed differences are not measured one-way network latency.",
+  "source_changed_during_run": true,
+  "replay_checks": [
+    {
+      "exchange": "coinbase",
+      "symbol": "ETH-USD",
+      "valid": true,
+      "historical": true,
+      "stale": true
+    },
+    {
+      "exchange": "binance_us",
+      "symbol": "AVAX-USD",
+      "valid": true,
+      "historical": true,
+      "stale": true
+    },
+    {
+      "exchange": "bitstamp",
+      "symbol": "AVAX-USD",
+      "valid": true,
+      "historical": true,
+      "stale": true
+    },
+    {
+      "exchange": "kraken",
+      "symbol": "AVAX-USD",
+      "valid": true,
+      "historical": true,
+      "stale": true
+    },
+    {
+      "exchange": "binance_us",
+      "symbol": "ATOM-USD",
+      "valid": true,
+      "historical": true,
+      "stale": true
+    },
+    {
+      "exchange": "coinbase",
+      "symbol": "SOL-USD",
+      "valid": true,
+      "historical": true,
+      "stale": true
+    },
+    {
+      "exchange": "coinbase",
+      "symbol": "BTC-USD",
+      "valid": true,
+      "historical": true,
+      "stale": true
+    },
+    {
+      "exchange": "bitstamp",
+      "symbol": "ATOM-USD",
+      "valid": true,
+      "historical": true,
+      "stale": true
+    },
+    {
+      "exchange": "kraken",
+      "symbol": "ATOM-USD",
+      "valid": true,
+      "historical": true,
+      "stale": true
+    },
+    {
+      "exchange": "binance_us",
+      "symbol": "BCH-USD",
+      "valid": true,
+      "historical": true,
+      "stale": true
+    },
+    {
+      "exchange": "gemini",
+      "symbol": "AVAX-USD",
+      "valid": true,
+      "historical": true,
+      "stale": true
+    },
+    {
+      "exchange": "gemini",
+      "symbol": "BCH-USD",
+      "valid": true,
+      "historical": true,
+      "stale": true
+    },
+    {
+      "exchange": "bitstamp",
+      "symbol": "BCH-USD",
+      "valid": true,
+      "historical": true,
+      "stale": true
+    },
+    {
+      "exchange": "kraken",
+      "symbol": "BCH-USD",
+      "valid": true,
+      "historical": true,
+      "stale": true
+    },
+    {
+      "exchange": "gemini",
+      "symbol": "ATOM-USD",
+      "valid": true,
+      "historical": true,
+      "stale": true
+    }
+  ]
+}

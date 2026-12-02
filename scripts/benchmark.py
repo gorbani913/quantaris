@@ -1,4 +1,5 @@
 """Deterministic CPU/book benchmark. This measures neither network nor execution latency."""
+
 import argparse
 import json
 import statistics
@@ -18,10 +19,17 @@ def run(iterations=10000):
         book.apply(event)
         samples.append((time.perf_counter_ns() - start) / 1000)
     samples.sort()
-    result = {"name": "single_level_delta_no_io", "iterations": iterations,
-              "unit": "microseconds", "p50": statistics.median(samples),
-              "p95": samples[int(iterations * .95)], "p99": samples[int(iterations * .99)],
-              "max": max(samples), "includes_network": False, "includes_storage": False}
+    result = {
+        "name": "single_level_delta_no_io",
+        "iterations": iterations,
+        "unit": "microseconds",
+        "p50": statistics.median(samples),
+        "p95": samples[int(iterations * 0.95)],
+        "p99": samples[int(iterations * 0.99)],
+        "max": max(samples),
+        "includes_network": False,
+        "includes_storage": False,
+    }
     # A deliberately generous absolute CI budget catches catastrophic regressions;
     # cross-host comparisons require a controlled baseline.
     if result["p99"] > 10000:
@@ -36,6 +44,7 @@ if __name__ == "__main__":
     result = json.dumps(run(), indent=2)
     if args.output:
         from pathlib import Path
+
         Path(args.output).parent.mkdir(parents=True, exist_ok=True)
         Path(args.output).write_text(result + "\n", encoding="utf-8")
     print(result)

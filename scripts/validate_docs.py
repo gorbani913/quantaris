@@ -1,10 +1,21 @@
 """Validate portable context, internal Markdown links and pinned Actions."""
+
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-REQUIRED = ["AGENTS.md", "CLAUDE.md", "README.md", "PROJECT_CONTEXT.md", "PROJECT_STATUS.md",
-            "HANDOFF.md", "SECURITY.md", "CONTRIBUTING.md", "CHANGELOG.md", "ROADMAP.md"]
+REQUIRED = [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "PROJECT_CONTEXT.md",
+    "PROJECT_STATUS.md",
+    "HANDOFF.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "ROADMAP.md",
+]
 
 
 def validate():

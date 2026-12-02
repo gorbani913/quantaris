@@ -1,6 +1,10 @@
 """Deterministic order books: exact decimals, atomic validation, fail-closed freshness."""
+
 from decimal import Decimal, InvalidOperation
+import heapq
 import re
+from typing import Any
+from .adapters.base import BookEvent
 
 _DECIMAL = re.compile(r"^[0-9]{1,24}(?:\.[0-9]{1,18})?$")
 
@@ -22,7 +26,7 @@ class BookError(ValueError):
 
 
 class OrderBook:
-    def __init__(self, exchange: str, symbol: str, max_levels: int = 100000):
+    def __init__(self, exchange: str, symbol: str, max_levels: int = 100000) -> None:
         self.exchange, self.symbol = exchange, symbol
         self.bids: dict[Decimal, Decimal] = {}
         self.asks: dict[Decimal, Decimal] = {}
@@ -33,24 +37,30 @@ class OrderBook:
         self.reason = "awaiting snapshot"
         self.max_levels = max_levels
 
-    def invalidate(self, reason: str):
+    def invalidate(self, reason: str) -> None:
         self.valid = False
         self.reason = reason
 
-    def apply(self, event) -> bool:
+    def apply(self, event: BookEvent) -> bool:
         try:
             return self._apply(event)
         except (ValueError, TypeError, AttributeError) as exc:
             self.invalidate(str(exc))
             raise BookError(str(exc)) from exc
 
-    def _apply(self, event) -> bool:
+    def _apply(self, event: BookEvent) -> bool:
         if event.exchange != self.exchange or event.symbol != self.symbol:
             raise BookError("event identity mismatch")
         if event.kind not in {"snapshot", "delta"}:
             raise BookError("unknown book event kind")
         if type(event.received_time_ms) is not int or event.received_time_ms <= 0:
             raise BookError("invalid receive timestamp")
+        if event.received_time_ms > 2**63 - 1:
+            raise BookError("receive timestamp exceeds int64 storage range")
+        if event.exchange_time_ms is not None and (
+            type(event.exchange_time_ms) is not int or not 0 <= event.exchange_time_ms <= 2**63 - 1
+        ):
+            raise BookError("invalid exchange timestamp")
         for sequence in (event.sequence, event.previous_sequence):
             if sequence is not None and (type(sequence) is not int or sequence < 0):
                 raise BookError("invalid sequence")
@@ -88,14 +98,18 @@ class OrderBook:
         self.valid, self.reason = True, ""
         return True
 
-    def view(self, now_ms: int, stale_ms: int, depth: int = 20) -> dict:
+    def view(self, now_ms: int, stale_ms: int, depth: int = 20) -> dict[str, Any]:
         age_ms = now_ms - self.received_time_ms
         stale = not self.valid or age_ms < 0 or age_ms > stale_ms
         return {
-            "exchange": self.exchange, "symbol": self.symbol,
-            "bids": [[str(p), str(q)] for p, q in sorted(self.bids.items(), reverse=True)[:depth]],
-            "asks": [[str(p), str(q)] for p, q in sorted(self.asks.items())[:depth]],
-            "sequence": self.sequence, "received_time_ms": self.received_time_ms,
-            "exchange_time_ms": self.exchange_time_ms, "stale": stale,
-            "valid": self.valid, "reason": self.reason,
+            "exchange": self.exchange,
+            "symbol": self.symbol,
+            "bids": [[format(p, "f"), format(q, "f")] for p, q in heapq.nlargest(depth, self.bids.items())],
+            "asks": [[format(p, "f"), format(q, "f")] for p, q in heapq.nsmallest(depth, self.asks.items())],
+            "sequence": self.sequence,
+            "received_time_ms": self.received_time_ms,
+            "exchange_time_ms": self.exchange_time_ms,
+            "stale": stale,
+            "valid": self.valid,
+            "reason": self.reason,
         }

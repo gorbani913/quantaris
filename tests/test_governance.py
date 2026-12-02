@@ -1,4 +1,5 @@
 """Policy guards are tested without mutating GitHub or using credentials."""
+
 import importlib.util
 from pathlib import Path
 
@@ -13,9 +14,15 @@ def test_auto_merge_requires_all_mandatory_controls():
     assert not governance.mandatory_protection({"required_status_checks": None})
     complete = {
         "required_status_checks": {"strict": True, "contexts": ["quality", "security", "browser"]},
-        "required_pull_request_reviews": {"required_approving_review_count": 1, "dismiss_stale_reviews": True, "require_code_owner_reviews": True},
-        "enforce_admins": {"enabled": True}, "allow_force_pushes": {"enabled": False},
-        "allow_deletions": {"enabled": False}, "required_conversation_resolution": {"enabled": True},
+        "required_pull_request_reviews": {
+            "required_approving_review_count": 1,
+            "dismiss_stale_reviews": True,
+            "require_code_owner_reviews": True,
+        },
+        "enforce_admins": {"enabled": True},
+        "allow_force_pushes": {"enabled": False},
+        "allow_deletions": {"enabled": False},
+        "required_conversation_resolution": {"enabled": True},
     }
     assert governance.mandatory_protection(complete)
     for key in complete:

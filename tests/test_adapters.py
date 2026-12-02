@@ -19,14 +19,33 @@ def coinbase_message():
 
 
 def binance_message(**changes):
-    return {"e": "depthUpdate", "s": "BTCUSDT", "U": 101, "u": 103, "b": [["100", "1"]],
-            "a": [["101", "2"]], "E": 1_700_000_000_000, **changes}
+    return {
+        "e": "depthUpdate",
+        "s": "BTCUSDT",
+        "U": 101,
+        "u": 103,
+        "b": [["100", "1"]],
+        "a": [["101", "2"]],
+        "E": 1_700_000_000_000,
+        **changes,
+    }
 
 
 def exchange_info():
-    return {"symbols": [{"symbol": "BTCUSDT", "baseAsset": "BTC", "quoteAsset": "USDT", "status": "TRADING",
-                         "filters": [{"filterType": "PRICE_FILTER", "tickSize": "0.01"},
-                                     {"filterType": "LOT_SIZE", "stepSize": "0.00001"}]}]}
+    return {
+        "symbols": [
+            {
+                "symbol": "BTCUSDT",
+                "baseAsset": "BTC",
+                "quoteAsset": "USDT",
+                "status": "TRADING",
+                "filters": [
+                    {"filterType": "PRICE_FILTER", "tickSize": "0.01"},
+                    {"filterType": "LOT_SIZE", "stepSize": "0.00001"},
+                ],
+            }
+        ]
+    }
 
 
 def test_normalization_uses_metadata_and_rejects_path_injection():
@@ -55,7 +74,9 @@ def test_coinbase_exact_strings_snapshots_deltas_and_duplicates():
     assert parse_level2({"channel": "heartbeats"}, "BTC-USD") is None
 
 
-@pytest.mark.parametrize("mutation", ["missing-sequence", "wrong-product", "wrong-side", "wrong-kind", "error"])
+@pytest.mark.parametrize(
+    "mutation", ["missing-sequence", "wrong-product", "wrong-side", "wrong-kind", "error"]
+)
 def test_coinbase_protocol_failures_require_recovery(mutation):
     payload = coinbase_message()
     previous = None
@@ -85,7 +106,11 @@ def test_binance_snapshot_bridge_overlapping_ranges_and_duplicates():
 
 def test_binance_metadata_precision_is_preserved():
     market = parse_exchange_info(exchange_info())[0]
-    assert (market.symbol, market.price_increment, market.quantity_increment) == ("BTC-USDT", "0.01", "0.00001")
+    assert (market.symbol, market.price_increment, market.quantity_increment) == (
+        "BTC-USDT",
+        "0.01",
+        "0.00001",
+    )
 
 
 @pytest.mark.asyncio
@@ -96,7 +121,9 @@ async def test_bitrue_restriction_is_enforced_without_any_network():
     with pytest.raises(RestrictedExchange):
         await anext(adapter.stream("BTC-USDT"))
     await adapter.close()
-    event = parse_depth_fixture({"ts": 123, "tick": {"buys": [["100", "1"]], "asks": [["101", "2"]]}}, "BTC-USDT")
+    event = parse_depth_fixture(
+        {"ts": 123, "tick": {"buys": [["100", "1"]], "asks": [["101", "2"]]}}, "BTC-USDT"
+    )
     assert event.kind == "snapshot" and event.sequence is None
 
 
@@ -105,6 +132,7 @@ async def test_public_http_rate_limit_and_client_ownership():
     def handler(request):
         assert request.method == "GET" and "authorization" not in request.headers
         return httpx.Response(429, headers={"Retry-After": "90"})
+
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
         adapter = PublicHTTP(client)
         with pytest.raises(RateLimited) as error:
@@ -117,10 +145,14 @@ async def test_public_http_rate_limit_and_client_ownership():
 
 @pytest.mark.asyncio
 async def test_public_http_invalid_retry_after_and_response_shapes():
-    for response, expected in ((httpx.Response(418, headers={"Retry-After": "invalid"}), RateLimited),
-                               (httpx.Response(200, json=[]), AdapterError),
-                               (httpx.Response(403), httpx.HTTPStatusError)):
-        async with httpx.AsyncClient(transport=httpx.MockTransport(lambda request, current=response: current)) as client:
+    for response, expected in (
+        (httpx.Response(418, headers={"Retry-After": "invalid"}), RateLimited),
+        (httpx.Response(200, json=[]), AdapterError),
+        (httpx.Response(403), httpx.HTTPStatusError),
+    ):
+        async with httpx.AsyncClient(
+            transport=httpx.MockTransport(lambda request, current=response: current)
+        ) as client:
             with pytest.raises(expected):
                 await PublicHTTP(client).get("https://api.binance.us/api/v3/exchangeInfo")
 
@@ -154,9 +186,21 @@ class FakeSocket:
 
 @pytest.mark.asyncio
 async def test_coinbase_public_discovery_and_stream_subscriptions(monkeypatch):
-    payload = {"products": [{"product_id": "BTC-USD", "base_currency_id": "BTC", "quote_currency_id": "USD",
-                             "base_increment": "0.00000001", "price_increment": "0.01", "product_type": "SPOT"}]}
-    async with httpx.AsyncClient(transport=httpx.MockTransport(lambda request: httpx.Response(200, json=payload))) as client:
+    payload = {
+        "products": [
+            {
+                "product_id": "BTC-USD",
+                "base_currency_id": "BTC",
+                "quote_currency_id": "USD",
+                "base_increment": "0.00000001",
+                "price_increment": "0.01",
+                "product_type": "SPOT",
+            }
+        ]
+    }
+    async with httpx.AsyncClient(
+        transport=httpx.MockTransport(lambda request: httpx.Response(200, json=payload))
+    ) as client:
         adapter = CoinbaseAdapter(client)
         assert (await adapter.discover())[0].symbol == "BTC-USD"
         socket = FakeSocket([coinbase_message(), {"channel": "heartbeats", "sequence_num": 1}])
@@ -185,9 +229,11 @@ async def test_coinbase_delta_before_snapshot_fails(monkeypatch):
 async def test_binance_snapshot_is_fetched_after_connect_and_bridged(monkeypatch):
     snapshot = {"lastUpdateId": 100, "bids": [["99", "1"]], "asks": [["102", "1"]]}
     requests = []
+
     def handler(request):
         requests.append(str(request.url))
         return httpx.Response(200, json=snapshot if request.url.path.endswith("/depth") else exchange_info())
+
     socket = FakeSocket([binance_message(U=99, u=103), binance_message(U=104, u=105)])
     monkeypatch.setattr("quantaris.adapters.binance_us.connect", lambda *args, **kwargs: socket)
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
@@ -202,10 +248,14 @@ async def test_binance_snapshot_is_fetched_after_connect_and_bridged(monkeypatch
 @pytest.mark.asyncio
 async def test_binance_stale_snapshot_retries_are_bounded(monkeypatch):
     calls = []
+
     def handler(request):
         calls.append(request.url.path)
         return httpx.Response(200, json={"lastUpdateId": 1, "bids": [], "asks": []})
-    monkeypatch.setattr("quantaris.adapters.binance_us.connect", lambda *args, **kwargs: FakeSocket([binance_message()]))
+
+    monkeypatch.setattr(
+        "quantaris.adapters.binance_us.connect", lambda *args, **kwargs: FakeSocket([binance_message()])
+    )
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
         with pytest.raises(AdapterError, match="snapshot is behind"):
             await anext(BinanceUSAdapter(client).stream("BTC-USDT"))
@@ -217,20 +267,36 @@ async def test_binance_recovery_drops_buffered_old_updates(monkeypatch):
     snapshot = {"lastUpdateId": 103, "bids": [["100", "1"]], "asks": [["101", "2"]]}
     socket = FakeSocket([binance_message(), binance_message(U=104, u=104)])
     monkeypatch.setattr("quantaris.adapters.binance_us.connect", lambda *args, **kwargs: socket)
-    async with httpx.AsyncClient(transport=httpx.MockTransport(lambda request: httpx.Response(200, json=snapshot))) as client:
+    async with httpx.AsyncClient(
+        transport=httpx.MockTransport(lambda request: httpx.Response(200, json=snapshot))
+    ) as client:
         events = [event async for event in BinanceUSAdapter(client).stream("BTC-USDT")]
     assert [event.sequence for event in events] == [103, 104]
 
 
 @pytest.mark.asyncio
 async def test_coinbase_discovery_filters_derivatives_and_noncanonical_ids():
-    payload = {"products": [
-        {"product_type": "FUTURE", "product_id": "BTC-PERP"},
-        {"product_type": "SPOT", "base_currency_id": "BTC", "quote_currency_id": "USD", "product_id": "alias"},
-        {"product_type": "SPOT", "base_currency_id": "BTC", "quote_currency_id": "USD", "product_id": "BTC-USD",
-         "is_disabled": True},
-    ]}
-    async with httpx.AsyncClient(transport=httpx.MockTransport(lambda request: httpx.Response(200, json=payload))) as client:
+    payload = {
+        "products": [
+            {"product_type": "FUTURE", "product_id": "BTC-PERP"},
+            {
+                "product_type": "SPOT",
+                "base_currency_id": "BTC",
+                "quote_currency_id": "USD",
+                "product_id": "alias",
+            },
+            {
+                "product_type": "SPOT",
+                "base_currency_id": "BTC",
+                "quote_currency_id": "USD",
+                "product_id": "BTC-USD",
+                "is_disabled": True,
+            },
+        ]
+    }
+    async with httpx.AsyncClient(
+        transport=httpx.MockTransport(lambda request: httpx.Response(200, json=payload))
+    ) as client:
         markets = await CoinbaseAdapter(client).discover()
     assert len(markets) == 1 and markets[0].status == "offline"
 
@@ -238,9 +304,11 @@ async def test_coinbase_discovery_filters_derivatives_and_noncanonical_ids():
 @pytest.mark.asyncio
 async def test_http_does_not_follow_redirects_even_with_redirecting_client():
     calls = []
+
     def handler(request):
         calls.append(str(request.url))
         return httpx.Response(302, headers={"Location": "https://untrusted.invalid"})
+
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler), follow_redirects=True) as client:
         with pytest.raises(httpx.HTTPStatusError):
             await PublicHTTP(client).get("https://api.binance.us/api/v3/exchangeInfo")
@@ -251,8 +319,11 @@ def test_coinbase_shared_connection_sequence_preserves_real_gap_detection():
     assert connection_sequence({"channel": "subscriptions", "sequence_num": 3}, 2) == 3
     assert connection_sequence({"channel": "heartbeats", "sequence_num": 4}, 3) == 4
     assert connection_sequence({"channel": "l2_data", "sequence_num": 4}, 4) is None
-    for payload in ({"channel": "l2_data", "sequence_num": 6},
-                    {"channel": "heartbeats"}, {"sequence_num": True}):
+    for payload in (
+        {"channel": "l2_data", "sequence_num": 6},
+        {"channel": "heartbeats"},
+        {"sequence_num": True},
+    ):
         with pytest.raises(AdapterError):
             connection_sequence(payload, 4)
 
@@ -263,11 +334,16 @@ async def test_coinbase_control_envelopes_do_not_create_false_market_gaps(monkey
     update = coinbase_message()
     update["events"][0]["type"] = "update"
     update["sequence_num"] = 5
-    socket = FakeSocket([snapshot,
-                         {"channel": "subscriptions", "sequence_num": 1},
-                         {"channel": "subscriptions", "sequence_num": 2},
-                         {"channel": "heartbeats", "sequence_num": 3},
-                         {"channel": "heartbeats", "sequence_num": 4}, update])
+    socket = FakeSocket(
+        [
+            snapshot,
+            {"channel": "subscriptions", "sequence_num": 1},
+            {"channel": "subscriptions", "sequence_num": 2},
+            {"channel": "heartbeats", "sequence_num": 3},
+            {"channel": "heartbeats", "sequence_num": 4},
+            update,
+        ]
+    )
     monkeypatch.setattr("quantaris.adapters.coinbase.connect", lambda *args, **kwargs: socket)
     adapter = CoinbaseAdapter()
     try:

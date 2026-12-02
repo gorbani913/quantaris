@@ -1,0 +1,12 @@
+{
+  "verified_at": "2026-12-01T22:59:03.212052+00:00",
+  "jurisdiction": "California,United States",
+  "entity": "Bitstamp USA, Inc.",
+  "primary_source_url": "https://dfpi.ca.gov/regulated-industries/digital-financial-assets/digital-financial-assets-law-licensee-applications",
+  "discovered_from": "https://dfpi.ca.gov/regulated-industries/digital-financial-assets/",
+  "http_status": 200,
+  "observation": "Entity appears on official DFPI list of DFAL applications under review",
+  "classification": "Application under review,not an issued-license or legal-approval claim",
+  "private_account_trading": "Not authorized; account eligibility/current exchange terms require separate review",
+  "method": "Ordinary HTTPS public GET outside restricted execution sandbox; no authentication/proxy/geographic workaround"
+}

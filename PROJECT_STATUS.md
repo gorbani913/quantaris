@@ -1,5 +1,15 @@
 # Project status
 
+## Active continuation checkpoint
+
+The consolidated continuation and exchange-expansion mandate is active on `feature/13-phase1-continuation`, tracked by GitHub issue #13. The original verified `3a1136a` foundation and open PR #11 are preserved. Stay private on GitHub Free; no automatic merges until the verified controlled policy receives explicit owner approval.
+
+Implemented in the working tree: five public adapters, dynamic full catalog with bounded subscriptions, canonical identity quarantine, exact depth/fee metadata, enhanced dashboard, isolated batched storage with checkpoints/replay/retention/backup and capacity controls, local hooks and fail-closed PR/merge audit. Public browser evidence observed five fresh venues, 3,557 discovered markets, 74 canonical quote-separated overlaps and 15 active subscriptions. A 5,000-events/second HDD overload test revealed history queue saturation; production capacity backpressure was implemented and four offered-load benchmarks now preserve consistency and durable events. Achieved durable throughput is measured separately from offered load.
+
+In progress: final independent review/remediation of runtime/storage; 175-test expanded suite execution; strict mypy and global formatting; final extended public reliability measurements; GitHub continuation PR/CI; updated forty-condition acceptance and portable handoff. Existing port8000 is an unrelated Maestro Docker service; Quantaris launcher now reserves a free loopback port without stopping it. Final user-facing startup URL and actual CI/review evidence will replace this checkpoint. No private credentials, orders, transfers, live trading or Phase2 functionality has been added.
+
+## Preserved foundation evidence
+
 Date: 2026-12-01 America/Los_Angeles. Active scope: Phase 1 only. Branch: `feature/phase1-foundation`; `main` preserved.
 
 Implemented: provider-neutral 18-role organization and substantive persistent documentation; Python/FastAPI modular application; exact-decimal atomic order books; public Coinbase and Binance.US adapters; US-restricted Bitrue fails closed; SQLite event retention/replay; read-only local dashboard/API/metrics; deterministic tests, fixture browser smoke, pinned CI and security scanning configuration.

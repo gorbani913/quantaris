@@ -1,11 +1,15 @@
-# System architecture
+# Current market-data architecture
 
-Status: selected Phase 1 design. Current implementation/verification is in PROJECT_STATUS.md and test evidence; ADR 0001 explains stack choice.
+Phase 1 continues the verified foundation; ADR0004 supersedes any interpretation that an absent Rust executable alone determined the long-term design.
 
-Public official exchange endpoints -> public adapters -> ingestion/validation -> exact normalized books and SQLite history -> read-only versioned API -> local same-origin dashboard. Health and latency measurements feed the same API.
+Public venue adapters own discovery, symbols, native trading constraints, protocol continuity/checksums, tickers and trades. TLS/public endpoints are fixed, input sizes bounded and nonfinite/extreme decimal inputs rejected. Restricted venues never connect. Canonical identity is an explicitly reviewed per-venue registry with primary evidence; unknown/native/wrapped assets remain venue-scoped. Quote currencies are never implicitly converted.
 
-Adapters own venue symbols, request/subscription shape and protocol sequences. Domain owns exact values and book validity. Collector owns lifecycle, recovery, ordering and metrics. Store owns transactional persistence, retention and replay records. API serializes immutable views; dashboard renders verified public data and explicit unavailable states. No layer owns order submission.
+Async receive tasks feed a bounded count/byte ingress queue. One ordered executor owns mutable books, atomic validation and periodic publication of dirty views (including the final delta of a quiet stream). Retired subscriptions free full-depth state. API readers see immutable cached versions with receive/source timestamps, freshness and durability; expensive JSON/history work runs outside the receive loop. A separate bounded history thread batches commits, acknowledges durability and signals capacity credits without blocking networking. Disk/queue failures are visible and fail closed.
 
-One process limits synchronization and deployment burden. Shared updates must be atomic so API readers never see partial batches. Avoid blocking I/O in the event loop; bound queues, message sizes, retries and retained history. A connected transport can contain stale/invalid data.
+Market discovery is broad; subscriptions are bounded. Selection uses verified same-quote overlaps, explicit quote preferences, known venue volume and a separately labeled same-canonical-pair public-volume reference. The reference is only a relevance proxy; unknown local volume stays unknown. Only selected markets receive paced optional ticker enrichment. Slow/unavailable metadata cannot prevent book startup. No strategy, fee-aware arbitrage detector or order executor is implemented.
 
-Future user/account/strategy/risk/credential ownership boundaries are reserved conceptually. Service extraction must preserve versioned event contracts. Customer identity, billing, hosted multi-tenancy and authenticated execution are deferred.
+SQLite schema 3 keeps normalized event schema 2, legacy event schema 1, snapshot checkpoints and a persistent cursor counter. Retention anchors permit deterministic historical reconstruction; file-backed readers and backups use independent WAL connections so historical CPU work does not hold the writer mutex. Restore never overwrites an existing target. Capacity/compaction limitations remain explicit in operations docs.
+
+One native local service, one ordered book executor and one history worker keep deployment and ownership simple. No microservices, broker, Kubernetes, cloud deployment or GPU dependency. Domain/event/adapter and HistoryStore interfaces permit measured future replacement of CPU-critical components or storage without rewriting API/strategy contracts. Future identity/credential/risk/subscription services remain reserved boundaries, not dormant implementations.
+
+The local API/dashboard binds only to loopback, with strict response headers and absent financial actions. Source mode is public or explicitly labeled fixture. GitHub Free hooks/CI/merge audits are provider-neutral compensating controls, not server protection. Native independent reviews and owner policy approval are separate mechanisms.

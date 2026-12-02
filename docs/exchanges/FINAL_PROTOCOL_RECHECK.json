@@ -1,0 +1,264 @@
+{
+  "verified_at": "2026-12-01T23:00:00.253187+00:00",
+  "method": "Final-source bounded2markets/venue after independent-review remediations;metadata discovery evidence separate",
+  "results": [
+    {
+      "exchange": "kraken",
+      "markets": [
+        {
+          "symbol": "BTC-USD",
+          "events": 5,
+          "snapshots": 1,
+          "deltas": 4,
+          "book_valid": true,
+          "ticker_verified": true,
+          "trade_stream_verified": true,
+          "bid_levels": 100,
+          "ask_levels": 100,
+          "domain_apply_ms": {
+            "samples": 5,
+            "min": 0.030099996365606785,
+            "max": 0.6136998999863863
+          },
+          "ticker": {
+            "exchange": "kraken",
+            "symbol": "BTC-USD",
+            "bid": "59810.30000",
+            "ask": "59810.40000",
+            "volume_24h_base": "5331.72414555",
+            "volume_24h_quote": null,
+            "received_time_ms": 1796165968618
+          },
+          "trade_sample": {
+            "exchange": "kraken",
+            "symbol": "BTC-USD",
+            "trade_id": "118906868",
+            "price": "59810.4",
+            "quantity": "0.08911522",
+            "side": "buy",
+            "exchange_time_ms": 1796165974455,
+            "received_time_ms": 1796165970371
+          },
+          "status": "verified"
+        },
+        {
+          "symbol": "ETH-USD",
+          "events": 5,
+          "snapshots": 1,
+          "deltas": 4,
+          "book_valid": true,
+          "ticker_verified": true,
+          "trade_stream_verified": true,
+          "bid_levels": 100,
+          "ask_levels": 100,
+          "domain_apply_ms": {
+            "samples": 5,
+            "min": 0.023900065571069717,
+            "max": 0.6345999427139759
+          },
+          "ticker": {
+            "exchange": "kraken",
+            "symbol": "ETH-USD",
+            "bid": "1661.80000",
+            "ask": "1661.81000",
+            "volume_24h_base": "47772.50787320",
+            "volume_24h_quote": null,
+            "received_time_ms": 1796165968634
+          },
+          "trade_sample": {
+            "exchange": "kraken",
+            "symbol": "ETH-USD",
+            "trade_id": "70189632",
+            "price": "1661.83",
+            "quantity": "0.06876967",
+            "side": "buy",
+            "exchange_time_ms": 1796165974709,
+            "received_time_ms": 1796165970621
+          },
+          "status": "verified"
+        }
+      ],
+      "fee_schedule": {
+        "maker_rate": "0.004",
+        "taker_rate": "0.008",
+        "source_url": "https://www.kraken.com/pro/fees",
+        "verified_at": "2026-12-01",
+        "assumption": "Current published tier1 low-volume spot crypto:0.40%maker/0.80%taker; no discounts",
+        "account_specific": false,
+        "limitations": "Stablecoin/FX and selected pair schedules differ; public tier only,not account-specific"
+      }
+    },
+    {
+      "exchange": "gemini",
+      "markets": [
+        {
+          "symbol": "BTC-USD",
+          "events": 5,
+          "snapshots": 1,
+          "deltas": 4,
+          "book_valid": true,
+          "ticker_verified": true,
+          "trade_stream_verified": true,
+          "bid_levels": 1729,
+          "ask_levels": 2349,
+          "domain_apply_ms": {
+            "samples": 5,
+            "min": 0.21430000197142363,
+            "max": 14.219900011084974
+          },
+          "ticker": {
+            "exchange": "gemini",
+            "symbol": "BTC-USD",
+            "bid": "59805.86000",
+            "ask": "59805.87000",
+            "volume_24h_base": "76.34866715",
+            "volume_24h_quote": "4566303.0766741325",
+            "received_time_ms": 1796165973595
+          },
+          "trade_sample": {
+            "exchange": "gemini",
+            "symbol": "BTC-USD",
+            "trade_id": "2840141039098081",
+            "price": "59806.47000",
+            "quantity": "0.0000836000",
+            "side": "buy",
+            "exchange_time_ms": 1796165980418,
+            "received_time_ms": 1796165976292
+          },
+          "status": "verified"
+        },
+        {
+          "symbol": "ETH-USD",
+          "events": 5,
+          "snapshots": 1,
+          "deltas": 4,
+          "book_valid": true,
+          "ticker_verified": true,
+          "trade_stream_verified": true,
+          "bid_levels": 613,
+          "ask_levels": 1433,
+          "domain_apply_ms": {
+            "samples": 5,
+            "min": 0.10679999832063913,
+            "max": 9.74170002155006
+          },
+          "ticker": {
+            "exchange": "gemini",
+            "symbol": "ETH-USD",
+            "bid": "1662.02000",
+            "ask": "1662.25000",
+            "volume_24h_base": "1072.877179",
+            "volume_24h_quote": "1783121.871498",
+            "received_time_ms": 1796165972814
+          },
+          "trade_sample": {
+            "exchange": "gemini",
+            "symbol": "ETH-USD",
+            "trade_id": "2840141039098095",
+            "price": "1661.90000",
+            "quantity": "0.01603700",
+            "side": "buy",
+            "exchange_time_ms": 1796165993660,
+            "received_time_ms": 1796165989535
+          },
+          "status": "verified"
+        }
+      ],
+      "fee_schedule": {
+        "maker_rate": "0.006",
+        "taker_rate": "0.012",
+        "source_url": "https://www.gemini.com/fees/activetrader-fee-schedule",
+        "verified_at": "2026-12-01",
+        "assumption": "Published September2026 lowest-volume retail API spot tier; no institutional discount",
+        "account_specific": false,
+        "limitations": "Public0.6%maker/1.2%taker base tier; selected stablecoin pairs differ; not account-specific"
+      }
+    },
+    {
+      "exchange": "bitstamp",
+      "markets": [
+        {
+          "symbol": "BTC-USD",
+          "events": 6,
+          "snapshots": 5,
+          "deltas": 1,
+          "book_valid": true,
+          "ticker_verified": true,
+          "trade_stream_verified": true,
+          "bid_levels": 100,
+          "ask_levels": 100,
+          "domain_apply_ms": {
+            "samples": 6,
+            "min": 0.11350004933774471,
+            "max": 3.0849999748170376
+          },
+          "ticker": {
+            "exchange": "bitstamp",
+            "symbol": "BTC-USD",
+            "bid": "59803.91",
+            "ask": "59803.92",
+            "volume_24h_base": "1462.82762665",
+            "volume_24h_quote": null,
+            "received_time_ms": 1796165991863
+          },
+          "trade_sample": {
+            "exchange": "bitstamp",
+            "symbol": "BTC-USD",
+            "trade_id": "686919103",
+            "price": "59803.92",
+            "quantity": "0.00047990",
+            "side": "buy",
+            "exchange_time_ms": 1796165997356,
+            "received_time_ms": 1796165993289
+          },
+          "status": "verified"
+        },
+        {
+          "symbol": "ETH-USD",
+          "events": 5,
+          "snapshots": 4,
+          "deltas": 1,
+          "book_valid": true,
+          "ticker_verified": true,
+          "trade_stream_verified": true,
+          "bid_levels": 100,
+          "ask_levels": 100,
+          "domain_apply_ms": {
+            "samples": 5,
+            "min": 0.2386999549344182,
+            "max": 0.8826999692246318
+          },
+          "ticker": {
+            "exchange": "bitstamp",
+            "symbol": "ETH-USD",
+            "bid": "1661.75",
+            "ask": "1661.76",
+            "volume_24h_base": "14766.994155",
+            "volume_24h_quote": null,
+            "received_time_ms": 1796165992257
+          },
+          "trade_sample": {
+            "exchange": "bitstamp",
+            "symbol": "ETH-USD",
+            "trade_id": "686919166",
+            "price": "1661.61",
+            "quantity": "0.300909",
+            "side": "sell",
+            "exchange_time_ms": 1796166004146,
+            "received_time_ms": 1796166000084
+          },
+          "status": "verified"
+        }
+      ],
+      "fee_schedule": {
+        "maker_rate": null,
+        "taker_rate": null,
+        "source_url": "https://www.bitstamp.net/fee-schedule/",
+        "verified_at": "2026-12-01",
+        "assumption": "Retail low-volume API spot; official fee page currently returns bot challenge",
+        "account_specific": false,
+        "limitations": "Unknown is not zero; fee rates require readable current primary evidence"
+      }
+    }
+  ]
+}

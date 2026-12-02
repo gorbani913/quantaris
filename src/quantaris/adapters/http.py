@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import time
+from decimal import Decimal
 from typing import Any
 
 import httpx
@@ -18,10 +19,11 @@ class PublicHTTP:
         self.rest_latency_ms: float | None = None
         self.ws_connect_latency_ms: float | None = None
 
-    async def get(self, url: str, **params: Any) -> dict:
+    async def get_json(self, url: str, **params: Any) -> dict | list:
         start = time.perf_counter()
-        async with self.client.stream("GET", url, params=params, timeout=15.0,
-                                      follow_redirects=False) as response:
+        async with self.client.stream(
+            "GET", url, params=params, timeout=15.0, follow_redirects=False
+        ) as response:
             self.rest_latency_ms = (time.perf_counter() - start) * 1000
             if response.status_code in (418, 429):
                 try:
@@ -37,10 +39,22 @@ class PublicHTTP:
                 if size > 20_000_000:
                     raise AdapterError("Public response exceeded size limit")
                 chunks.append(chunk)
-            value = json.loads(b"".join(chunks))
+            value = json.loads(b"".join(chunks), parse_float=Decimal)
         self.rest_latency_ms = (time.perf_counter() - start) * 1000
+        if not isinstance(value, (dict, list)):
+            raise AdapterError("Expected public JSON object or list")
+        return value
+
+    async def get(self, url: str, **params: Any) -> dict:
+        value = await self.get_json(url, **params)
         if not isinstance(value, dict):
             raise AdapterError("Expected public endpoint object")
+        return value
+
+    async def get_list(self, url: str, **params: Any) -> list:
+        value = await self.get_json(url, **params)
+        if not isinstance(value, list):
+            raise AdapterError("Expected public endpoint list")
         return value
 
     async def close(self) -> None:

@@ -1,29 +1,50 @@
 # Quantaris
 
-Local cryptocurrency market-data foundation. Phase 1 supports public Coinbase and Binance.US discovery, exact-decimal order books, persistent events, operational metrics and a responsive dashboard. Bitrue is blocked for the US deployment under its published terms. Arbitrage intelligence and trading are future phases.
+A local, read-only cryptocurrency market-data platform preparing for later arbitrage research. Phase 1 integrates Coinbase Advanced Trade, Binance.US, Kraken, Gemini and Bitstamp public spot APIs. Bitrue remains restricted. No exchange credentials, order execution, transfers, balances or profit claims are implemented.
 
-**MARKET_DATA_ONLY is the only accepted operating mode. No order submission, credentials, transfers or private account endpoints exist. Phase 2 requires explicit owner authorization.**
+**MARKET_DATA_ONLY is the only accepted operating mode. Phase 2 and live trading require explicit owner authorization.**
 
-On Windows with Python 3.13:
+The platform discovers full spot catalogs, separates canonical asset/quote identities, identifies verified overlaps and limits subscriptions to a configurable relevant subset (default three markets per venue). Unknown tickers never join across venues; USD, USDT and USDC are distinct. Public venue volumes and explicitly labeled same-pair monitoring references are separate. Account-specific fees and transfer-network compatibility remain unverified.
+
+Install on Python 3.13 (Windows):
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock
 .\.venv\Scripts\python.exe -m pip install --no-deps --no-build-isolation -e .
+.\.venv\Scripts\python.exe -m scripts.install_hooks
 .\.venv\Scripts\python.exe -m quantaris
 ```
 
-Open http://127.0.0.1:8000. Stop with Ctrl+C. Public feeds require permitted Internet access. For an explicitly synthetic offline demonstration, set `$env:QUANTARIS_SOURCE='fixture'` before startup. `.env.example` documents settings; `.env` files are not loaded automatically. Live prices and connectivity depend on the upstream venues and network.
+Use the URL printed by the launcher. On this workstation port 8000 belongs to the unrelated `maestro-ai-ai-agents-1` Docker service; Quantaris uses **http://127.0.0.1:8001/**. The launcher reserves a free loopback port without stopping other applications. `--port 8001 --strict-port` requires exactly that free port; `--fixture` selects clearly labeled synthetic input. Do not launch multiple instances against the same history database. First full Gemini discovery intentionally takes about three minutes to respect public request limits. Stop a foreground service with Ctrl+C.
+
+`.env.example` lists validated environment settings. Files named `.env` are not loaded automatically. Configure `QUANTARIS_MARKETS_PER_EXCHANGE`, `QUANTARIS_QUOTES`, volume/minimum metadata filters, retention, history byte budget and disk threshold before startup. Subscription choices are monitoring policy, not executable arbitrage opportunities or capital allocations.
+
+Local verification:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest --cov --cov-report=term-missing
+.\.venv\Scripts\python.exe -m ruff format --check .
 .\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m mypy
 .\.venv\Scripts\python.exe -m bandit -r src -ll
 .\.venv\Scripts\python.exe -m pip_audit -r requirements.lock
 .\.venv\Scripts\python.exe scripts/validate_docs.py
-.\.venv\Scripts\python.exe scripts/benchmark.py
+.\.venv\Scripts\python.exe scripts/benchmark_pipeline.py
 ```
 
-Start any Codex, Claude Code or human session at [AGENTS.md](AGENTS.md), then [PROJECT_STATUS.md](PROJECT_STATUS.md) and [HANDOFF.md](HANDOFF.md). Architecture decisions, requirements, safety boundaries, work ledger, tests and independent reviews live in `docs/`. [Phase acceptance](docs/project/PHASE1_ACCEPTANCE.md) records verified results and limitations without implying profitability or production readiness.
+The full local gate is `python -m scripts.quality_gate --gitleaks <verified-scanner-path>`. The installed pre-push hook rejects main, deletion and non-fast-forward updates; full local checks on every push are opt-in with `QUANTARIS_PRE_PUSH_QUALITY=1`. CI requires all quality/security/browser jobs. Local hooks are bypassable and are not server branch protection. Stay GitHub Free/private. The [controlled merge policy](docs/project/MERGE_POLICY_PROPOSAL.md) remains a draft requiring owner approval; no automatic merge is authorized.
 
-The private repository's current GitHub plan does not support branch protection or hosted secret scanning. Supported controls and compensating CI checks are documented in [GitHub workflow status](docs/project/GITHUB_WORKFLOW_STATUS.md); do not bypass mandatory review or merge gates.
+API: `/healthz`, `/api/v1/status`, `/api/v1/catalog`, `/api/v1/markets`, bounded cursor-based `/api/v1/events`, historical `/api/v1/replay`, `/metrics`, `/openapi.json`. Cached API views and history reads do not execute on the receive loop. Prices/quantities remain exact strings. Historical replay is always labeled historical/stale and is never substituted for a live snapshot.
+
+Back up without overwriting existing files:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/history.py backup data/market.sqlite3 data/backup.sqlite3
+.\.venv\Scripts\python.exe scripts/history.py restore data/backup.sqlite3 data/restored.sqlite3
+.\.venv\Scripts\python.exe scripts/history.py replay data/restored.sqlite3 coinbase BTC-USD
+```
+
+History is bounded by retention, queue and disk budgets. Capacity exhaustion fails closed; retention deletes do not guarantee physical SQLite compaction. Follow [backup/recovery procedures](docs/operations/BACKUP_RESTORE.md) before rotating or compacting a database. Measured offered workloads are not production throughput promises; public API latency is not execution latency.
+
+Start any Codex, Claude Code or human session at [AGENTS.md](AGENTS.md), [PROJECT_STATUS.md](PROJECT_STATUS.md), [HANDOFF.md](HANDOFF.md) and the [Phase 1 acceptance report](docs/project/PHASE1_ACCEPTANCE.md). Original and continuation directives, real independent reviews, raw verification summaries and known limitations are in the repository. No proprietary conversation memory is required.

@@ -1,9 +1,15 @@
-# Operations runbook
+# Local public-data operations
 
-Scope: local Phase 1 public market data. Read README and LOCAL_DEVELOPMENT.md for locked install commands. Run .venv/Scripts/python -m quantaris; service binds to 127.0.0.1:8000. No exchange keys are needed. QUANTARIS_SOURCE=fixture is explicitly synthetic/offline.
+Use the locked installation and launch commands in [README](../../README.md). Launch from D:\Quantaris with .\\.venv\\Scripts\\python.exe -m quantaris and use the printed URL. The launcher reserves the first free loopback port starting at8000. On the verified workstation another Docker application owns8000; Quantaris is running at http://127.0.0.1:8001/. Its root returns the dashboard and /healthz identifies application=quantaris. Do not stop the unrelated application.
 
-Check /healthz then /api/v1/status and /. Verify mode is MARKET_DATA_ONLY, live_trading_enabled is false, venue statuses reflect actual connectivity/restrictions, and books show synchronization/freshness. /metrics exposes operational counters; /api/v1/events is bounded persisted-event retrieval, not a strategy backtest.
+For an exact port use `--port 8001 --strict-port`. An occupied exact port fails rather than terminating its owner. Do not launch another Quantaris instance against the same database. The review session's hidden launcher writes data/server.stdout.log, data/server.stderr.log and data/server-launcher.pid; these ignored paths are local diagnostics, not portable process identities.
 
-If a venue fails, inspect sanitized error/category, freshness and reconnect count. Do not treat stale/cached books as live. Bitrue is restricted for US and must not be retried through alternate routes/proxies. Do not bypass remote restrictions.
+Check /healthz, /api/v1/status and /. Verify MARKET_DATA_ONLY, public source and live_trading_enabled=false. Venue connectivity alone does not prove every book is valid/fresh. The dashboard distinguishes discovered markets, selected streams, canonical overlaps, operational errors and unknown public fees. Gemini's rate-limited full discovery can take about3minutes; other venues collect independently meanwhile. Never substitute fixtures for failed public connectivity evidence.
 
-Stop with Ctrl+C. Verify collectors/sockets/database close and port is released. Back up only through consistent SQLite backup or stopped service. Startup/shutdown validation and real probe outcomes must be recorded, not inferred from these instructions.
+On a gap, checksum failure, disconnect or crossed book, the affected book becomes unavailable and the adapter reconstructs from a new snapshot. Bitstamp recoveries occurred during the bounded observations; the reports retain their counts. Do not use stale or replayed books as executable quotes. Bitrue remains disabled before network; never bypass geography or terms.
+
+A foreground process stops with Ctrl+C and drains accepted work. Check logs for cleanup errors, writer failures and released sockets. For a hidden review process, first inspect the listener's resolved executable and command line and confirm it is this repository's Quantaris process. Take a verified online backup before any forced stop. Stop-Process is an abrupt termination, not a graceful drain; WAL recovery protects committed transactions while queued events can be lost. Never kill processes using only a remembered PID.
+
+Use [backup/restore](BACKUP_RESTORE.md) before maintenance. Monitor free disk, physical DB/WAL size, write latency and queue age.7days is an upper retention age,5GiB an independent physical ceiling. Pruning does not shrink allocated SQLite pages; approaching that limit requires a controlled verified archive/new-database rotation. No automatic unlimited historical storage is promised.
+
+For public outages inspect error category, reconnect counter and last valid event; for local writer failure inspect capacity and sanitized logs, stop affected use and repair/restart. No account credentials or real orders are part of Phase1 recovery. Do not alter host time, Docker, firewall, accounts or trading settings as a routine feed workaround.

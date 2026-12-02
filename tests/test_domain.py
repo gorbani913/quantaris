@@ -9,13 +9,22 @@ from quantaris.domain import BookError, OrderBook, exact
 
 
 def snapshot(**kwargs):
-    values = dict(exchange="test", symbol="BTC-USD", bids=[("100.01", "0.10")],
-                  asks=[("100.02", "0.20")], kind="snapshot", sequence=1, received_time_ms=1000)
+    values = dict(
+        exchange="test",
+        symbol="BTC-USD",
+        bids=[("100.01", "0.10")],
+        asks=[("100.02", "0.20")],
+        kind="snapshot",
+        sequence=1,
+        received_time_ms=1000,
+    )
     values.update(kwargs)
     return BookEvent(**values)
 
 
-@pytest.mark.parametrize("value", ["NaN", "Infinity", "-1", "1e3", ".1", "1.", " 1", 1.0, "1" * 25, "0.0000000000000000001"])
+@pytest.mark.parametrize(
+    "value", ["NaN", "Infinity", "-1", "1e3", ".1", "1.", " 1", 1.0, "1" * 25, "0.0000000000000000001"]
+)
 def test_invalid_numeric_input(value):
     with pytest.raises(ValueError):
         exact(value)
@@ -30,8 +39,14 @@ def test_precision_property(units):
 def test_snapshot_delta_duplicate_and_delete():
     book = OrderBook("test", "BTC-USD")
     assert book.apply(snapshot())
-    delta = snapshot(kind="delta", sequence=2, previous_sequence=1, received_time_ms=1001,
-                     bids=[("100.01", "0"), ("100.00", "0.3")], asks=[])
+    delta = snapshot(
+        kind="delta",
+        sequence=2,
+        previous_sequence=1,
+        received_time_ms=1001,
+        bids=[("100.01", "0"), ("100.00", "0.3")],
+        asks=[],
+    )
     assert book.apply(delta)
     assert not book.apply(delta)
     assert book.received_time_ms == 1001
@@ -40,12 +55,21 @@ def test_snapshot_delta_duplicate_and_delete():
     assert not book.view(6001, 5000)["stale"]
 
 
-@pytest.mark.parametrize("changes", [
-    {"exchange": "other"}, {"symbol": "ETH-USD"}, {"kind": "other"},
-    {"received_time_ms": 0}, {"bids": []}, {"asks": []},
-    {"bids": [("101", "1")]}, {"bids": [("0", "1")]},
-    {"bids": [("100", "-1")]}, {"bids": [("100", "NaN")]},
-])
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"exchange": "other"},
+        {"symbol": "ETH-USD"},
+        {"kind": "other"},
+        {"received_time_ms": 0},
+        {"bids": []},
+        {"asks": []},
+        {"bids": [("101", "1")]},
+        {"bids": [("0", "1")]},
+        {"bids": [("100", "-1")]},
+        {"bids": [("100", "NaN")]},
+    ],
+)
 def test_invalid_snapshot_fails_closed(changes):
     book = OrderBook("test", "BTC-USD")
     book.apply(snapshot())
@@ -106,3 +130,17 @@ def test_sequence_cannot_disappear():
     book.apply(snapshot())
     with pytest.raises(BookError, match="lost sequence"):
         book.apply(snapshot(kind="delta", sequence=None))
+
+
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), True, -1, "1", 2**63])
+def test_optional_exchange_timestamp_rejects_non_integer_or_out_of_range_values(value):
+    book = OrderBook("test", "BTC-USD")
+    with pytest.raises(BookError, match="exchange timestamp"):
+        book.apply(snapshot(exchange_time_ms=value))
+    assert not book.valid
+
+
+def test_receive_timestamp_requires_storable_int64():
+    book = OrderBook("test", "BTC-USD")
+    with pytest.raises(BookError, match="int64"):
+        book.apply(snapshot(received_time_ms=2**63))

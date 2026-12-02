@@ -1,4 +1,5 @@
 """Scan staged changes through Gitleaks stdin without printing patch contents."""
+
 import argparse
 import subprocess
 from pathlib import Path
